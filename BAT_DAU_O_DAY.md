@@ -12,7 +12,7 @@ và câu trả lời cho ngân hàng 50 câu vấn đáp. Nó có hai phần:
 
 ## Bước 1. Tải bộ kit
 
-- Trên trang của kit (https://drake-phamta.github.io/pttk-kit/) bấm **Tải trọn bộ kit (.zip)** (khoảng 60 MB, có
+- Trên trang của kit (https://drake-phamta.github.io/pttk-kit/) bấm **Tải trọn bộ kit (.zip)** (khoảng 56 MB, có
   cả tiểu luận V6 và gói riêng đã mã hoá), giải nén. Thư mục giải nén ra tên `pttk-kit-main`: đổi tên thành
   `pttk-kit`.
   - Windows: đặt thành `D:\pttk-kit` (đường dẫn **không dấu tiếng Việt, không dấu cách**, nếu không Maven và
