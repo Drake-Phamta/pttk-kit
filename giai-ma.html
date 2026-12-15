@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gói riêng | Bộ kit PTTK HTTT</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="doc/playbook/00_lo_trinh.html">Playbook</a>
+    <a href="giai-ma.html">Gói riêng</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>Gói riêng</h1>
+    <p class="lead">Phần không công khai của bộ kit, mã hoá AES-256-GCM. Nhập mật khẩu người gửi kit đưa cho bạn: trang
+      giải mã ngay trong trình duyệt (không gửi mật khẩu đi đâu) và cho bạn tải hai file zip.</p>
+  </div>
+
+  <div class="unlock">
+    <form id="f" autocomplete="off">
+      <label for="pw">Mật khẩu</label>
+      <div class="row">
+        <input id="pw" type="password" required minlength="8" placeholder="mật khẩu gói riêng">
+        <button id="go" type="submit">Giải mã</button>
+      </div>
+    </form>
+    <p id="msg" class="msg" role="status"></p>
+    <ul class="files" id="files">
+      <li data-url="goi-rieng/tai_lieu_mon.zip.enc" data-name="tai_lieu_mon.zip">
+        <b>tai_lieu_mon.zip</b> (33 MB): ngân hàng 50 câu vấn đáp, slide và đề bài tập, ghi chú AI của thầy, ảnh bảng,
+        ba bản bài mẫu thầy chỉ định
+        <span class="state">chưa giải mã</span>
+      </li>
+      <li data-url="goi-rieng/bai_v6_va_ghi_chu.zip.enc" data-name="bai_v6_va_ghi_chu.zip">
+        <b>bai_v6_va_ghi_chu.zip</b> (13 MB): bản Word tiểu luận V6, ghi chú bảo vệ (DEFENSE, VP_DEMO, CONTROL), trang
+        kịch bản 5 tiêu chí, toolkit tự động hoá VP
+        <span class="state">chưa giải mã</span>
+      </li>
+    </ul>
+  </div>
+
+  <section class="block">
+    <h2>Giải nén vào đâu</h2>
+    <p>Cả hai file giải nén vào cùng thư mục <code>private/</code> của kit. Đúng khi có file <code>private/MUC_LUC.md</code>
+      (mục lục của gói riêng).</p>
+    <div class="two">
+      <div>
+        <h3>Windows</h3>
+        <ol>
+          <li>Tạo thư mục <code>D:\pttk-kit\private</code>.</li>
+          <li>Chuột phải từng file zip, chọn <b>Extract All...</b>, bấm <b>Browse</b> chọn <code>D:\pttk-kit\private</code>, bấm <b>Extract</b>.</li>
+          <li>File thứ hai hỏi ghi đè <code>MUC_LUC.md</code>: chọn <b>Replace</b> (hai bản giống nhau).</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Mac</h3>
+        <p>Safari có thể tự giải nén zip vừa tải thành thư mục; dùng Terminal cho chắc:</p>
+        <pre><code>mkdir -p ~/pttk-kit/private
+cd ~/Downloads
+unzip -o tai_lieu_mon.zip -d ~/pttk-kit/private
+unzip -o bai_v6_va_ghi_chu.zip -d ~/pttk-kit/private</code></pre>
+        <p class="note">Nếu Safari đã tự giải nén: chép nội dung hai thư mục <code>tai_lieu_mon</code> và
+          <code>bai_v6_va_ghi_chu</code> trong Downloads vào <code>~/pttk-kit/private</code>.</p>
+      </div>
+    </div>
+    <p>Cách khác, không cần trình duyệt: mở PowerShell (Mac: Terminal) ở thư mục kit, tự chạy
+      <code>python tools/giai_ma.py</code> (Mac: <code>python3</code>) và gõ mật khẩu; script giải mã và giải nén thẳng
+      vào <code>private/</code>. Claude Code không gõ mật khẩu hộ được, nên lệnh này bạn tự chạy.</p>
+    <p class="note">Không đưa <code>private/</code> lên GitHub, không gửi tiếp cho người khác. File <code>.gitignore</code>
+      của kit đã loại thư mục này.</p>
+  </section>
+</main>
+
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Giải mã chạy hoàn toàn trong trình duyệt của bạn (WebCrypto).</footer>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("f"), pw = document.getElementById("pw"), go = document.getElementById("go");
+  var msg = document.getElementById("msg");
+  var items = Array.prototype.slice.call(document.querySelectorAll("#files li"));
+  var KEY = "abc-page-pw";
+  try { var saved = sessionStorage.getItem(KEY); if (saved) pw.value = saved; } catch (e) {}
+
+  function state(li, text, cls) {
+    var s = li.querySelector(".state");
+    s.textContent = text;
+    s.className = "state" + (cls ? " " + cls : "");
+  }
+
+  async function fetchWithProgress(url, li) {
+    var res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) throw new Error("không tải được " + url + " (HTTP " + res.status + ")");
+    var total = +res.headers.get("Content-Length") || 0;
+    if (!res.body || !res.body.getReader) return new Uint8Array(await res.arrayBuffer());
+    var reader = res.body.getReader(), chunks = [], got = 0;
+    for (;;) {
+      var r = await reader.read();
+      if (r.done) break;
+      chunks.push(r.value);
+      got += r.value.length;
+      state(li, "đang tải " + (got / 1e6).toFixed(1) + (total ? " / " + (total / 1e6).toFixed(1) : "") + " MB");
+    }
+    var out = new Uint8Array(got), pos = 0;
+    chunks.forEach(function (c) { out.set(c, pos); pos += c.length; });
+    return out;
+  }
+
+  async function decrypt(u8, password) {
+    if (new TextDecoder().decode(u8.subarray(0, 8)) !== "ABCENC01") throw new Error("file không đúng định dạng");
+    var salt = u8.subarray(8, 24), iv = u8.subarray(24, 36), data = u8.subarray(36);
+    var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+    var key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: salt, iterations: 400000 },
+      base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: iv }, key, data);
+  }
+
+  form.addEventListener("submit", async function (ev) {
+    ev.preventDefault();
+    msg.textContent = ""; msg.className = "msg";
+    if (!window.crypto || !crypto.subtle) {
+      msg.textContent = "Trình duyệt không hỗ trợ giải mã ở đây. Mở trang qua https (GitHub Pages) hoặc dùng tools/giai_ma.py.";
+      msg.className = "msg bad";
+      return;
+    }
+    go.disabled = true;
+    var okCount = 0;
+    for (var i = 0; i < items.length; i++) {
+      var li = items[i];
+      var old = li.querySelector("a.btn");
+      if (old) old.remove();
+      try {
+        var enc = await fetchWithProgress(li.dataset.url, li);
+        state(li, "đang giải mã...");
+        var plain = await decrypt(enc, pw.value);
+        var url = URL.createObjectURL(new Blob([plain], { type: "application/zip" }));
+        var a = document.createElement("a");
+        a.className = "btn primary";
+        a.href = url;
+        a.download = li.dataset.name;
+        a.textContent = "Tải " + li.dataset.name;
+        a.style.marginTop = "8px";
+        li.appendChild(a);
+        state(li, "đã giải mã, " + (plain.byteLength / 1e6).toFixed(1) + " MB: bấm nút để lưu", "ok");
+        okCount++;
+      } catch (e) {
+        var wrong = e && e.name === "OperationError";
+        state(li, wrong ? "sai mật khẩu" : ("lỗi: " + (e && e.message ? e.message : e)), "bad");
+        if (wrong) { msg.textContent = "Sai mật khẩu. Kiểm tra lại (phân biệt chữ hoa, chữ thường)."; msg.className = "msg bad"; break; }
+      }
+    }
+    if (okCount === items.length) {
+      try { sessionStorage.setItem(KEY, pw.value); } catch (e) {}
+      msg.textContent = "Xong. Lưu cả hai file, rồi giải nén theo hướng dẫn bên dưới.";
+    }
+    go.disabled = false;
+  });
+})();
+</script>
+</body>
+</html>

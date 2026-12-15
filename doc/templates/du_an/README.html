@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khung dự án của sinh viên | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../../giai-ma.html">Gói riêng</a>
+    <a href="../../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="../../playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="../../playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="../../playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="../../playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="../../playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="../../playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="../../playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="../../playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="../../playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="../../playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="../../playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="../../playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a class="here" href="README.html">Tạo khung dự án</a></li>
+<li><a href="CONTROL.html">CONTROL.md</a></li>
+<li><a href="DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+
+<h1 id="khung-dự-án-của-sinh-viên">Khung dự án của sinh viên</h1>
+<p>Thư mục này là <strong>mẫu</strong>, không làm bài trực tiếp ở đây. Tạo dự án thật bằng script (chạy từ thư mục gốc của kit):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Máy</th>
+<th>Lệnh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Windows</td>
+<td><code>python tools\tao_du_an.py D:\pttk-kit\du_an</code></td>
+</tr>
+<tr>
+<td>macOS</td>
+<td><code>python3 tools/tao_du_an.py ~/pttk-kit/du_an</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Không ghi đường dẫn thì script tạo <code>du_an/</code> ngay trong thư mục kit (<code>.gitignore</code> của kit đã bỏ qua <code>du_an/</code>, nên bài
+của bạn không bao giờ lẫn vào repo của kit). Trên Windows, đường dẫn phải <strong>không dấu tiếng Việt, không dấu cách</strong>:
+Maven và PowerShell 5.1 hỏng với đường dẫn như vậy; script sẽ cảnh báo.</p>
+<p>Thêm <code>--git</code> để script chạy <code>git init</code> và tạo commit đầu tiên trong dự án.</p>
+<h2 id="script-làm-gì">Script làm gì</h2>
+<ol>
+<li>Tạo cây thư mục ở <a href="../../playbook/02_quy_trinh.html"><code>playbook/02_quy_trinh.md</code></a>, mục 1 (<code>De_bai/</code>, <code>vp/png/</code>, <code>Nguon/</code>, <code>app/</code>, <code>db/</code>, <code>tests/</code>,
+<code>docs/evidence/</code>, <code>Anh_bieu_do/</code>, <code>Bai_nop/</code>, <code>Luu_tru/</code>).</li>
+<li>Chép các mẫu:</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mẫu</th>
+<th>Thành</th>
+<th>Dùng để</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONTROL.md</code></td>
+<td><code>du_an/CONTROL.md</code></td>
+<td>nhật ký dự án: sinh viên, mốc, kiểm kê 5 tiêu chí, quyết định, ma trận yêu cầu, danh mục sơ đồ, nhật ký phiên, việc tiếp theo</td>
+</tr>
+<tr>
+<td><code>DEFENSE.md</code></td>
+<td><code>du_an/docs/DEFENSE.md</code></td>
+<td>kịch bản demo 6 phút, quyết định thiết kế cần bảo vệ, câu trả lời 50 câu (Em nói / Mở cho xem)</td>
+</tr>
+<tr>
+<td><code>VP_DEMO.md</code></td>
+<td><code>du_an/docs/VP_DEMO.md</code></td>
+<td>kịch bản 5 tiêu chí trên VP, các thao tác Synchronize, Generate Database, Instant Generator đã bấm thử</td>
+</tr>
+<tr>
+<td><code>TRACEABILITY.md</code></td>
+<td><code>du_an/docs/TRACEABILITY.md</code></td>
+<td>bảng truy vết yêu cầu → use case → lớp → bảng → method → code → test</td>
+</tr>
+<tr>
+<td><code>README_du_an.md</code></td>
+<td><code>du_an/README.md</code></td>
+<td>README tiếng Anh của dự án (cách chạy, cách dựng bài)</td>
+</tr>
+<tr>
+<td><code>gitignore.txt</code></td>
+<td><code>du_an/.gitignore</code></td>
+<td>không đưa đề, bản lưu, file tạm, <code>.env</code> lên git</td>
+</tr>
+<tr>
+<td><code>../tieu_luan/</code></td>
+<td><code>du_an/Nguon/</code></td>
+<td>bộ dựng tiểu luận: <code>config.py</code>, <code>front.py</code>, <code>ch1.py</code> đến <code>ch6.py</code>, <code>back.py</code>, <code>make.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>File đã có thì <strong>giữ nguyên</strong>: script không bao giờ ghi đè, nên chạy lại để bổ sung phần thiếu vẫn an toàn.</p>
+<h2 id="sau-khi-tạo">Sau khi tạo</h2>
+<ol>
+<li>Claude hỏi bạn 8 câu ở <a href="../../CLAUDE.html"><code>CLAUDE.md</code></a> mục 2 và ghi vào <code>du_an/CONTROL.md</code> mục 1.</li>
+<li>Chép đề, ảnh bảng của thầy, ngân hàng câu hỏi vào <code>du_an/De_bai/</code> (từ <code>private/de_bai/</code> và từ lớp của bạn).</li>
+<li>Chép bài cũ (PDF, Word, file VP, code) vào <code>du_an/Luu_tru/&lt;ngày&gt;_ban_cu/</code> để Claude kiểm kê; không sửa bản gốc.</li>
+<li>Sửa <code>du_an/Nguon/config.py</code> (tên, mã sinh viên, lớp, nhóm, tên file nộp) rồi thử dựng:
+<code>python du_an/Nguon/make.py</code> (Mac: <code>python3</code>). Lần đầu ra một bài khung khoảng 18 trang.</li>
+</ol>
+<p>Muốn công khai dự án lên GitHub: đọc <code>gitignore.txt</code> (đã chặn <code>De_bai/</code>, <code>Luu_tru/</code>), và tự hỏi lại trước khi đẩy
+<code>CONTROL.md</code>, <code>docs/DEFENSE.md</code>, <code>docs/VP_DEMO.md</code> (đó là ghi chú ôn thi của bạn, thường nên để riêng tư).</p>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/templates/du_an/README.md">templates/du_an/README.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

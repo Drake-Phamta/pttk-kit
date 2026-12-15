@@ -1,0 +1,32 @@
+# Không đưa lên git (nhất là repo công khai)
+De_bai/
+Luu_tru/
+.env
+*.env
+**/.env
+
+# File tạm của bộ dựng và công cụ soát
+_build/
+__pycache__/
+*.pyc
+*_trang/
+~$*
+
+# Java / Maven, IDE
+app/target/
+target/
+*.class
+.idea/
+.vscode/
+*.iml
+
+# CSDL tạm của SQLite
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Visual Paradigm tự tạo bản sao lưu cạnh file .vpp (dạng 1_Analysis.vpp.bak_000f)
+*.vpp.bak*
+
+# Nhật ký chạy ứng dụng
+*.log

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10. Các bẫy đã gặp | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a class="here" href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-visual-paradigm-giao-diện">1. Visual Paradigm (giao diện)</a></li><li><a href="#2-visual-paradigm-tự-động-hoá-qua-open-api-chỉ-khi-dùng-tool">2. Visual Paradigm (tự động hoá qua Open API, chỉ khi dùng toolkit trong private/toolkit_vp/)</a></li><li><a href="#3-word-và-bộ-dựng-tiểu-luận">3. Word và bộ dựng tiểu luận</a></li><li><a href="#4-java-maven-ứng-dụng">4. Java, Maven, ứng dụng</a></li><li><a href="#5-git-github-bí-mật">5. Git, GitHub, bí mật</a></li><li><a href="#6-ngày-thi">6. Ngày thi</a></li></ul></nav>
+<h1 id="10-các-bẫy-đã-gặp">10. Các bẫy đã gặp</h1>
+<p>Mỗi dòng là một lần mất thời gian thật trong lúc làm bài V6. Đọc trước để khỏi gặp lại.</p>
+<h2 id="1-visual-paradigm-giao-diện">1. Visual Paradigm (giao diện)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bẫy</th>
+<th>Cách tránh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mở một file .vpp khi VP đang chạy: VP thứ hai dừng ở &quot;Workspace in use, please choose a different one&quot;</td>
+<td>chỉ một cửa sổ VP; mở file khác bằng Project → Open. Lỡ rồi: OK, rồi Cancel ở Workspace Launcher</td>
+</tr>
+<tr>
+<td>Hộp What's New hiện mỗi lần mở VP; đổi tuỳ chọn không tắt được</td>
+<td>bấm X, chọn No; tính vào thời gian mở máy trước giờ thi</td>
+</tr>
+<tr>
+<td>Tab ORM Class Detail không thấy</td>
+<td>chỉ lớp có stereotype «ORM Persistable» mới có tab này; kiểm đang mở lớp của data model, không phải lớp phân tích</td>
+</tr>
+<tr>
+<td>Ô Inheritance Strategy luôn hiện <em>Table per class hierarchy</em></td>
+<td>ô đó là chỗ chọn để áp dụng; chiến lược đang dùng là chữ trong ngoặc ở từng lớp con</td>
+</tr>
+<tr>
+<td>Synchronize đề xuất <em>Auto Generate</em> khoá (thêm cột <code>ID</code>)</td>
+<td>chọn khoá cho từng lớp: bấm ô, Home, Enter</td>
+</tr>
+<tr>
+<td>ERD sinh ra có cột <code>CategoryCategoryId</code></td>
+<td>đổi tên cột khoá ngoại bằng tay, ghi rõ trong bài là chỉnh tay</td>
+</tr>
+<tr>
+<td>Bảng <code>Order</code></td>
+<td>ORDER là từ khoá SQL: đổi thành <code>Orders</code></td>
+</tr>
+<tr>
+<td>DDL không có UNIQUE</td>
+<td>VP chỉ viết UNIQUE cho cột đánh dấu unique trong ERD: đánh dấu trước khi Generate Database</td>
+</tr>
+<tr>
+<td>Instant Generator import nhầm lớp</td>
+<td>tên kiểu được khớp với mọi lớp cùng tên trong project: đặt tên lớp duy nhất toàn project</td>
+</tr>
+<tr>
+<td>Kiểu có <code>[]</code> hoặc <code>, </code> thành <code>_</code> trong code sinh</td>
+<td>đặt mảng bằng type modifier <code>[]</code>, không viết vào tên kiểu</td>
+</tr>
+<tr>
+<td>Extend vẽ ngược chiều</td>
+<td>mũi tên extend chỉ vào use case gốc; kiểm lại sau khi vẽ</td>
+</tr>
+<tr>
+<td>Các cách khác nhau cho một mục tiêu bị vẽ thành extend</td>
+<td>dùng generalization tới use case cha trừu tượng</td>
+</tr>
+<tr>
+<td>Action nhận hai luồng vào trong activity</td>
+<td>thêm merge node</td>
+</tr>
+<tr>
+<td>Tên package bị dây đè hoặc lớp con che</td>
+<td>để tên ở tab của package; nền package trong suốt khi dùng làm khung tầng</td>
+</tr>
+<tr>
+<td>Phần tử có nhiều view hiện ký hiệu nhỏ ở góc trong ảnh</td>
+<td>mỗi phần tử một view trên mỗi file, hoặc xoá ký hiệu khi xén ảnh</td>
+</tr>
+<tr>
+<td>Chữ trong Note nhỏ hơn nhãn khác</td>
+<td>đặt cỡ chữ cho Note bằng tay, kiểm trên ảnh</td>
+</tr>
+<tr>
+<td>Ảnh xuất từ bản dùng thử có watermark</td>
+<td>chụp vùng canvas (<a href="03_bieu_do_vp.html"><code>playbook/03</code></a>, mục 5)</td>
+</tr>
+<tr>
+<td>Sơ đồ quá rộng, chữ in ra 3 đến 4 pt</td>
+<td>rộng tối đa khoảng 900 px (trang dọc) hoặc 1450 px (trang ngang) ở zoom 100 %, hoặc tách hình</td>
+</tr>
+<tr>
+<td>Lỡ bấm lung tung trên file tập dượt</td>
+<td>đóng file, Don't Save, mở lại</td>
+</tr>
+<tr>
+<td>Bản dùng thử hết hạn trước buổi thi</td>
+<td>tính ngày từ lúc cài; giữ ảnh mọi sơ đồ và ảnh các bước thao tác làm dự phòng</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-visual-paradigm-tự-động-hoá-qua-open-api-chỉ-khi-dùng-tool">2. Visual Paradigm (tự động hoá qua Open API, chỉ khi dùng toolkit trong <code>private/toolkit_vp/</code>)</h2>
+<ul>
+<li>API trả đối tượng bọc mới mỗi lần gọi: so phần tử bằng <code>getId()</code>, không dùng <code>==</code>.</li>
+<li>Association có thể nằm ở mảng đầu kia: gom cả from-end lẫn to-end.</li>
+<li>Tên package, bảng phải duy nhất toàn project: <code>addChild</code> vào cha trước rồi mới <code>setName</code>, nếu không VP đặt
+&quot;Package2&quot;, &quot;EntityN&quot;.</li>
+<li>Xoá phần tử mô hình bật hộp thoại xác nhận làm treo plugin: đổi tên &quot;_old&quot; thay vì xoá, hoặc dựng project mới.</li>
+<li>Nhãn của connector là hộp trắng đục cao khoảng 18 px: đặt cách dây ít nhất 4 px kẻo che dây; hộp nhãn phải rộng
+hơn chữ khoảng 12 px kẻo VP in &quot;ow...&quot;.</li>
+<li>Khoá ngoại identifying chỉ giữ được khi khoá ngoại có <code>setFrom/setTo</code> và <code>setSyncType(NOT_SYNC)</code>.</li>
+<li>Ghi file yêu cầu cho plugin bằng UTF-8 không BOM. Mở project có thể mất vài phút.</li>
+</ul>
+<h2 id="3-word-và-bộ-dựng-tiểu-luận">3. Word và bộ dựng tiểu luận</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bẫy</th>
+<th>Cách tránh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trang trống nửa dưới</td>
+<td>chuỗi &quot;giữ với đoạn sau&quot; thiếu vài pt: thu hình 0.5 cm, rút câu dẫn, dời hình (<a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/trang_trong.py"><code>tools/trang_trong.py</code></a> chỉ ra trang nào)</td>
+</tr>
+<tr>
+<td>Chèn trang ngang làm hụt nửa trang dọc phía trước</td>
+<td>gom hình ngang thành một khối, đặt cuối mục</td>
+</tr>
+<tr>
+<td>Chú thích bảng hoặc hàng tiêu đề rơi một mình cuối trang</td>
+<td>bộ dựng giữ hàng tiêu đề với hàng đầu; vẫn kiểm bằng <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/soat_pdf.py"><code>tools/soat_pdf.py</code></a></td>
+</tr>
+<tr>
+<td>Word giảm ảnh về 200 ppi khi xuất PDF, chữ nhỏ mờ khi phóng to</td>
+<td>bộ dựng tắt nén ảnh và co ảnh về 265 ppi; Windows xuất bằng <code>ExportAsFixedFormat2</code> với chất lượng ảnh đầy đủ</td>
+</tr>
+<tr>
+<td>Word COM treo khi gọi thẳng từ terminal</td>
+<td><code>make.py</code> chạy Word trong tiến trình riêng có giới hạn thời gian</td>
+</tr>
+<tr>
+<td>Mục lục sai số trang</td>
+<td>cập nhật mục lục (Windows tự làm; Mac bấm tay) rồi mới xuất PDF; <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/soat_pdf.py"><code>tools/soat_pdf.py</code></a> so số trang</td>
+</tr>
+<tr>
+<td>PDF không có tên tác giả</td>
+<td>xuất kèm thuộc tính tài liệu (bộ dựng ghi tác giả từ <code>config.py</code>)</td>
+</tr>
+<tr>
+<td>File .docx của python-docx mang thông tin cũ &quot;Microsoft Macintosh Word 2013&quot;</td>
+<td>bộ dựng ghi lại thuộc tính tài liệu</td>
+</tr>
+<tr>
+<td>PDF trong thư mục nộp bị một trình soạn thảo ghi đè thành chữ</td>
+<td>luôn kiểm file bắt đầu bằng <code>%PDF-</code> (<a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/soat_pdf.py"><code>tools/soat_pdf.py</code></a> in ra); đặt bản nộp chỉ đọc</td>
+</tr>
+<tr>
+<td>Dấu cách không ngắt quanh cả cụm &quot;A → B&quot; làm giãn chữ</td>
+<td>chỉ dính mũi tên với từ trước</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-java-maven-ứng-dụng">4. Java, Maven, ứng dụng</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bẫy</th>
+<th>Cách tránh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maven lỗi trong đường dẫn có dấu (Windows)</td>
+<td>đường dẫn không dấu; hoặc <code>.mvn/jvm.config</code> với <code>-Dfile.encoding=UTF-8</code></td>
+</tr>
+<tr>
+<td><code>mvn clean</code> lỗi khi chạy offline (<code>-o</code>) vì thiếu plugin</td>
+<td>chạy online một lần cho đủ plugin; offline dùng <code>mvn -o package</code></td>
+</tr>
+<tr>
+<td>Jar demo trộn lớp do VS Code biên dịch (ECJ) với lớp của javac</td>
+<td>build jar bằng Maven từ một bản sao sạch, không dựa vào <code>target/</code> VS Code đã chạm</td>
+</tr>
+<tr>
+<td>Test trình duyệt lỗi lần chạy thứ hai</td>
+<td>cần dữ liệu mới: lệnh chạy demo phải reset CSDL</td>
+</tr>
+<tr>
+<td>Số liệu test trong bài cũ hơn code</td>
+<td>chạy lại mọi test trước khi nộp và trước buổi thi; sửa số trong bài</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-git-github-bí-mật">5. Git, GitHub, bí mật</h2>
+<ul>
+<li>Lịch sử git có email cá nhân trong mọi commit: trước khi đẩy lên GitHub, đặt <code>git config user.email</code> thành địa chỉ
+noreply của GitHub (<code>&lt;id&gt;+&lt;tên&gt;@users.noreply.github.com</code>).</li>
+<li>Không đẩy <code>De_bai/</code>, <code>private/</code>, bài của bạn khác, file <code>.env</code>, khoá API. Thêm vào <code>.gitignore</code> ngay từ đầu.</li>
+<li>Muốn đăng trang trình bày: chỉ đăng thứ của mình; thứ riêng mã hoá bằng mật khẩu (xem cách trang này mã hoá gói
+riêng: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/giai_ma.py"><code>tools/giai_ma.py</code></a>, <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/goi-rieng"><code>goi-rieng/</code></a>).</li>
+</ul>
+<h2 id="6-ngày-thi">6. Ngày thi</h2>
+<ul>
+<li>Máy tự khởi động lại để cập nhật ngay trước giờ thi: hoãn cập nhật từ hôm trước.</li>
+<li>Hai cửa sổ VP cùng lúc: &quot;Workspace in use&quot; (mục 1).</li>
+<li>DB Browser giữ khoá file CSDL làm app lỗi ghi: đóng DB Browser trước khi chạy luồng ghi.</li>
+<li>Đi thi với bản bài khác bản đã nộp: mở đúng file trong <code>Bai_nop/</code>.</li>
+<li>Trả lời &quot;code VP sinh chạy được&quot; mà không có bằng chứng: thầy bảo chạy thử là lộ. Chạy <code>compile_generated.py</code> từ
+hôm trước, biết con số.</li>
+</ul>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/10_bay_da_gap.md">playbook/10_bay_da_gap.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

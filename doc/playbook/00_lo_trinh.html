@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00. Lộ trình theo thời gian còn lại | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a class="here" href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#lộ-trình-c-dưới-3-ngày">Lộ trình C: dưới 3 ngày</a></li><li><a href="#lộ-trình-b-3-đến-13-ngày">Lộ trình B: 3 đến 13 ngày</a></li><li><a href="#lộ-trình-a-từ-2-tuần">Lộ trình A: từ 2 tuần</a></li><li><a href="#ước-lượng-thực-tế">Ước lượng thực tế</a></li></ul></nav>
+<h1 id="00-lộ-trình-theo-thời-gian-còn-lại">00. Lộ trình theo thời gian còn lại</h1>
+<p>Chọn lộ trình theo số ngày tới buổi demo hoặc vấn đáp tiếp theo. Mọi lộ trình giữ cùng một thứ tự ưu tiên:</p>
+<ol>
+<li><strong>Năm tiêu chí của thầy</strong> (kế thừa; Data Model → DB; Class Design = lớp phân tích + method; Layer → sinh code;
+Code + Demo) phải thấy được trong bài, trong VP và chạy được trước mặt thầy.</li>
+<li><strong>Ba thao tác VP</strong> sinh viên tự làm trơn tru: Synchronize to ERD, Generate Database, Instant Generator.</li>
+<li><strong>Câu trả lời</strong> cho các câu chắc chắn gặp (&quot;code VP sinh chạy chưa&quot;, &quot;có gì mới&quot;, &quot;có gì ấn tượng&quot;) và cho các
+nhóm câu trọng số cao của ngân hàng 50 câu.</li>
+<li><strong>Bài viết</strong> đủ mục, đúng văn phong, đúng định dạng.</li>
+<li>Phần trang trí (showcase, trang web, slide) chỉ làm khi 1 đến 4 đã xong.</li>
+</ol>
+<p>Bản dùng thử Visual Paradigm chỉ có 30 ngày: cài sao cho 30 ngày đó phủ hết buổi demo và buổi vấn đáp.</p>
+<h2 id="lộ-trình-c-dưới-3-ngày">Lộ trình C: dưới 3 ngày</h2>
+<p>Mục tiêu: bước vào phòng thi chỉ ra được 5 tiêu chí trên chính bài của mình và trả lời được các câu chính. Không viết
+lại tiểu luận nếu thầy không yêu cầu nộp lại; phần bổ sung thể hiện trong VP, trong code và trong lời trả lời.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Giờ</th>
+<th>Việc</th>
+<th>Sản phẩm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 đến 1</td>
+<td>Kiểm kê: Claude đọc bài nộp gần nhất (PDF), danh sách sơ đồ trong file VP, code. Lập bảng 5 tiêu chí × (trang trong bài, sơ đồ VP, trạng thái: có / thiếu / yếu)</td>
+<td><code>du_an/CONTROL.md</code> mục &quot;Kiểm kê&quot;</td>
+</tr>
+<tr>
+<td>1 đến 2</td>
+<td>Kế thừa trong biểu đồ lớp phân tích: lớp cha trừu tượng (ví dụ Product) và các lớp con theo loại hàng của chuyên đề, generalization mũi tên tam giác rỗng; lớp phân tích không kiểu, không id</td>
+<td>sơ đồ VP + ảnh</td>
+</tr>
+<tr>
+<td>2 đến 4</td>
+<td>File Data Model: thêm kiểu, id, multiplicity, role name, «ORM Persistable», Table per subclass; Synchronize to ERD; lưu thêm một <strong>file tập dượt chưa sync</strong></td>
+<td><code>2_DataModel.vpp</code>, <code>2_DataModel_truoc_sync.vpp</code></td>
+</tr>
+<tr>
+<td>4 đến 5</td>
+<td>Generate Database ra DDL; tạo CSDL SQLite thật từ DDL đó; mở bằng DB Browser</td>
+<td>file <code>.ddl</code>, file <code>.db</code></td>
+</tr>
+<tr>
+<td>5 đến 6</td>
+<td>Instant Generator ra code khung; biên dịch thử bằng <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/compile_generated.py"><code>tools/compile_generated.py</code></a>; ghi số lỗi</td>
+<td>câu trả lời &quot;code VP sinh chạy chưa&quot; có số liệu</td>
+</tr>
+<tr>
+<td>6 đến 8</td>
+<td>Kịch bản 5 tiêu chí (mẫu <a href="../templates/du_an/VP_DEMO.html"><code>templates/du_an/VP_DEMO.md</code></a>): mỗi tiêu chí một dòng: trang trong bài, file và sơ đồ VP, một câu nói, một thao tác. Tập 3 lần</td>
+<td><code>du_an/docs/VP_DEMO.md</code></td>
+</tr>
+<tr>
+<td>8 đến 12</td>
+<td>Ngân hàng 50 câu: Claude soạn câu trả lời từ chính dự án (mẫu <a href="../templates/du_an/DEFENSE.html"><code>templates/du_an/DEFENSE.md</code></a>), ưu tiên nhóm 20 % và các câu ghi ở <a href="01_thay_cham_gi.html"><code>playbook/01</code></a>, mục 4. Sinh viên đọc to, sửa thành lời của mình</td>
+<td><code>du_an/docs/DEFENSE.md</code></td>
+</tr>
+<tr>
+<td>12 đến 14</td>
+<td>Thi thử với Claude hai vòng (prompt ở <a href="08_demo_va_van_dap.html"><code>playbook/08</code></a>, mục 6). Ghi câu nào khựng, soạn lại, thi lại câu đó</td>
+<td>danh sách câu yếu đã sửa</td>
+</tr>
+<tr>
+<td>tối trước</td>
+<td>Chuẩn bị máy theo <a href="09_may_moc.html"><code>playbook/09</code></a>, mục 4. Ngủ đủ</td>
+<td>máy sẵn sàng</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nếu chỉ còn vài giờ: làm dòng 1, dòng 5 (câu &quot;code VP sinh chạy chưa&quot;), dòng 6 (kịch bản 5 tiêu chí), tập
+Synchronize một lần trên file tập dượt, rồi thi thử 20 phút.</p>
+<h2 id="lộ-trình-b-3-đến-13-ngày">Lộ trình B: 3 đến 13 ngày</h2>
+<p>Mục tiêu: nâng bài hiện có lên mức bài tham khảo V6 và chuẩn bị đủ cho buổi thi.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ngày</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Kiểm kê như lộ trình C, rồi đối chiếu bài với danh sách mục bắt buộc ở <a href="06_viet_tieu_luan.html"><code>playbook/06</code></a>, mục 2 và với 5 tiêu chí. Lập bảng khoảng trống (mỗi dòng: thiếu gì, nguồn của yêu cầu, cách làm, ước giờ). Chốt kế hoạch với sinh viên</td>
+</tr>
+<tr>
+<td>2 đến 3</td>
+<td>VP: chia thành ba file nối tiếp; sửa ký pháp theo <a href="03_bieu_do_vp.html"><code>playbook/03</code></a>; kế thừa; ORM, Synchronize, Generate Database; file tập dượt; làm sạch mọi sơ đồ theo 15 điểm</td>
+</tr>
+<tr>
+<td>4 đến 5</td>
+<td>Thiết kế: lớp thiết kế có method (tham số, kiểu trả về); tầng và package; sequence thiết kế có khuôn mẫu theo tầng; Instant Generator; code theo đúng tên; test</td>
+</tr>
+<tr>
+<td>6 đến 8</td>
+<td>Tiểu luận: chuyển sang bộ dựng <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates/tieu_luan"><code>templates/tieu_luan/</code></a> (hoặc giữ file Word nếu đã quen), viết các mục thiếu, cập nhật hình, chạy bộ soát, soát độc lập</td>
+</tr>
+<tr>
+<td>9 trở đi</td>
+<td>DEFENSE, VP_DEMO, thi thử ba vòng; sửa câu yếu; chuẩn bị máy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ít hơn 9 ngày: rút ngắn mỗi khối nhưng giữ thứ tự; phần tiểu luận chỉ làm các mục thầy chấm.</p>
+<h2 id="lộ-trình-a-từ-2-tuần">Lộ trình A: từ 2 tuần</h2>
+<p>Làm từ đầu theo <a href="02_quy_trinh.html"><code>playbook/02_quy_trinh.md</code></a>, mỗi bước qua cổng chất lượng ở <a href="../CLAUDE.html"><code>CLAUDE.md</code></a>, mục 6.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tuần</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Chọn chuyên đề thương mại điện tử của riêng mình. Chương 1: bối cảnh, bên liên quan, quy trình As-Is và To-Be (BPMN), vấn đề và nguyên nhân gốc, luật nghiệp vụ, trạng thái giao dịch, yêu cầu chức năng và phi chức năng, use case tổng quát và chi tiết, đặc tả. Chương 2: lớp phân tích có kế thừa, activity, context, DFD mức 1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Chương 3: chọn một thành phần AI làm thật được và đo được (theo ghi chú AI của thầy). Chương 4: data model, Synchronize, Generate Database, chuẩn hoá. Chương 5: lớp thiết kế, tầng, sequence, Instant Generator</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Chương 6: code, test, demo. Dựng tiểu luận, soát, soát độc lập. DEFENSE, VP_DEMO, thi thử</td>
+</tr>
+</tbody>
+</table></div>
+<p>Ghi tiến độ vào <code>du_an/CONTROL.md</code> mỗi ngày: đã xong gì (kèm cách kiểm), còn gì, quyết định nào và vì sao.</p>
+<h2 id="ước-lượng-thực-tế">Ước lượng thực tế</h2>
+<p>Bài tham khảo đi từ bản V2 (21/10) tới V6 (15/12), khoảng tám tuần, qua nhiều vòng sửa theo góp ý của thầy. Bộ kit giúp bỏ qua các vòng đi sai
+(đã ghi ở <a href="01_thay_cham_gi.html"><code>playbook/01</code></a>, mục 5 và <a href="10_bay_da_gap.html"><code>playbook/10</code></a>), nhưng không bỏ được thời gian sinh viên cần để tự làm và hiểu.
+Nếu thời gian ít, làm ít mục mà chắc; một mục sinh viên không giải thích được còn hại hơn là thiếu mục đó.</p>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/00_lo_trinh.md">playbook/00_lo_trinh.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

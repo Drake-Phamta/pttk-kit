@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05. Thiết kế, sinh code, code chạy | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a class="here" href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-lớp-thiết-kế">1. Lớp thiết kế</a></li><li><a href="#2-ba-tầng-và-package-q16-đến-q25">2. Ba tầng và package (Q16 đến Q25)</a></li><li><a href="#3-giao-dịch-và-toàn-vẹn-q41-q42">3. Giao dịch và toàn vẹn (Q41, Q42)</a></li><li><a href="#4-sequence-thiết-kế">4. Sequence thiết kế</a></li><li><a href="#5-instant-generator-layer-sinh-code">5. Instant Generator (Layer → sinh code)</a></li><li><a href="#6-code-sinh-ra-từ-visual-paradigm-hiện-tại-chạy-chưa">6. &amp;quot;Code sinh ra từ Visual Paradigm hiện tại chạy chưa?&amp;quot;</a></li><li><a href="#7-code">7. Code</a></li><li><a href="#8-kiểm-tra-nhất-quán-và-test-q43-q44-q45">8. Kiểm tra nhất quán và test (Q43, Q44, Q45)</a></li></ul></nav>
+<h1 id="05-thiết-kế-sinh-code-code-chạy">05. Thiết kế, sinh code, code chạy</h1>
+<p>Tiêu chí 3 (Class Design = lớp phân tích + method), 4 (Layer → sinh code), 5 (Code + Demo), và các nhóm 4, 5, 6, 8, 9
+của ngân hàng câu hỏi. Nhóm 4 đến 8 cộng lại là 60 % trọng số (nhóm 7 về CSDL ở <a href="04_data_model_db.html"><code>playbook/04_data_model_db.md</code></a>);
+nhóm 9 (toàn vẹn, giao dịch, test) không có trọng số riêng nhưng thầy vẫn hỏi.</p>
+<h2 id="1-lớp-thiết-kế">1. Lớp thiết kế</h2>
+<ul>
+<li>Giữ <strong>đúng các lớp của data model</strong> (cùng tên, cùng thuộc tính, cùng kiểu), thêm <strong>method có tham số và kiểu trả
+về</strong>. Lớp con ghi đè method của lớp cha (bài V6: <code>kind()</code>, <code>specs()</code> ở các lớp con của Product).</li>
+<li>Method lấy từ các bước của use case: mỗi bước &quot;hệ thống làm X&quot; thành một method của service, gọi xuống DAO và model.</li>
+<li>Luật nghiệp vụ đặt ở model khi chỉ cần dữ liệu của một đối tượng (<code>Cart.addItem</code> kiểm tồn kho, số lượng), ở service
+khi cần nhiều đối tượng hoặc giao dịch (<code>OrderService.placeOrder</code>); DAO chỉ đọc ghi (Q28).</li>
+<li>Bảng chuyển trạng thái đơn hàng ở <strong>một chỗ</strong> (bài V6: <code>OrderStatus</code> theo BR09), không rải boolean trong controller.</li>
+<li>Mục &quot;What I updated&quot;: liệt kê cái gì đổi từ data model sang thiết kế (method thêm, lớp thêm như DAO, service,
+controller, DTO), và vì sao.</li>
+</ul>
+<h2 id="2-ba-tầng-và-package-q16-đến-q25">2. Ba tầng và package (Q16 đến Q25)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Package (bài V6, gốc <code>vn.ptit.ecom</code>)</th>
+<th>Trách nhiệm</th>
+<th>Không được</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Presentation</td>
+<td><code>controller</code> (+ trang HTML/JS)</td>
+<td>nhận HTTP, kiểm định dạng đầu vào, gọi service, trả JSON</td>
+<td>chạy SQL, giữ luật nghiệp vụ, mở giao dịch (Q24, Q48)</td>
+</tr>
+<tr>
+<td>Business Logic</td>
+<td><code>service</code>, <code>model</code>, <code>ai</code></td>
+<td>một bước use case = một method service = một giao dịch; luật nghiệp vụ</td>
+<td>biết HTTP</td>
+</tr>
+<tr>
+<td>Data Access</td>
+<td><code>dao</code> (interface + Impl), <code>integration</code> (cổng thanh toán)</td>
+<td>SQL theo tên bảng VP sinh, ánh xạ dòng sang model</td>
+<td>quyết định nghiệp vụ</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Phụ thuộc chỉ đi xuống; không có vòng giữa package (Q20: Order cần Product thì <code>OrderService</code> gọi <code>ProductDAO</code>
+hoặc <code>ProductService</code>, không để <code>ProductService</code> gọi ngược <code>OrderService</code>).</li>
+<li>Phân rã theo nghiệp vụ hay theo tầng (Q18): bài V6 chia theo tầng ở mức package gốc, theo nghiệp vụ ở mức lớp
+(<code>OrderService</code>, <code>CartService</code>...). Nói được vì sao chọn và nhược điểm của cách kia.</li>
+<li>Đổi hệ quản trị CSDL (Q25): chỉ DAO Impl và DDL đổi; interface DAO, service, controller giữ nguyên.</li>
+</ul>
+<h2 id="3-giao-dịch-và-toàn-vẹn-q41-q42">3. Giao dịch và toàn vẹn (Q41, Q42)</h2>
+<ul>
+<li>Service sở hữu giao dịch: đặt hàng = tạo Orders + các OrderItem + giữ tồn kho trong <strong>một</strong> giao dịch; lỗi ở bất kỳ
+bước nào thì rollback hết.</li>
+<li>Giữ tồn kho bằng một câu UPDATE có điều kiện (<code>... SET StockQuantity = StockQuantity - ? WHERE ProductId = ? AND StockQuantity &gt;= ?</code>) để hai khách không cùng mua đơn vị cuối cùng; kiểm số dòng bị ảnh hưởng.</li>
+<li>Gọi hệ thống ngoài (cổng thanh toán) nằm ngoài giao dịch; ghi kết quả trong một giao dịch ngắn sau đó.</li>
+<li>Có test chứng minh: bài V6 có test cố ý làm lỗi lúc ghi đơn để kiểm rollback (đoạn lỗi &quot;simulated failure&quot; in ra
+giữa lúc chạy test là cố ý).</li>
+</ul>
+<h2 id="4-sequence-thiết-kế">4. Sequence thiết kế</h2>
+<ul>
+<li>Mỗi use case chính một sequence (bài V6: 4 sequence cho giỏ hàng, đặt hàng, thanh toán, tìm kiếm AI). Lifeline có
+khuôn mẫu theo tầng (<a href="03_bieu_do_vp.html"><code>playbook/03</code></a>, mục 3).</li>
+<li>Message là method có thật của lớp thiết kế. Sau khi có code, lập bảng <strong>message → dòng code</strong> (dòng gọi và dòng
+định nghĩa); bài mẫu thầy chỉ có bảng này, bài V6 sinh bằng <code>tools/seq_to_code.py</code> của dự án tham khảo. Thầy hỏi
+&quot;message số 5 là dòng code nào&quot; thì mở đúng dòng (VS Code: Ctrl+P, gõ <code>OrderService.java:56</code>).</li>
+</ul>
+<h2 id="5-instant-generator-layer-sinh-code">5. Instant Generator (Layer → sinh code)</h2>
+<ol>
+<li>Mở <code>3_Design.vpp</code>. <strong>Tools → Code → Instant Generator...</strong></li>
+<li><em>Language</em> = <strong>Java</strong>. Ở <em>Select elements for code generation</em> chọn tab <strong>Model Elements</strong>, tick <strong>chỉ thư mục
+Design</strong> (không tick các thư mục yêu cầu, phân tích, data model).</li>
+<li>Giữ tuỳ chọn mặc định (Attribute prefix <code>_</code>, Parameter prefix <code>a</code>).</li>
+<li><em>Output path</em>: một <strong>thư mục trống</strong> (ví dụ <code>Desktop/codegen</code>) → <strong>Generate</strong>.</li>
+<li>Khung <em>Generator Output</em> liệt kê các file: mỗi lớp thiết kế một file <code>.java</code>, đặt theo package. Chép vào
+<code>docs/evidence/vp_codegen/</code> làm bằng chứng; bài V6 sinh 80 file.</li>
+</ol>
+<p>Bẫy của Instant Generator: tên kiểu trong mô hình được khớp với mọi lớp cùng tên trong project (lớp <code>Result</code> ở hai
+package thì import nhầm); kiểu có <code>[]</code> hoặc <code>, </code> trong tên bị đổi thành <code>_</code> (đặt mảng bằng type modifier <code>[]</code>, không
+viết trong tên kiểu).</p>
+<h2 id="6-code-sinh-ra-từ-visual-paradigm-hiện-tại-chạy-chưa">6. &quot;Code sinh ra từ Visual Paradigm hiện tại chạy chưa?&quot;</h2>
+<p>Câu thầy hỏi ở buổi demo 19/11. Câu trả lời đúng: <strong>tự nó không chạy, và không được sinh ra để chạy; ứng dụng là bộ
+khung đó cộng phần thân em viết, và đây là bằng chứng.</strong></p>
+<p>Chuẩn bị:</p>
+<ol>
+<li>Từ thư mục gốc của kit, chạy <code>python tools/compile_generated.py du_an/&lt;thư mục code VP sinh&gt;</code> (cần JDK 17).
+Script chép code sang thư mục tạm, biên dịch hai lần bằng javac (lần đầu nguyên trạng; lần hai sau khi sửa các lỗi
+cú pháp trong bản sao) và đếm thân method.</li>
+<li>Kết quả của bài V6 để so: 5 lỗi cú pháp ở 4 file (vararg viết thành <code>import</code>, wildcard viết thành <code>_</code>, enum thiếu
+dấu <code>;</code>); sửa 5 lỗi đó thì còn 227 lỗi, 226 là &quot;cannot find symbol&quot; vì ngoài <code>java.util.Vector</code> VP chỉ import lớp
+của mô hình (không có <code>List</code>, <code>Map</code>, thư viện); mọi thân method, trừ 3 getter, chỉ ném
+<code>UnsupportedOperationException</code>.</li>
+<li>Nói được phần mình viết thêm: thân method, câu SQL, giao dịch, import thư viện, cấu hình chạy. Một script
+(<code>tests/vpgen_vs_code.py</code> của dự án tham khảo) kiểm code thật vẫn có mọi lớp, field, method mà VP sinh.</li>
+<li>Trong bài: một mục riêng (bài V6: 5.5.6 &quot;Does the generated code run?&quot;) với số liệu thật và một ví dụ đi trọn một
+method từ sơ đồ lớp tới màn hình (bài V6: <code>Cart.addItem</code> tới thông báo BR02 trên cửa hàng).</li>
+</ol>
+<p>Câu mẫu (nói bằng lời của mình): <em>&quot;Dạ, code VP sinh ra là khung: javac báo 5 lỗi cú pháp ở 4 file, sửa xong còn
+khoảng 220 lỗi thiếu import, và mọi thân hàm chỉ ném UnsupportedOperationException. Nó không được sinh ra để chạy.
+Ứng dụng của em giữ đúng các lớp, field, method của khung đó và em viết phần thân; script này kiểm điều đó, và ứng
+dụng chạy đây ạ.&quot;</em></p>
+<h2 id="7-code">7. Code</h2>
+<ul>
+<li>Bài V6: Java 17, Spring Boot 3.2, SQLite (sqlite-jdbc), DAO viết bằng JDBC thuần (không JPA/Hibernate, để phần ánh
+xạ hiện rõ cho thầy xem; stereotype ORM Persistable chỉ để VP sinh bảng). Giao diện: trang HTML + JS gọi REST.</li>
+<li>Package code = package thiết kế; tên lớp, method, field = tên trong VP; SQL dùng tên bảng, cột VP sinh.</li>
+<li>Màn hình nào cũng chỉ ra được code tương ứng; bài V6 có chế độ &quot;design lens&quot; (Alt+L) hiện method view, endpoint,
+controller, service, DAO và bảng của từng phần màn hình. Không bắt buộc, nhưng là điểm &quot;ấn tượng&quot;.</li>
+<li>Dữ liệu mẫu đủ để demo mọi luồng (khách thường, khách VIP, nhân viên, thẻ thanh toán được chấp nhận và bị từ chối).</li>
+<li>Một lệnh chạy demo với dữ liệu mới (bài V6: <code>CHAY_DEMO.bat</code> reset CSDL rồi mở trình duyệt).</li>
+</ul>
+<h2 id="8-kiểm-tra-nhất-quán-và-test-q43-q44-q45">8. Kiểm tra nhất quán và test (Q43, Q44, Q45)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kiểm</th>
+<th>Bài V6</th>
+<th>Trả lời câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thiết kế ↔ code</td>
+<td><code>tests/design_vs_code.py</code>: 72 lớp, 169 thuộc tính, 134 thao tác, 48 lời gọi của sequence đều có trong code</td>
+<td>&quot;code có đúng thiết kế không&quot;</td>
+</tr>
+<tr>
+<td>VP sinh ↔ code</td>
+<td><code>tests/vpgen_vs_code.py</code>: code có mọi lớp, field, method Instant Generator sinh</td>
+<td>&quot;code sinh ra khác code thật thế nào&quot;</td>
+</tr>
+<tr>
+<td>DDL VP ↔ schema app</td>
+<td><code>db/compare_schema.py</code></td>
+<td>&quot;database có đúng data model không&quot;</td>
+</tr>
+<tr>
+<td>Unit + integration</td>
+<td>24 JUnit (<code>mvn test</code>), có test rollback và test bán đơn vị cuối</td>
+<td>Q42, Q43</td>
+</tr>
+<tr>
+<td>API</td>
+<td>36 kiểm tra HTTP (<code>tests/smoke_api.py</code>)</td>
+<td>Q44</td>
+</tr>
+<tr>
+<td>End-to-end</td>
+<td>30 kiểm tra trên trình duyệt (Playwright)</td>
+<td>Q46</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mỗi con số trong bài phải lấy từ lần chạy thật gần nhất; chạy lại trước buổi thi.</p>
+<p>Bẫy build (bài V6 gặp ngày 15/12): jar demo từng trộn lớp do extension Java của VS Code biên dịch (trình biên dịch
+ECJ) với lớp của javac. Build jar nộp và demo bằng Maven từ một bản sao sạch (<code>mvn -q package</code>), không dựa vào thư mục
+<code>target/</code> mà VS Code đã chạm vào.</p>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/05_thiet_ke_code.md">playbook/05_thiet_ke_code.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

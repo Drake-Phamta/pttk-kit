@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill cho Claude Code | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="../playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="../playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="../playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="../playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="../playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="../playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="../playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="../playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="../playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="../playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="../playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="../playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a class="here" href="README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+
+<h1 id="skill-cho-claude-code">Skill cho Claude Code</h1>
+<p><code>python tools/cai_dat.py</code> (Mac: <code>python3</code>) chép cả ba thư mục vào <code>~/.claude/skills/</code>. Skill đã có cùng tên thì bản
+cũ được đổi tên thành <code>&lt;tên&gt;.bak-&lt;ngày&gt;</code> trước khi chép. Claude Code tự nhận skill ở phiên mới.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>Làm gì</th>
+<th>Windows</th>
+<th>macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pttk-ptit</code></td>
+<td>trỏ Claude tới bộ kit này (CLAUDE.md, playbook) ở bất kỳ thư mục nào bạn mở Claude</td>
+<td>có</td>
+<td>có</td>
+</tr>
+<tr>
+<td><code>tieu-luan-ptit</code></td>
+<td>tiểu luận, báo cáo <strong>tiếng Việt</strong> theo mẫu PTIT (bìa khung đôi, mục lục, trích dẫn [n] chuẩn Việt Nam, bộ soát) cho các môn khác</td>
+<td>có (cần Word, <code>pip install pywin32</code>)</td>
+<td>phần dựng cần Word qua COM nên <strong>không chạy</strong>; các tài liệu <code>references/</code> (định dạng, trích dẫn, viết nội dung, soát lỗi) vẫn dùng được</td>
+</tr>
+<tr>
+<td><code>slide-thuyet-trinh</code></td>
+<td>slide PowerPoint có hiệu ứng thật, chữ tiếng Việt chuẩn, bộ soát</td>
+<td>có (cần PowerPoint, <code>pip install pywin32</code>)</td>
+<td>phần dựng cần PowerPoint qua COM nên <strong>không chạy</strong>; tài liệu <code>references/</code> (thiết kế, kịch bản, soát lỗi) vẫn dùng được</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tiểu luận môn PTTK HTTT viết bằng tiếng Anh: dùng bộ dựng <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates/tieu_luan"><code>templates/tieu_luan/</code></a> (chạy cả Windows và Mac), không
+dùng <code>tieu-luan-ptit</code>.</p>
+<p>Hai skill sau được làm cho các bài khác (một báo cáo nhóm môn tài chính, hai bộ slide bảo vệ tháng 11/2026); tên
+người trong ví dụ đã được thay bằng tên giả.</p>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/skills/README.md">skills/README.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

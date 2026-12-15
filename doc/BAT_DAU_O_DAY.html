@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bắt đầu ở đây | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../giai-ma.html">Gói riêng</a>
+    <a href="../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a class="here" href="BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#bước-1-tải-bộ-kit">Bước 1. Tải bộ kit</a></li><li><a href="#bước-2-cài-công-cụ">Bước 2. Cài công cụ</a></li><li><a href="#bước-3-giải-mã-gói-riêng">Bước 3. Giải mã gói riêng</a></li><li><a href="#bước-4-lấy-dự-án-tham-khảo-nên-làm">Bước 4. Lấy dự án tham khảo (nên làm)</a></li><li><a href="#bước-5-mở-claude-code-trong-thư-mục-kit">Bước 5. Mở Claude Code trong thư mục kit</a></li><li><a href="#những-việc-chỉ-bạn-làm-được">Những việc chỉ bạn làm được</a></li><li><a href="#ba-câu-gần-như-chắc-chắn-gặp">Ba câu gần như chắc chắn gặp</a></li><li><a href="#cấu-trúc-thư-mục">Cấu trúc thư mục</a></li></ul></nav>
+<h1 id="bắt-đầu-ở-đây">Bắt đầu ở đây</h1>
+<p>Bộ kit này gói lại toàn bộ cách làm môn <strong>Phân tích và thiết kế hệ thống thông tin</strong> (PTIT) từ một bài đã đi hết
+môn: tiểu luận V6 (141 trang), ba file Visual Paradigm, CSDL sinh từ VP, ứng dụng chạy được, bộ test, kịch bản demo
+và câu trả lời cho ngân hàng 50 câu vấn đáp. Nó có hai phần:</p>
+<ol>
+<li><strong>Làm sản phẩm tốt nhất</strong>: quy trình, chuẩn sơ đồ, cách viết, bộ dựng tiểu luận, các script soát lỗi.</li>
+<li><strong>Qua buổi demo và vấn đáp</strong>: thầy chấm gì, kịch bản 5 tiêu chí, thao tác VP trước mặt thầy, thi thử với Claude.</li>
+</ol>
+<blockquote>
+<p>Buổi demo hoặc vấn đáp của bạn còn <strong>dưới 3 ngày</strong>? Làm bước 1 đến 5 bên dưới (khoảng 30 phút), rồi nói với Claude:
+&quot;Tôi đi lộ trình C&quot;. Lộ trình C ở <a href="playbook/00_lo_trinh.html"><code>playbook/00_lo_trinh.md</code></a>.</p>
+</blockquote>
+<h2 id="bước-1-tải-bộ-kit">Bước 1. Tải bộ kit</h2>
+<ul>
+<li>Trên trang của kit (https://drake-phamta.github.io/pttk-kit/) bấm <strong>Tải trọn bộ kit (.zip)</strong> (khoảng 60 MB, có
+cả tiểu luận V6 và gói riêng đã mã hoá), giải nén. Thư mục giải nén ra tên <code>pttk-kit-main</code>: đổi tên thành
+<code>pttk-kit</code>.
+<ul>
+<li>Windows: đặt thành <code>D:\pttk-kit</code> (đường dẫn <strong>không dấu tiếng Việt, không dấu cách</strong>, nếu không Maven và
+PowerShell sẽ lỗi).</li>
+<li>Mac: đặt thành <code>~/pttk-kit</code> (thư mục nhà của bạn).</li>
+</ul>
+</li>
+<li>Hoặc, nếu có Git: <code>git clone https://github.com/Drake-Phamta/pttk-kit.git D:\pttk-kit</code> (Mac: <code>~/pttk-kit</code>).</li>
+</ul>
+<h2 id="bước-2-cài-công-cụ">Bước 2. Cài công cụ</h2>
+<ol>
+<li>
+<p>Cài Python 3.10 trở lên.</p>
+<ul>
+<li>Windows: python.org, khi cài tick <strong>Add python.exe to PATH</strong>.</li>
+<li>Mac: <code>brew install python</code> (cài Homebrew ở brew.sh nếu chưa có), hoặc bản cài của python.org.</li>
+</ul>
+</li>
+<li>
+<p>Mở terminal trong thư mục kit và chạy:</p>
+<ul>
+<li>Windows (PowerShell): <code>python tools\cai_dat.py</code></li>
+<li>Mac (Terminal): <code>python3 tools/cai_dat.py</code></li>
+</ul>
+<p>Script kiểm tra và cài các gói Python cần cho bộ dựng và bộ soát, chép ba skill vào <code>~/.claude/skills</code>, rồi in
+bảng những gì còn thiếu (Java 17, Maven, Visual Paradigm, DB Browser for SQLite, Word). Cài phần còn thiếu theo
+<a href="playbook/09_may_moc.html"><code>playbook/09_may_moc.md</code></a>.</p>
+</li>
+</ol>
+<h2 id="bước-3-giải-mã-gói-riêng">Bước 3. Giải mã gói riêng</h2>
+<p>Gói riêng chứa những thứ không được để công khai: ngân hàng 50 câu vấn đáp, tài liệu môn của thầy, bài mẫu thầy chỉ
+định, bản Word của tiểu luận V6, ghi chú bảo vệ, kịch bản thao tác VP, nhật ký dự án, toolkit tự động hoá VP.</p>
+<p>Mật khẩu: hỏi người gửi kit cho bạn. Hai cách, chọn một:</p>
+<ol>
+<li><strong>Dòng lệnh (nên dùng)</strong>: <strong>bạn tự chạy</strong> trong cửa sổ PowerShell (Mac: Terminal) mở ở thư mục kit:
+<code>python tools/giai_ma.py</code> (Mac: <code>python3</code>), gõ mật khẩu (không hiện chữ khi gõ), Enter. Script giải mã hai file
+trong <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/goi-rieng"><code>goi-rieng/</code></a> và giải nén thẳng vào <code>private/</code>. Cần gói <code>cryptography</code>, bước 2 đã cài. Đừng nhờ Claude chạy
+lệnh này và đừng dán mật khẩu vào khung chat: Claude không gõ mật khẩu hộ được, còn mật khẩu dán vào chat sẽ nằm
+lại trong lịch sử phiên.</li>
+<li><strong>Trình duyệt</strong>: mở trang <strong>Gói riêng</strong> (https://drake-phamta.github.io/pttk-kit/giai-ma.html), nhập mật khẩu,
+tải hai file zip, giải nén <strong>vào thư mục <code>private/</code> của kit</strong> theo hướng dẫn trên trang (Windows: Extract All;
+Mac: lệnh <code>unzip</code>).</li>
+</ol>
+<p>Kết quả đúng: có file <code>private/MUC_LUC.md</code>; mở file đó để biết gói riêng có gì.</p>
+<p>Không đưa <code>private/</code> lên GitHub hay gửi cho người khác. File <code>.gitignore</code> của kit đã loại nó.</p>
+<h2 id="bước-4-lấy-dự-án-tham-khảo-nên-làm">Bước 4. Lấy dự án tham khảo (nên làm)</h2>
+<pre><code>git clone --depth 1 https://github.com/Drake-Phamta/abc-online-shop reference/abc-online-shop
+</code></pre>
+<p>Claude sẽ đọc code, test, 3 file VP và nguồn tiểu luận trong đó để học cách làm (không chép, xem <a href="playbook/11_dung_tai_lieu_tham_khao.html"><code>playbook/11</code></a>).
+Không có Git thì tải zip ở trang GitHub đó (Code &gt; Download ZIP) và giải nén vào <code>reference/abc-online-shop</code>.</p>
+<h2 id="bước-5-mở-claude-code-trong-thư-mục-kit">Bước 5. Mở Claude Code trong thư mục kit</h2>
+<pre><code>cd D:\pttk-kit        (Mac: cd ~/pttk-kit)
+claude
+</code></pre>
+<p>Dán câu đầu tiên:</p>
+<blockquote>
+<p>Đọc CLAUDE.md và playbook/00_lo_trinh.md. Hỏi tôi các câu ở mục 2 của CLAUDE.md, rồi lập kế hoạch theo lộ trình
+hợp với thời gian tôi còn. Dự án của tôi đặt ở du_an/.</p>
+</blockquote>
+<p>Claude sẽ tạo khung dự án <code>du_an/</code> bằng <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/tao_du_an.py"><code>tools/tao_du_an.py</code></a> (thư mục, nhật ký <code>CONTROL.md</code>, mẫu ghi chú bảo vệ,
+bộ dựng tiểu luận). Bài cũ của bạn (PDF, Word, file VP, code) chép vào <code>du_an/Luu_tru/</code> theo hướng dẫn Claude đưa,
+hoặc đưa đường dẫn cho Claude.</p>
+<h2 id="những-việc-chỉ-bạn-làm-được">Những việc chỉ bạn làm được</h2>
+<ul>
+<li><strong>Vẽ sơ đồ trong Visual Paradigm bằng tay mình.</strong> Claude chỉ từng bước và soát ảnh. Thầy bảo thao tác trực tiếp
+trên VP; người soạn kit từng bị thầy nghi &quot;không tự làm&quot;.</li>
+<li><strong>Tập ba thao tác VP</strong> tới mức làm trơn tru: <em>Synchronize to Entity Relationship Diagram</em>, <em>Generate Database</em>,
+<em>Instant Generator</em> (<a href="playbook/04_data_model_db.html"><code>playbook/04</code></a>, <a href="playbook/05_thiet_ke_code.html"><code>playbook/05</code></a>).</li>
+<li><strong>Đọc và hiểu từng câu của bài mình.</strong> Câu nào không giải thích được thì sửa cho tới khi giải thích được.</li>
+<li><strong>Tập trả lời thành tiếng</strong> với Claude đóng vai thầy (<a href="playbook/08_demo_va_van_dap.html"><code>playbook/08_demo_va_van_dap.md</code></a>, mục 6).</li>
+</ul>
+<h2 id="ba-câu-gần-như-chắc-chắn-gặp">Ba câu gần như chắc chắn gặp</h2>
+<ol>
+<li>&quot;Biểu đồ lớp phân tích có kế thừa không? Data model sinh từ đâu?&quot; (mở VP, chỉ mũi tên tam giác rỗng, làm
+Synchronize trên file tập dượt).</li>
+<li>&quot;Code sinh ra từ Visual Paradigm hiện tại chạy chưa?&quot; (câu trả lời trung thực có số liệu, <a href="playbook/05_thiet_ke_code.html"><code>playbook/05</code></a>, mục 6).</li>
+<li>&quot;Bài có gì mới? Có gì ấn tượng?&quot; (bảng thay đổi có lý do; ba điểm bạn tự hào nhất, mỗi điểm có thứ để mở ra xem).</li>
+</ol>
+<h2 id="cấu-trúc-thư-mục">Cấu trúc thư mục</h2>
+<pre><code>pttk-kit/
+  CLAUDE.md               hướng dẫn cho Claude (tự nạp khi mở Claude Code ở đây)
+  BAT_DAU_O_DAY.md        file này
+  playbook/               12 tài liệu: lộ trình, thầy chấm gì, quy trình, VP, data model, thiết kế và code,
+                          viết, dựng và soát, demo và vấn đáp, máy móc, bẫy, dùng tài liệu tham khảo
+  templates/du_an/        khung dự án của bạn (CONTROL, DEFENSE, VP_DEMO, TRACEABILITY mẫu)
+  templates/tieu_luan/    bộ dựng tiểu luận Word/PDF theo mẫu bài V6, 6 chương mẫu
+  tools/                  tạo dự án, soát, giải mã, cài đặt; chạy được trên Windows và Mac
+  skills/                 ba skill cho Claude Code
+  downloads/              tiểu luận V6 (tieu_luan_V6_tham_khao.pdf)
+  goi-rieng/              gói riêng đã mã hoá (hai file .enc)
+  index.html, giai-ma.html, doc/, assets/   trang web của kit (doc/ dựng bằng tools/dung_web.py)
+  private/                gói riêng sau khi giải mã (không lên GitHub)
+  reference/              dự án tham khảo (tự clone)
+  du_an/                  dự án của bạn
+</code></pre>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/BAT_DAU_O_DAY.md">BAT_DAU_O_DAY.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

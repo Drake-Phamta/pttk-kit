@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09. Máy móc: Windows và Mac | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a class="here" href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-danh-sách-công-cụ">1. Danh sách công cụ</a></li><li><a href="#2-windows">2. Windows</a></li><li><a href="#3-macos">3. macOS</a></li><li><a href="#4-chuẩn-bị-máy-trước-buổi-demo-hoặc-vấn-đáp">4. Chuẩn bị máy trước buổi demo hoặc vấn đáp</a></li></ul></nav>
+<h1 id="09-máy-móc-windows-và-mac">09. Máy móc: Windows và Mac</h1>
+<p><code>python tools/cai_dat.py</code> (Mac: <code>python3</code>) kiểm và in bảng những gì còn thiếu. Bảng dưới là cách cài từng thứ.</p>
+<h2 id="1-danh-sách-công-cụ">1. Danh sách công cụ</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Công cụ</th>
+<th>Dùng để</th>
+<th>Bắt buộc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visual Paradigm 18 (bản dùng thử Enterprise 30 ngày)</td>
+<td>mọi sơ đồ; Synchronize, Generate Database, Instant Generator</td>
+<td>có</td>
+</tr>
+<tr>
+<td>JDK 17 (Eclipse Temurin)</td>
+<td>code Java, biên dịch code VP sinh</td>
+<td>có nếu code bằng Java</td>
+</tr>
+<tr>
+<td>Maven 3.9</td>
+<td>build, test</td>
+<td>có nếu dùng Maven</td>
+</tr>
+<tr>
+<td>Python 3.10 trở lên</td>
+<td>bộ dựng tiểu luận, bộ soát, script kiểm</td>
+<td>có</td>
+</tr>
+<tr>
+<td>Word (Microsoft 365)</td>
+<td>cập nhật mục lục, xuất PDF</td>
+<td>nên có (thay thế: LibreOffice, xem <a href="07_dung_va_soat.html"><code>playbook/07</code></a>)</td>
+</tr>
+<tr>
+<td>DB Browser for SQLite</td>
+<td>mở CSDL sinh từ DDL của VP trước mặt thầy</td>
+<td>nên có</td>
+</tr>
+<tr>
+<td>VS Code (+ Extension Pack for Java)</td>
+<td>đọc, sửa code, mở nhanh file:dòng khi thầy hỏi</td>
+<td>nên có</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>lưu lịch sử dự án, clone dự án tham khảo</td>
+<td>nên có</td>
+</tr>
+<tr>
+<td>Node.js 20 trở lên</td>
+<td>chỉ khi viết test trình duyệt bằng Playwright</td>
+<td>tuỳ</td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>làm việc với bộ kit</td>
+<td>có</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-windows">2. Windows</h2>
+<ol>
+<li><strong>Visual Paradigm</strong>: tải bộ cài Windows 64-bit ở visual-paradigm.com (Download). Lần mở đầu: hộp <em>Default Client
+Configuration</em> bấm Skip; màn hình giấy phép chọn <strong>Evaluate</strong> (bản Enterprise 30 ngày; lần cài của bài V6 không phải
+nhập email). Hộp <strong>What's New</strong> hiện mỗi lần mở: bấm X, chọn No.</li>
+<li><strong>JDK 17</strong>: adoptium.net, bộ cài MSI Temurin 17; khi cài bật mục <em>Set JAVA_HOME</em>. Hoặc
+<code>winget install EclipseAdoptium.Temurin.17.JDK</code>. Kiểm: <code>java -version</code>, <code>javac -version</code>.</li>
+<li><strong>Maven</strong>: tải zip ở maven.apache.org, giải nén vào <code>C:\tools\maven</code>, thêm <code>C:\tools\maven\bin</code> vào PATH (Start →
+&quot;Edit the system environment variables&quot; → Environment Variables). Kiểm: <code>mvn -v</code>.</li>
+<li><strong>Python</strong>: python.org, tick <strong>Add python.exe to PATH</strong>. Kiểm: <code>python --version</code>.</li>
+<li><strong>Git</strong>: git-scm.com. <strong>VS Code</strong>: code.visualstudio.com. <strong>DB Browser for SQLite</strong>: sqlitebrowser.org.</li>
+<li><strong>Word</strong>: Microsoft 365 (nhiều trường cấp qua email sinh viên). Bộ dựng cần thêm <code>pip install pywin32</code>.</li>
+</ol>
+<p>Bẫy riêng của Windows:</p>
+<ul>
+<li>Đặt dự án ở đường dẫn <strong>không dấu tiếng Việt, không dấu cách</strong> (<code>D:\pttk-kit\du_an</code>). Maven và PowerShell 5.1 hỏng
+với đường dẫn có dấu; nếu buộc phải dùng, thêm <code>app/.mvn/jvm.config</code> chứa <code>-Dfile.encoding=UTF-8</code>.</li>
+<li>PowerShell 5.1 đọc file <code>.ps1</code> không có BOM theo bảng mã ANSI: đừng viết cứng đường dẫn có dấu trong script.</li>
+<li>Lệnh <code>java</code>/<code>javap</code> nhận tham số theo code page của máy: dùng đường dẫn tương đối và đứng đúng thư mục.</li>
+<li>Terminal in chữ tiếng Việt lỗi: đặt <code>PYTHONIOENCODING=utf-8</code> (PowerShell: <code>$env:PYTHONIOENCODING=&quot;utf-8&quot;</code>).</li>
+</ul>
+<h2 id="3-macos">3. macOS</h2>
+<ol>
+<li><strong>Homebrew</strong> (brew.sh), rồi:<pre><code>brew install python git maven
+brew install --cask temurin@17 visual-paradigm db-browser-for-sqlite visual-studio-code
+</code></pre>
+(Visual Paradigm cũng có bộ cài .dmg trên trang chủ. Lần mở đầu macOS có thể chặn: chuột phải ứng dụng → Open.)</li>
+<li><strong>JAVA_HOME</strong>: thêm vào <code>~/.zshrc</code>: <code>export JAVA_HOME=$(/usr/libexec/java_home -v 17)</code>, mở terminal mới, kiểm
+<code>java -version</code>, <code>mvn -v</code>.</li>
+<li><strong>Python</strong>: dùng <code>python3</code>, <code>pip3</code>. Nếu pip báo &quot;externally-managed-environment&quot; (Python của Homebrew): tạo môi
+trường ảo trong thư mục kit: <code>python3 -m venv .venv &amp;&amp; source .venv/bin/activate</code>, rồi chạy lại
+<code>python tools/cai_dat.py</code>. Từ đó, mỗi terminal mới phải chạy <code>cd ~/pttk-kit &amp;&amp; source .venv/bin/activate</code> trước
+khi dùng script của kit; Claude Code thì gọi thẳng <code>.venv/bin/python tools/&lt;script&gt;.py</code>. (<code>.venv/</code> đã nằm trong
+<code>.gitignore</code> của kit.)</li>
+<li><strong>Word cho Mac</strong> (Microsoft 365). Lần đầu script mở file, Word có thể hỏi quyền truy cập thư mục: cho phép.
+Không có Word: <code>brew install --cask libreoffice</code>.</li>
+<li><strong>VP trên Mac</strong>: menu giống Windows; lối tắt dùng Cmd. Thư mục dữ liệu VP: <code>~/Library/Application Support/VisualParadigm</code>.
+Thư mục plugin (chỉ khi tự động hoá): trong VP, Help → Install Plugin, chọn cách chép tay và bấm <em>Copy Path</em> để
+biết đúng đường dẫn.</li>
+</ol>
+<p>Phần đã thử trên Mac: chưa có (bộ kit được làm và kiểm trên Windows 11). Lệnh cài ở trên là lệnh Homebrew chuẩn; gặp
+lỗi thì gửi nguyên văn thông báo cho Claude.</p>
+<h2 id="4-chuẩn-bị-máy-trước-buổi-demo-hoặc-vấn-đáp">4. Chuẩn bị máy trước buổi demo hoặc vấn đáp</h2>
+<p>Hôm trước:</p>
+<ul>
+<li class="task">&#9744; <strong>Hoãn cập nhật hệ điều hành</strong>. Windows: Settings → Windows Update → Pause updates (1 tuần). Mac: System
+Settings → General → Software Update, tắt tự cài, và không bấm cập nhật trước buổi thi.</li>
+<li class="task">&#9744; Mở VP một lần: qua các hộp thoại, xem còn bao nhiêu ngày dùng thử. Đóng VP đúng cách (để không còn khoá
+workspace).</li>
+<li class="task">&#9744; Chạy app với dữ liệu mới; chạy test; chạy <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/compile_generated.py"><code>tools/compile_generated.py</code></a>; mở CSDL bằng DB Browser rồi đóng.</li>
+<li class="task">&#9744; Tập kịch bản 5 tiêu chí một lượt trên file tập dượt.</li>
+<li class="task">&#9744; Sao lưu cả dự án sang USB hoặc ổ đám mây.</li>
+<li class="task">&#9744; Sạc pin; mang sạc; Mac mang đầu chuyển USB-C sang HDMI.</li>
+</ul>
+<p>Trước giờ vào phòng:</p>
+<ul>
+<li class="task">&#9744; Tắt thông báo (Windows: Focus / Do not disturb; Mac: Focus → Do Not Disturb), tắt ứng dụng chat.</li>
+<li class="task">&#9744; Mở sẵn mọi thứ theo <a href="08_demo_va_van_dap.html"><code>playbook/08</code></a>, mục 2. Chỉ một cửa sổ VP.</li>
+<li class="task">&#9744; Màn hình: cỡ chữ đủ lớn; thử phóng to VP.</li>
+</ul>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/09_may_moc.md">playbook/09_may_moc.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

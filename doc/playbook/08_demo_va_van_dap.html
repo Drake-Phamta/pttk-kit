@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08. Demo và vấn đáp | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a class="here" href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-buổi-thi-diễn-ra-thế-nào">1. Buổi thi diễn ra thế nào</a></li><li><a href="#2-mười-phút-trước-giờ-thi-mở-sẵn">2. Mười phút trước giờ thi: mở sẵn</a></li><li><a href="#3-kịch-bản-5-tiêu-chí-mẫu-templatesdu_anvp_demomd">3. Kịch bản 5 tiêu chí (mẫu templates/du_an/VP_DEMO.md)</a></li><li><a href="#4-ba-câu-gần-như-chắc-chắn-gặp">4. Ba câu gần như chắc chắn gặp</a></li><li><a href="#5-ngân-hàng-50-câu-soạn-và-học">5. Ngân hàng 50 câu: soạn và học</a></li><li><a href="#6-thi-thử-với-claude">6. Thi thử với Claude</a></li><li><a href="#7-thái-độ-trong-phòng-thi">7. Thái độ trong phòng thi</a></li><li><a href="#8-sự-cố-hay-gặp-và-cách-xử-lý">8. Sự cố hay gặp và cách xử lý</a></li></ul></nav>
+<h1 id="08-demo-và-vấn-đáp">08. Demo và vấn đáp</h1>
+<h2 id="1-buổi-thi-diễn-ra-thế-nào">1. Buổi thi diễn ra thế nào</h2>
+<ul>
+<li>Từng sinh viên, mang laptop, mở sẵn các sản phẩm của cả kỳ. Thầy chọn câu trong ngân hàng 50 câu, sinh viên trả
+lời miệng và <strong>mở sản phẩm làm bằng chứng</strong> (sơ đồ, code, cấu trúc package, bảng CSDL, test).</li>
+<li>Thầy hỏi thêm ba kiểu: <strong>WHY</strong> (vì sao chọn), <strong>HOW</strong> (biến thành package, lớp, method thế nào), <strong>WHAT IF</strong> (yêu
+cầu, kiến trúc, CSDL đổi thì sao).</li>
+<li>Thầy hay bảo <strong>thao tác trực tiếp trên VP</strong> (mở đặc tả lớp, chỉ kế thừa, bấm Synchronize, Generate Database,
+Instant Generator) và chạy ứng dụng.</li>
+<li>Buổi demo 19/11 thầy hỏi &quot;code sinh ra từ VP hiện tại chạy chưa&quot;; buổi cuối kỳ thêm &quot;bài có gì mới&quot;, &quot;có gì ấn
+tượng&quot;.</li>
+</ul>
+<h2 id="2-mười-phút-trước-giờ-thi-mở-sẵn">2. Mười phút trước giờ thi: mở sẵn</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mở</th>
+<th>Kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiểu luận PDF, ở trang bảng thay đổi (hoặc mục lục)</td>
+<td>đúng bản đã nộp</td>
+</tr>
+<tr>
+<td>Visual Paradigm với <code>1_Analysis.vpp</code> (chỉ <strong>một</strong> cửa sổ VP)</td>
+<td>đã qua hộp What's New; biết còn bao nhiêu ngày dùng thử</td>
+</tr>
+<tr>
+<td>File tập dượt <code>2_DataModel_truoc_sync.vpp</code> biết chỗ để mở bằng Project → Open</td>
+<td>chưa có ERD</td>
+</tr>
+<tr>
+<td>Ứng dụng đang chạy, dữ liệu mới</td>
+<td>trang chủ mở được, đăng nhập được các tài khoản demo</td>
+</tr>
+<tr>
+<td>Trình soạn code (VS Code) ở thư mục dự án</td>
+<td>mở được file theo tên (Ctrl+P / Cmd+P)</td>
+</tr>
+<tr>
+<td>Một terminal ở thư mục gốc của kit</td>
+<td>đã chạy thử <code>python tools/compile_generated.py du_an/...</code> và lệnh test của dự án một lần</td>
+</tr>
+<tr>
+<td>DB Browser for SQLite</td>
+<td>mở được CSDL tạo từ DDL của VP, rồi đóng lại (để không khoá file)</td>
+</tr>
+<tr>
+<td><code>du_an/docs/VP_DEMO.md</code> (kịch bản) trên điện thoại hoặc giấy</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-kịch-bản-5-tiêu-chí-mẫu-templatesdu_anvp_demomd">3. Kịch bản 5 tiêu chí (mẫu <a href="../templates/du_an/VP_DEMO.html"><code>templates/du_an/VP_DEMO.md</code></a>)</h2>
+<p>Mỗi tiêu chí một dòng: <strong>mở trang nào trong bài</strong>, <strong>mở sơ đồ nào trong VP / màn hình nào trong app</strong>, <strong>nói một câu</strong>,
+<strong>làm một thao tác nếu thầy bảo</strong>. Ví dụ dòng của bài V6:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mở trong bài</th>
+<th>Mở trong VP / app</th>
+<th>Nói</th>
+<th>Thao tác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hình 2.1 (lớp phân tích)</td>
+<td><code>1_Analysis.vpp</code>, sơ đồ lớp phân tích</td>
+<td>&quot;Bốn loại sản phẩm kế thừa Product; lớp phân tích chưa có kiểu, chưa có id.&quot;</td>
+<td>chỉ mũi tên tam giác rỗng từ lớp con lên Product</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hình 4.1 → 4.3 → 4.4, mục 4.3 Data Model → DB</td>
+<td>file tập dượt, sơ đồ lớp ORM</td>
+<td>&quot;Data model là lớp phân tích thêm kiểu, id, multiplicity, role name, ORM; ERD do Synchronize sinh, DDL do Generate Database viết.&quot;</td>
+<td>Synchronize; Tools → DB → Generate Database</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5.1, Hình 5.1</td>
+<td><code>3_Design.vpp</code>, lớp thiết kế</td>
+<td>&quot;Class design giữ các lớp của data model và thêm method có tham số, kiểu trả về; lớp con ghi đè.&quot;</td>
+<td>Product → Open Specification → tab Operations</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5.2, 5.5, Hình 5.13</td>
+<td><code>3_Design.vpp</code>, sơ đồ tầng</td>
+<td>&quot;Mỗi lớp nằm trong một tầng; code sinh từ các lớp đã xếp tầng bằng Instant Generator.&quot;</td>
+<td>Tools → Code → Instant Generator; mở một file sinh ra (<code>extends Product</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>6.8, hình code cạnh màn hình</td>
+<td>app + VS Code</td>
+<td>&quot;Code theo đúng package của thiết kế, SQL dùng tên bảng VP sinh; màn hình nào cũng có code tương ứng.&quot;</td>
+<td>chạy một luồng mua hàng trọn vẹn</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bản đầy đủ của bài V6 (kèm câu trả lời ngắn, các bước bấm từng nút) là <code>private/docs/VP_DEMO.vi.md</code> và trang
+<code>private/showcase/report.vi.html</code>.</p>
+<h2 id="4-ba-câu-gần-như-chắc-chắn-gặp">4. Ba câu gần như chắc chắn gặp</h2>
+<p><strong>&quot;Code sinh ra từ VP hiện tại chạy chưa?&quot;</strong>: <a href="05_thiet_ke_code.html"><code>playbook/05</code></a>, mục 6. Có số liệu biên dịch thật, có script, có ví dụ
+một method đi từ sơ đồ tới màn hình.</p>
+<p><strong>&quot;Bài có gì mới?&quot;</strong>: mở bảng thay đổi trong bài. Câu mở đầu mẫu (bài V6): <em>&quot;Sau buổi demo em đã bổ sung bài. Bảng 2
+ở trang 8 liệt kê từng thay đổi, nằm ở mục nào và vì sao: dòng đầu là câu thầy hỏi hôm demo; các dòng còn lại phần
+lớn theo những câu trong ngân hàng câu hỏi vấn đáp. Chữ đỏ là phần mới hoặc đã sửa.&quot;</em></p>
+<p><strong>&quot;Có gì ấn tượng?&quot;</strong>: chuẩn bị đúng ba điểm, mỗi điểm có thứ mở ra được trong 10 giây và một con số. Ví dụ của bài V6:
+(1) chuỗi VP → CSDL → code được script kiểm tự động (thiết kế khớp code, code giữ mọi phần VP sinh, schema khớp DDL);
+(2) tìm kiếm AI chạy thật trong cửa hàng và đo được (hit@1 0.97 so với 0.23 của tìm theo từ khoá); (3) mỗi màn hình
+chỉ ra được code của nó (design lens, bảng message của sequence → dòng code). Chọn ba điểm <strong>của bạn</strong>.</p>
+<h2 id="5-ngân-hàng-50-câu-soạn-và-học">5. Ngân hàng 50 câu: soạn và học</h2>
+<ol>
+<li>Với mỗi câu, Claude soạn trong <code>du_an/docs/DEFENSE.md</code> (mẫu ở <a href="../templates/du_an/DEFENSE.html"><code>templates/du_an/DEFENSE.md</code></a>): <strong>Em nói</strong> (2 đến 4
+câu, có tên lớp, bảng, số trang của chính dự án) và <strong>Mở cho xem</strong> (sơ đồ, file, trang).</li>
+<li>Ưu tiên: nhóm 4, 5, 6, 7, 8 (mỗi nhóm thuộc khối 20 %) và các câu Q12, Q13, Q18, Q20, Q24, Q28, Q33, Q38, Q40, Q42,
+Q46, Q48, Q49, Q50.</li>
+<li>Sinh viên đọc to từng câu trả lời, <strong>sửa thành lời của mình</strong>, cắt còn 30 đến 60 giây nói.</li>
+<li>Thêm mục &quot;Các quyết định thiết kế cần bảo vệ&quot;: mỗi dòng một quyết định, lý do, phương án đã loại (bài V6 có 12
+dòng: Table per subclass, CSDL đi ra từ VP, đơn tạo trước khi thanh toán, bảng chuyển trạng thái, service sở hữu
+giao dịch, gọi cổng thanh toán ngoài giao dịch, UPDATE có điều kiện để giữ tồn kho, chép giá vào dòng đơn, DAO
+JDBC thay cho ORM...). Đây là nguồn trả lời mọi câu WHY.</li>
+<li>Bản trả lời 50 câu của bài V6: <code>private/docs/DEFENSE.vi.md</code> (tiếng Việt) và <code>DEFENSE.md</code> (tiếng Anh). Đọc để
+thấy độ cụ thể cần có; câu trả lời của bạn phải dựa trên dự án của bạn.</li>
+</ol>
+<p>Khung trả lời một câu:</p>
+<ul>
+<li><strong>Câu đầu trả lời thẳng.</strong> (&quot;Luật kiểm tồn kho nằm ở <code>Cart.addItem</code> và trong câu UPDATE có điều kiện của
+<code>ProductDAO.reserve</code>.&quot;)</li>
+<li><strong>Một bằng chứng mở ra được.</strong> (&quot;Em mở sơ đồ G5, message số 4.&quot;)</li>
+<li><strong>Một lý do hoặc phương án đã loại.</strong> (&quot;Đặt ở controller thì API khác gọi vào sẽ bỏ qua luật.&quot;)</li>
+<li>Dừng. Thầy muốn biết thêm sẽ hỏi.</li>
+</ul>
+<h2 id="6-thi-thử-với-claude">6. Thi thử với Claude</h2>
+<p>Dán vào Claude Code (trong thư mục kit):</p>
+<blockquote>
+<p>Đóng vai giảng viên chấm vấn đáp môn Phân tích và thiết kế HTTT, rất kỹ và hay hỏi vặn. Nguồn: ngân hàng câu hỏi
+trong <code>private/</code>, bài của tôi <code>du_an/Bai_nop/</code>, sơ đồ <code>du_an/vp/png/</code>, code <code>du_an/app/</code>, ghi chú
+<code>du_an/docs/DEFENSE.md</code>. Mỗi lượt: hỏi một câu (chọn theo trọng số các nhóm, ưu tiên câu tôi trả lời yếu), chờ tôi
+trả lời; rồi hỏi vặn một câu WHY, HOW hoặc WHAT IF dựa trên chính câu trả lời của tôi; rồi chấm 0 đến 10 theo bốn
+ý: đúng, cụ thể với dự án (tên lớp, bảng, trang), có bằng chứng mở được, ngắn gọn; rồi đưa câu trả lời tốt hơn
+bằng chính dự án của tôi. Thỉnh thoảng bảo tôi mô tả từng bước thao tác VP (Synchronize, Generate Database,
+Instant Generator, Open Specification). Sau 10 câu: tổng kết, liệt kê câu cần tập lại. Hỏi bằng tiếng Việt.</p>
+</blockquote>
+<p>Làm ít nhất hai vòng; vòng hai chỉ các câu dưới 7 điểm. Tập nói thành tiếng, có bấm giờ.</p>
+<h2 id="7-thái-độ-trong-phòng-thi">7. Thái độ trong phòng thi</h2>
+<ul>
+<li>Trung thực. &quot;Phần đó em chưa làm; nếu làm em sẽ thêm lớp X ở tầng service và bảng Y&quot; tốt hơn nói vòng.</li>
+<li>Câu &quot;sơ đồ có phải tự vẽ không&quot;: trả lời đúng sự thật, và làm lại một thao tác ngay để chứng minh.</li>
+<li>Chỉ, đừng tả: mở đúng hình, đúng dòng code trong vài giây (đánh dấu sẵn trang trong PDF, mở sẵn file).</li>
+<li>Bị ngắt giữa chừng: trả lời câu mới, rồi quay lại dòng tiếp theo của kịch bản.</li>
+<li>Không biết: nói cách mình sẽ tìm ra (xem sơ đồ nào, chạy test nào), đừng bịa.</li>
+</ul>
+<h2 id="8-sự-cố-hay-gặp-và-cách-xử-lý">8. Sự cố hay gặp và cách xử lý</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Sự cố</th>
+<th>Xử lý</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VP báo &quot;Workspace in use&quot; khi mở file</td>
+<td>đã có VP khác đang mở: bấm OK, Cancel ở Workspace Launcher, mở file bằng Project → Open trong VP đang chạy</td>
+</tr>
+<tr>
+<td>Cửa sổ What's New hiện khi mở VP</td>
+<td>bấm X, chọn No (hiện lại mỗi lần mở VP; không tắt hẳn được)</td>
+</tr>
+<tr>
+<td>VP hỏi lưu khi đóng file tập dượt</td>
+<td>Don't Save (giữ file tập dượt chưa sync cho lần sau)</td>
+</tr>
+<tr>
+<td>VP hết hạn dùng thử</td>
+<td>không sửa được tại chỗ: kiểm số ngày từ hôm trước; dự phòng bằng ảnh mọi sơ đồ và ảnh chụp các bước thao tác trong <code>docs/evidence/</code></td>
+</tr>
+<tr>
+<td>Cổng 8080 bận, app không lên</td>
+<td>còn một tiến trình java cũ: dừng nó (Windows: Task Manager; Mac: Activity Monitor) rồi chạy lại</td>
+</tr>
+<tr>
+<td>CSDL bị khoá</td>
+<td>DB Browser đang mở file đó: đóng DB Browser</td>
+</tr>
+<tr>
+<td>Test end-to-end lỗi vì dữ liệu cũ</td>
+<td>chạy lại với dữ liệu mới (lệnh reset của dự án)</td>
+</tr>
+<tr>
+<td>Máy đòi khởi động lại để cập nhật</td>
+<td>hoãn cập nhật từ hôm trước (<a href="09_may_moc.html"><code>playbook/09</code></a>, mục 4)</td>
+</tr>
+<tr>
+<td>Máy chiếu, màn hình nhỏ</td>
+<td>phóng to VP, tăng cỡ chữ trình soạn code; tập trước ở độ phân giải thấp</td>
+</tr>
+<tr>
+<td>Mất mạng</td>
+<td>mọi thứ chạy local; không phụ thuộc trang web ngoài trong lúc demo</td>
+</tr>
+</tbody>
+</table></div>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/08_demo_va_van_dap.md">playbook/08_demo_va_van_dap.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

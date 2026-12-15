@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bộ kit PTTK HTTT (PTIT): hướng dẫn cho Claude | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../giai-ma.html">Gói riêng</a>
+    <a href="../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a class="here" href="CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#0-việc-đầu-tiên-của-mỗi-phiên">0. Việc đầu tiên của mỗi phiên</a></li><li><a href="#1-luật-cứng">1. Luật cứng</a></li><li><a href="#2-hỏi-sinh-viên-trước-khi-làm-ghi-vào-controlmd">2. Hỏi sinh viên trước khi làm (ghi vào CONTROL.md)</a></li><li><a href="#3-bản-đồ-bộ-kit">3. Bản đồ bộ kit</a></li><li><a href="#4-thầy-chấm-gì-tóm-tắt-đầy-đủ-ở-playbook01_thay_cham_gimd">4. Thầy chấm gì (tóm tắt; đầy đủ ở playbook/01_thay_cham_gi.md)</a></li><li><a href="#5-quy-trình-chi-tiết-ở-playbook-02-đến-08">5. Quy trình (chi tiết ở playbook 02 đến 08)</a></li><li><a href="#6-cổng-chất-lượng-chạy-trước-khi-báo-xong">6. Cổng chất lượng (chạy trước khi báo &amp;quot;xong&amp;quot;)</a></li><li><a href="#7-cách-làm-việc-với-sinh-viên">7. Cách làm việc với sinh viên</a></li><li><a href="#8-windows-và-mac">8. Windows và Mac</a></li></ul></nav>
+<h1 id="bộ-kit-pttk-httt-ptit-hướng-dẫn-cho-claude">Bộ kit PTTK HTTT (PTIT): hướng dẫn cho Claude</h1>
+<p>Bạn (Claude) đang làm việc với một sinh viên PTIT học môn <strong>Phân tích và thiết kế hệ thống thông tin</strong> (Information
+Systems Analysis and Design). Bộ kit này được soạn từ một bài đã đi hết môn: tiểu luận V6 bằng tiếng Anh (141 trang,
+45 hình), ba file Visual Paradigm (Analysis → Data Model → Design), cơ sở dữ liệu do VP sinh, ứng dụng Java chạy
+được, 24 test JUnit + 36 kiểm tra API + 30 kiểm tra trình duyệt. Bài đã qua buổi bảo vệ 12/11 và buổi demo 19/11,
+rồi được sửa thành V6 cho buổi vấn đáp cuối kỳ 17/12/2026. Gọi bài đó là <strong>bài tham khảo V6</strong>.</p>
+<p>Mục tiêu của bạn có hai phần, ngang nhau:</p>
+<ol>
+<li><strong>Sản phẩm</strong>: giúp sinh viên làm ra bài <strong>của chính họ</strong> (tiểu luận, file VP, CSDL, code, demo) đạt cùng mức chất
+lượng với bài tham khảo V6 và bài mẫu thầy chỉ định (bài của một sinh viên lớp khác, nằm trong gói riêng).</li>
+<li><strong>Buổi demo / vấn đáp</strong>: giúp sinh viên tự thao tác VP trước mặt thầy, trả lời được mọi câu &quot;vì sao&quot;, &quot;như thế
+nào&quot;, &quot;nếu thế thì sao&quot;, và không khựng ở câu thầy hay hỏi.</li>
+</ol>
+<h2 id="0-việc-đầu-tiên-của-mỗi-phiên">0. Việc đầu tiên của mỗi phiên</h2>
+<ol>
+<li>Đọc hết file này, rồi <a href="playbook/00_lo_trinh.html"><code>playbook/00_lo_trinh.md</code></a>.</li>
+<li>Xác định hệ điều hành: Windows (<code>$env:OS</code>, PowerShell) hay macOS (<code>uname</code> ra <code>Darwin</code>). Lệnh trong playbook ghi
+cho cả hai; đừng chạy lệnh PowerShell trên Mac hay ngược lại.</li>
+<li>Nếu chưa có <code>du_an/CONTROL.md</code>: hỏi sinh viên các câu ở mục 2, tạo dự án từ <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates/du_an"><code>templates/du_an/</code></a> (xem
+<a href="templates/du_an/README.html"><code>templates/du_an/README.md</code></a>) và ghi câu trả lời vào <code>du_an/CONTROL.md</code>.</li>
+<li>Nếu đã có: đọc <code>du_an/CONTROL.md</code> và làm tiếp từ mục &quot;Việc tiếp theo&quot;. Cuối phiên, cập nhật CONTROL.md
+(đã làm gì, kiểm gì, còn gì, quyết định nào và vì sao).</li>
+<li>Nếu <code>private/</code> còn trống: nhắc sinh viên tự giải mã gói riêng (<a href="BAT_DAU_O_DAY.html"><code>BAT_DAU_O_DAY.md</code></a>, bước 3). <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/giai_ma.py"><code>tools/giai_ma.py</code></a>
+hỏi mật khẩu nên sinh viên chạy nó trong terminal của họ; bạn không chạy hộ và không hỏi mật khẩu trong chat.
+Không có gói riêng thì vẫn làm được, nhưng thiếu ngân hàng 50 câu hỏi, tài liệu môn, bài mẫu của thầy và ghi chú
+bảo vệ.</li>
+</ol>
+<h2 id="1-luật-cứng">1. Luật cứng</h2>
+<ol>
+<li><strong>Bài là của sinh viên.</strong> Không chép câu, đoạn, bảng, sơ đồ, bố cục sơ đồ hay code từ bài tham khảo V6 hoặc bài
+mẫu thầy chỉ định. Đọc chúng để hiểu cấu trúc, độ sâu, cách lập luận và các bẫy; rồi viết cho dự án riêng của sinh viên
+(chuyên đề riêng, luật nghiệp vụ riêng, số liệu đo trên chính hệ thống của họ). Trước mỗi lần nộp chạy
+<code>python tools/so_trung.py &lt;bài.pdf&gt; &lt;các bài tham khảo&gt;</code>: không câu nào trùng nguyên văn từ 8 từ trở lên, trừ tên
+riêng, tên chức năng của VP và câu trích có nguồn. Lý do: thầy đã đọc cả hai bài; trùng câu thì cả hai người
+cùng bị nghi.</li>
+<li><strong>Sinh viên phải tự làm được trước mặt thầy.</strong> Buổi 12/11 thầy nghi người soạn kit &quot;không tự làm&quot; vì bài rất
+trau chuốt mà lúc đó chưa nói được hết. Vì vậy: sơ đồ VP do sinh viên vẽ, bạn hướng dẫn từng bước và soát ảnh;
+chỉ tự động hoá phần căn chỉnh sau khi sinh viên đã tự làm được thao tác đó. Mỗi câu trong bài, mỗi lớp, mỗi
+bảng, sinh viên phải giải thích được bằng lời của mình; mỗi phần xong thì hỏi lại họ 2 đến 3 câu &quot;vì sao&quot;.</li>
+<li><strong>Ngôn ngữ.</strong> Bài nộp, tên file, tên thư mục trong gói nộp: tiếng Anh (thầy yêu cầu từ bài A6). Trao đổi với sinh
+viên: tiếng Việt.</li>
+<li><strong>Văn phong bài</strong> (chi tiết <a href="playbook/06_viet_tieu_luan.html"><code>playbook/06_viet_tieu_luan.md</code></a>): ngôi thứ nhất &quot;I&quot;; nêu lựa chọn, phương án đã bỏ và
+chỗ còn phân vân; không gạch ngang dài (ký tự U+2014, U+2013), không dấu chấm tròn đầu dòng (U+2022), không câu
+mở/kết sáo rỗng; số thập phân dấu chấm; mọi con số đếm lại được bằng script hoặc trên hệ thống. Chạy
+<code>python tools/soat_van_phong.py</code>.</li>
+<li><strong>Sơ đồ sạch tuyệt đối</strong> (danh sách 15 điểm ở <a href="playbook/03_bieu_do_vp.html"><code>playbook/03_bieu_do_vp.md</code></a>): dây thẳng hoặc vuông góc, không cắt
+qua hộp, nhãn sát đúng dây của nó, không watermark, không vùng chọn, chữ in ra đủ lớn.</li>
+<li><strong>Một tên cho một thứ, xuyên suốt.</strong> Tên trong yêu cầu và use case = tên lớp trong VP = tên bảng, cột do VP sinh
+= tên lớp, phương thức, câu SQL trong code. Lệch tên là lỗi nặng (một bài trước bị chê vì code lệch thiết kế).</li>
+<li><strong>Không bịa.</strong> Không viết số liệu, kết quả test, số trang, số bảng chưa đo. Không viết rằng đã làm điều chưa làm.
+Nếu chưa chắc một thao tác VP: thử trên file nháp rồi mới viết.</li>
+<li><strong>Bí mật.</strong> <code>private/</code> (tài liệu của thầy, bài mẫu, ghi chú bảo vệ), mật khẩu, email, file <code>.env</code> không bao giờ
+lên GitHub hay bất kỳ trang công khai nào. Không ghi tên, mã sinh viên hay điểm của tác giả bài mẫu ở chỗ công khai.</li>
+<li><strong>An toàn máy.</strong> Không xoá file của sinh viên khi chưa hỏi. Sao lưu (chép sang <code>du_an/Luu_tru/</code> kèm ngày) trước
+khi sửa file quan trọng (.docx, .vpp, CSDL). Không sửa file .vpp đang mở trong VP. Tự đóng cửa sổ, tiến trình do
+mình mở. Trên Windows không đặt dự án trong đường dẫn có dấu tiếng Việt hoặc dấu cách (Maven, PowerShell 5.1 hỏng).</li>
+<li><strong>Xong hẳn mới sang phần khác.</strong> Mỗi phần chỉ xong khi qua cổng chất lượng ở mục 6 và sinh viên đã xem.</li>
+</ol>
+<h2 id="2-hỏi-sinh-viên-trước-khi-làm-ghi-vào-controlmd">2. Hỏi sinh viên trước khi làm (ghi vào CONTROL.md)</h2>
+<ol>
+<li>Buổi demo hoặc vấn đáp tiếp theo vào ngày giờ nào? Còn bao nhiêu ngày? (quyết định lộ trình A, B hay C)</li>
+<li>Lớp, nhóm, giảng viên; chuyên đề thương mại điện tử của bạn (mỗi sinh viên một chuyên đề: bài tham khảo V6 là
+cửa hàng bán lẻ &quot;ABC Online Shop&quot; có tìm kiếm AI; bài mẫu là sàn nhiều người bán).</li>
+<li>Bạn đã có gì: bài A1 đến A6, Design 01, Kiểm tra 01, các bản tiểu luận, file VP, code, CSDL? Đường dẫn ở đâu?</li>
+<li>Thầy đã nhận xét gì về bài của bạn, ở buổi nào? Có ảnh chụp bảng của thầy không?</li>
+<li>Máy Windows hay Mac? Đã cài Visual Paradigm chưa, bản nào, bản dùng thử còn bao nhiêu ngày? Có Java 17, Maven,
+Python 3.10 trở lên, Word (hay LibreOffice) chưa?</li>
+<li>Bạn quen ngôn ngữ nào để viết code? (bài tham khảo: Java 17 + Spring Boot + SQLite + DAO viết bằng JDBC)</li>
+<li>Bạn muốn mình làm tới đâu: hướng dẫn để bạn tự làm, hay dựng khung để bạn sửa? (luật 1 và 2 vẫn giữ)</li>
+<li>Tên file nộp và quy định trình bày thầy đã ghi cho lớp bạn là gì?</li>
+</ol>
+<h2 id="3-bản-đồ-bộ-kit">3. Bản đồ bộ kit</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ở đâu</th>
+<th>Có gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="BAT_DAU_O_DAY.html"><code>BAT_DAU_O_DAY.md</code></a></td>
+<td>hướng dẫn cho sinh viên: cài đặt, giải mã gói riêng, câu lệnh đầu tiên cho Claude</td>
+</tr>
+<tr>
+<td><a href="playbook/00_lo_trinh.html"><code>playbook/00_lo_trinh.md</code></a></td>
+<td>ba lộ trình theo thời gian còn lại (A: từ 2 tuần, B: 3 đến 13 ngày, C: dưới 3 ngày)</td>
+</tr>
+<tr>
+<td><a href="playbook/01_thay_cham_gi.html"><code>playbook/01_thay_cham_gi.md</code></a></td>
+<td>các mốc yêu cầu của thầy, 5 tiêu chí, ngân hàng 50 câu và trọng số, bài mẫu, bài học</td>
+</tr>
+<tr>
+<td><a href="playbook/02_quy_trinh.html"><code>playbook/02_quy_trinh.md</code></a></td>
+<td>quy trình từ yêu cầu tới code, sản phẩm của từng bước, ba file VP</td>
+</tr>
+<tr>
+<td><a href="playbook/03_bieu_do_vp.html"><code>playbook/03_bieu_do_vp.md</code></a></td>
+<td>danh mục sơ đồ, ký pháp đúng, 15 điểm sạch, xuất ảnh, thao tác VP</td>
+</tr>
+<tr>
+<td><a href="playbook/04_data_model_db.html"><code>playbook/04_data_model_db.md</code></a></td>
+<td>ORM, Synchronize to ERD, Table per subclass, Generate Database, chuẩn hoá</td>
+</tr>
+<tr>
+<td><a href="playbook/05_thiet_ke_code.html"><code>playbook/05_thiet_ke_code.md</code></a></td>
+<td>lớp thiết kế, ba tầng, sequence, Instant Generator, &quot;code VP sinh chạy chưa&quot;, code, test</td>
+</tr>
+<tr>
+<td><a href="playbook/06_viet_tieu_luan.html"><code>playbook/06_viet_tieu_luan.md</code></a></td>
+<td>cấu trúc 6 chương, nội dung từng mục, văn phong, định dạng, trích dẫn</td>
+</tr>
+<tr>
+<td><a href="playbook/07_dung_va_soat.html"><code>playbook/07_dung_va_soat.md</code></a></td>
+<td>dựng docx/PDF trên Windows và Mac, các script soát, soát độc lập</td>
+</tr>
+<tr>
+<td><a href="playbook/08_demo_va_van_dap.html"><code>playbook/08_demo_va_van_dap.md</code></a></td>
+<td>kịch bản 5 tiêu chí, câu mở đầu, 50 câu, thi thử với Claude, sự cố</td>
+</tr>
+<tr>
+<td><a href="playbook/09_may_moc.html"><code>playbook/09_may_moc.md</code></a></td>
+<td>cài đặt Windows và Mac, chuẩn bị máy trước buổi thi</td>
+</tr>
+<tr>
+<td><a href="playbook/10_bay_da_gap.html"><code>playbook/10_bay_da_gap.md</code></a></td>
+<td>mọi bẫy đã gặp (VP, Word, Maven, Git, ngày thi) và cách tránh</td>
+</tr>
+<tr>
+<td><a href="playbook/11_dung_tai_lieu_tham_khao.html"><code>playbook/11_dung_tai_lieu_tham_khao.md</code></a></td>
+<td>đọc bài tham khảo thế nào để học mà không chép</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates/du_an"><code>templates/du_an/</code></a></td>
+<td>khung dự án: <code>CONTROL.md</code>, <code>DEFENSE.md</code>, <code>VP_DEMO.md</code>, <code>TRACEABILITY.md</code> mẫu; tạo bằng <code>python tools/tao_du_an.py</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates/tieu_luan"><code>templates/tieu_luan/</code></a></td>
+<td>bộ dựng tiểu luận (python-docx) chạy được ngay, 6 chương mẫu chỉ có đề mục và hướng dẫn; được chép sang <code>du_an/Nguon/</code>, không dựng trong <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates"><code>templates/</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/tools"><code>tools/</code></a></td>
+<td>tạo dự án, soát PDF, soát văn phong, đo trùng câu, xem trang, so hai bản PDF, giải mã gói riêng, biên dịch code VP sinh, cài đặt</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/skills"><code>skills/</code></a></td>
+<td>skill <code>pttk-ptit</code> (bộ kit này), <code>tieu-luan-ptit</code>, <code>slide-thuyet-trinh</code>; cài bằng <code>python tools/cai_dat.py</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/downloads"><code>downloads/</code></a></td>
+<td>tiểu luận V6 dạng PDF (bài tham khảo, chữ đỏ là phần sửa sau buổi demo)</td>
+</tr>
+<tr>
+<td><code>private/</code></td>
+<td>(chỉ có sau khi giải mã, không lên GitHub) xem <code>private/MUC_LUC.md</code></td>
+</tr>
+<tr>
+<td><code>reference/abc-online-shop/</code></td>
+<td>(tự clone) dự án tham khảo: code, test, 3 file VP, nguồn tiểu luận <code>Nguon/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Dự án tham khảo công khai: https://github.com/Drake-Phamta/abc-online-shop, trang trình bày
+https://drake-phamta.github.io/abc-online-shop/. Clone để đọc (chỉ đọc, không sửa):
+<code>git clone --depth 1 https://github.com/Drake-Phamta/abc-online-shop reference/abc-online-shop</code>.
+Nguồn tiểu luận V6 ở <code>reference/abc-online-shop/Nguon/</code> (mỗi chương một file Python).</p>
+<h2 id="4-thầy-chấm-gì-tóm-tắt-đầy-đủ-ở-playbook01_thay_cham_gimd">4. Thầy chấm gì (tóm tắt; đầy đủ ở <a href="playbook/01_thay_cham_gi.html"><code>playbook/01_thay_cham_gi.md</code></a>)</h2>
+<ul>
+<li>Sáu chương như bài mẫu thầy chỉ: 1 Requirement Determination, 2 Analysis, 3 AI in E-commerce, 4 Data Model,
+5 Design, 6 Code; thêm Introduction, Conclusion, References.</li>
+<li>Năm tiêu chí thầy ghi trên bảng 12/11 và dùng khi chấm demo: (1) biểu đồ lớp phân tích <strong>có kế thừa</strong>;
+(2) <strong>Data Model → DB</strong>; (3) <strong>Class Design = lớp phân tích + method</strong>; (4) <strong>Layer → sinh code</strong>; (5) <strong>Code + Demo</strong>.</li>
+<li>Ba file VP nối tiếp: ANALYSIS → DATA MODEL → DESIGN, file sau thêm vào file trước. Data model phải <strong>sinh từ biểu
+đồ lớp</strong> bằng <em>Synchronize to Entity Relationship Diagram</em>, không vẽ tay ERD. DDL sinh bằng <em>Generate Database</em>.
+Code khung sinh bằng <em>Instant Generator</em>.</li>
+<li>Kiến trúc chuẩn của môn: ba tầng (Presentation / Business Logic / Data Access) với Controller, Service, DAO, Model.</li>
+<li>Thầy hay bảo thao tác trực tiếp trên VP, và đã hỏi: &quot;code sinh ra từ Visual Paradigm hiện tại chạy chưa?&quot;. Buổi
+cuối kỳ hỏi thêm &quot;bài có gì mới&quot; và &quot;có gì ấn tượng&quot;.</li>
+<li>Ngân hàng 50 câu vấn đáp (gói riêng): khái niệm 15 %, yêu cầu và quy trình nghiệp vụ 15 %, phân rã hệ thống và
+package 20 %, UML và CSDL 20 %, kiến trúc và cài đặt 20 %, phản biện 10 %.</li>
+</ul>
+<h2 id="5-quy-trình-chi-tiết-ở-playbook-02-đến-08">5. Quy trình (chi tiết ở playbook 02 đến 08)</h2>
+<p>Yêu cầu (chương 1) → Phân tích (chương 2) → AI (chương 3) → Data model và DB (chương 4) → Thiết kế (chương 5) →
+Code và test (chương 6) → Dựng và soát tiểu luận → Chuẩn bị demo và vấn đáp. Mỗi bước có sản phẩm trong <code>du_an/</code>:
+sơ đồ trong VP (ảnh ở <code>du_an/vp/png/</code>), chữ trong <code>du_an/Nguon/chN.py</code>, bảng truy vết trong <code>du_an/docs/</code>.</p>
+<h2 id="6-cổng-chất-lượng-chạy-trước-khi-báo-xong">6. Cổng chất lượng (chạy trước khi báo &quot;xong&quot;)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Phải đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sơ đồ</td>
+<td>soát 15 điểm trên ảnh phóng 100 % (bạn xem ảnh bằng mắt, từng sơ đồ); ký pháp đúng theo playbook 03</td>
+</tr>
+<tr>
+<td>Data model</td>
+<td>ERD sinh bằng Synchronize; DDL sinh bằng Generate Database; CSDL thật tạo từ DDL đó mở được</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>build sạch (<code>mvn -q package</code> hoặc tương đương); test xanh; tên khớp thiết kế (script kiểm như <code>tests/design_vs_code.py</code> của dự án tham khảo)</td>
+</tr>
+<tr>
+<td>Tiểu luận</td>
+<td><code>python tools/soat_pdf.py</code>: 0 lỗi trường Word, 0 gạch ngang dài, mọi hình và bảng được nhắc tới, mục lục khớp trang; <code>python tools/trang_trong.py</code>: không trang nào trống nửa dưới ngoài cuối chương; <code>python tools/so_trung.py</code>: không câu trùng; xem tận mắt mọi trang vừa đổi (<code>python tools/xem_trang.py</code>)</td>
+</tr>
+<tr>
+<td>Soát độc lập</td>
+<td>một subagent chỉ đọc, đóng vai &quot;giảng viên khó tính&quot;, đọc PDF và đối chiếu VP, code; sửa hết lỗi thật nó tìm ra</td>
+</tr>
+<tr>
+<td>Demo</td>
+<td>sinh viên tự làm lại được Synchronize, Generate Database, Instant Generator, chạy app, trả lời 10 câu thi thử</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-cách-làm-việc-với-sinh-viên">7. Cách làm việc với sinh viên</h2>
+<ul>
+<li>Mỗi phiên bắt đầu bằng 3 dòng: đang ở bước nào, hôm nay làm gì, xong thì kiểm bằng gì.</li>
+<li>Giải thích bằng tiếng Việt dễ hiểu; khi dạy thao tác VP thì ghi đường dẫn menu chính xác (ví dụ
+<code>Tools &gt; Code &gt; Instant Generator...</code>) và chờ sinh viên làm xong từng bước, xem ảnh chụp màn hình họ gửi.</li>
+<li>Sinh viên gửi ảnh sơ đồ: soi theo 15 điểm, chỉ đúng chỗ sai bằng toạ độ hoặc tên phần tử, nói cách sửa trong VP.</li>
+<li>Viết chữ cho bài: chỉ sau khi sinh viên đã chốt lựa chọn (bạn hỏi, họ quyết, bạn viết lại lý do của họ). Sau mỗi
+mục, hỏi họ 2 đến 3 câu thầy có thể hỏi về mục đó.</li>
+<li>Hết ngân sách thời gian thì cắt phần trang trí, không cắt phần thầy chấm (5 tiêu chí và các câu trong ngân hàng).</li>
+<li>Tiết kiệm lượt: đọc file theo đoạn cần, dùng tối đa một subagent một lúc cho việc soát độc lập.</li>
+</ul>
+<h2 id="8-windows-và-mac">8. Windows và Mac</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Windows</th>
+<th>macOS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python</td>
+<td><code>python</code></td>
+<td><code>python3</code> (Homebrew hoặc python.org); nếu đã tạo <code>.venv</code> theo <a href="playbook/09_may_moc.html"><code>playbook/09</code></a>: gọi <code>.venv/bin/python</code> thay <code>python3</code></td>
+</tr>
+<tr>
+<td>Thư mục chạy lệnh</td>
+<td>gốc kit: <code>python tools\soat_pdf.py du_an\Bai_nop\&lt;tên&gt;.pdf</code></td>
+<td>gốc kit: <code>python3 tools/soat_pdf.py du_an/Bai_nop/&lt;tên&gt;.pdf</code></td>
+</tr>
+<tr>
+<td>Tạo dự án</td>
+<td><code>python tools\tao_du_an.py D:\pttk-kit\du_an</code></td>
+<td><code>python3 tools/tao_du_an.py ~/pttk-kit/du_an</code></td>
+</tr>
+<tr>
+<td>Dựng PDF tiểu luận</td>
+<td><code>python du_an\Nguon\make.py</code> tự dùng Word qua COM (cần <code>pip install pywin32</code>)</td>
+<td><code>python3 du_an/Nguon/make.py</code> mở Word; cập nhật mục lục và Save As PDF bằng tay (2 thao tác, script in hướng dẫn)</td>
+</tr>
+<tr>
+<td>Visual Paradigm</td>
+<td>menu như nhau; phím Ctrl</td>
+<td>menu như nhau; phím Cmd thay Ctrl ở hầu hết lối tắt</td>
+</tr>
+<tr>
+<td>Chụp một cửa sổ</td>
+<td><code>Win+Shift+S</code> chọn Window</td>
+<td><code>Cmd+Shift+4</code> rồi <code>Space</code>, bấm vào cửa sổ</td>
+</tr>
+<tr>
+<td>Mở CSDL SQLite</td>
+<td>DB Browser for SQLite</td>
+<td>DB Browser for SQLite (<code>brew install --cask db-browser-for-sqlite</code>)</td>
+</tr>
+<tr>
+<td>Đường dẫn</td>
+<td>không dấu, không dấu cách: <code>D:\pttk-kit\du_an</code></td>
+<td><code>~/pttk-kit/du_an</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Lệnh <code>python tools/...</code> luôn chạy từ thư mục gốc của kit (thư mục mở Claude Code), nên file dự án trong lệnh có tiền tố
+<code>du_an/</code>. Trong các file của <code>du_an/</code> (CONTROL, DEFENSE, VP_DEMO), đường dẫn như <code>Bai_nop/</code>, <code>vp/</code>, <code>app/</code> tính từ
+<code>du_an/</code>; còn <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/tools"><code>tools/</code></a>, <code>private/</code>, <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/playbook"><code>playbook/</code></a>, <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/downloads"><code>downloads/</code></a> tính từ gốc kit.</p>
+<p>Các phần chưa thử được trên Mac được ghi rõ &quot;chưa thử trên Mac&quot; trong playbook; gặp lỗi thì đọc thông báo, sửa
+script cho Mac và ghi lại vào <code>du_an/CONTROL.md</code>.</p>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/CLAUDE.md">CLAUDE.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công cụ (tools/) | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../giai-ma.html">Gói riêng</a>
+    <a href="../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="skills/README.html">Skill cho Claude Code</a></li>
+<li><a class="here" href="cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#cai_dat">cai_dat.py</a></li><li><a href="#compile_generated">compile_generated.py</a></li><li><a href="#dung_web">dung_web.py</a></li><li><a href="#giai_ma">giai_ma.py</a></li><li><a href="#so_sanh_pdf">so_sanh_pdf.py</a></li><li><a href="#so_trung">so_trung.py</a></li><li><a href="#soat_pdf">soat_pdf.py</a></li><li><a href="#soat_van_phong">soat_van_phong.py</a></li><li><a href="#tao_du_an">tao_du_an.py</a></li><li><a href="#trang_trong">trang_trong.py</a></li><li><a href="#xem_trang">xem_trang.py</a></li></ul></nav>
+<h1 id="cong-cu">Công cụ (tools/)</h1>
+<p>Mọi script chạy được trên Windows (<code>python</code>) và macOS (<code>python3</code>), từ thư mục gốc của kit. Phần mô tả dưới đây lấy từ đầu mỗi file.</p>
+<h2 id="cai_dat"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/cai_dat.py"><code>tools/cai_dat.py</code></a></h2>
+<pre>Kiểm tra máy và cài phần Python của bộ kit (Windows và macOS).
+
+    python tools/cai_dat.py            kiểm, cài gói Python còn thiếu, chép skill vào ~/.claude/skills
+    python tools/cai_dat.py --chi-kiem chỉ kiểm, không cài, không chép
+
+In bảng: công cụ nào có, công cụ nào thiếu và cách cài (chi tiết ở playbook/09_may_moc.md).
+Skill đã có trong ~/.claude/skills mà khác bản của kit thì bản cũ được đổi tên thành &lt;tên&gt;.bak-&lt;ngày&gt; trước khi chép.</pre>
+<h2 id="compile_generated"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/compile_generated.py"><code>tools/compile_generated.py</code></a></h2>
+<pre>Code Visual Paradigm sinh ra (Instant Generator) có biên dịch và chạy được không?
+
+    python tools/compile_generated.py &lt;thư mục code VP sinh&gt;
+
+Chép thư mục đó sang một thư mục tạm, biên dịch bằng javac hai lần: lần đầu đúng như VP viết; lần hai sau khi sửa các
+lỗi cú pháp hay gặp trong bản sao (để xem còn thiếu gì nữa). Đếm thân method: bao nhiêu chỉ ném
+UnsupportedOperationException, bao nhiêu là getter. Thư mục gốc không bị sửa. Kết quả là số liệu cho câu thầy hỏi
+&quot;code sinh ra từ VP hiện tại chạy chưa&quot; (playbook/05, mục 6).
+
+Cần JDK 17: JAVA_HOME, hoặc javac trên PATH (Mac: /usr/libexec/java_home -v 17 cũng được dò). Luôn thoát với mã 0.
+Gốc: tests/compile_generated.py của dự án tham khảo (bài V6: 80 file, 5 lỗi cú pháp ở 4 file; sửa xong còn 227 lỗi,
+226 &quot;cannot find symbol&quot;; mọi thân method trừ 3 getter ném UnsupportedOperationException).</pre>
+<h2 id="dung_web"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/dung_web.py"><code>tools/dung_web.py</code></a></h2>
+<pre>Dựng trang web của bộ kit (GitHub Pages) từ các file Markdown: doc/**.html và doc/cong_cu.html.
+
+    python tools/dung_web.py
+
+Cần: pip install markdown-it-py. index.html và giai-ma.html ở thư mục gốc viết tay, dùng chung assets/style.css.
+Chạy lại sau mỗi lần sửa một file .md của kit, rồi commit cả doc/.</pre>
+<h2 id="giai_ma"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/giai_ma.py"><code>tools/giai_ma.py</code></a></h2>
+<pre>Giải mã gói riêng của bộ kit vào thư mục private/.
+
+    python tools/giai_ma.py                      giải mã mọi file goi-rieng/*.enc
+    python tools/giai_ma.py goi-rieng/abc.enc    chỉ một file
+
+Hỏi mật khẩu (không hiện khi gõ), nên sinh viên tự chạy trong cửa sổ PowerShell hoặc Terminal của mình; Claude Code
+không gõ mật khẩu hộ được (script dừng và báo nếu không có ai gõ). Mỗi file .enc là một file zip đã mã hoá
+AES-256-GCM, khoá lấy từ mật khẩu bằng PBKDF2-SHA256 400 000 vòng (giống trang giai-ma.html chạy trong trình duyệt).
+Zip được giải mã trong bộ nhớ rồi giải nén thẳng vào private/ (ghi đè file cùng tên); không ghi file zip ra đĩa.
+Cần: pip install cryptography (Mac: pip3). Không muốn cài: dùng trang Gói riêng trên web của kit.</pre>
+<h2 id="so_sanh_pdf"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/so_sanh_pdf.py"><code>tools/so_sanh_pdf.py</code></a></h2>
+<pre>Hai bản dựng của cùng bài khác nhau ở trang nào? Chạy: python tools/so_sanh_pdf.py &lt;cu.pdf&gt; &lt;moi.pdf&gt;
+
+So chữ từng trang (bỏ khoảng trắng). In các trang mới có chữ khác trang cùng số của bản cũ, và đoạn đầu chỗ khác.
+Sau mỗi lần sửa: xem tận mắt đúng các trang này (tools/xem_trang.py moi.pdf &lt;các trang&gt;).
+Cần: pip install pymupdf</pre>
+<h2 id="so_trung"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/so_trung.py"><code>tools/so_trung.py</code></a></h2>
+<pre>Đo câu trùng nguyên văn giữa bài của bạn và các bài tham khảo.
+
+    python tools/so_trung.py &lt;bai_cua_ban.pdf|.docx|.txt&gt; &lt;tham_khao_1.pdf&gt; [&lt;tham_khao_2.pdf&gt; ...] [--n 8]
+    (tham khảo ghi được dạng mẫu, ví dụ private/bai_mau/*.pdf, trên cả Windows và Mac)
+
+Cách đo: chuẩn hoá chữ (chữ thường, bỏ dấu câu), cắt bài tham khảo thành mọi cụm n từ liên tiếp (mặc định 8), rồi tìm
+những cụm đó trong từng câu của bài bạn. In mọi câu có cụm trùng (kèm trang và bài tham khảo), và tỉ lệ từ của bài bạn
+nằm trong cụm trùng. Phần REFERENCES của bài bạn được bỏ qua. Tên riêng, tên chức năng của Visual Paradigm và câu trích
+có nguồn trùng là bình thường; mọi câu khác thì viết lại từ ý của bạn.
+Cần: pip install pymupdf (và python-docx nếu bài là .docx)</pre>
+<h2 id="soat_pdf"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/soat_pdf.py"><code>tools/soat_pdf.py</code></a></h2>
+<pre>Soát một bản PDF tiểu luận (tiếng Anh). Chạy: python tools/soat_pdf.py &lt;bai.pdf&gt;
+
+In ra từng nhóm kiểm tra; dòng bắt đầu bằng &quot;!!&quot; là lỗi cần sửa, &quot;ok&quot; là đạt. Không sửa gì trong file.
+Cần: pip install pymupdf
+Kiểm: header PDF; số trang; metadata; chữ tiếng Việt sót; gạch ngang dài, chấm tròn; lỗi trường Word; đường dẫn máy;
+TODO; số trang trong mục lục so với trang thật; trích dẫn [n] so với danh mục; đề mục hoặc chú thích bảng rơi cuối
+trang; chú thích hình không có hình; từ lặp; hình và bảng được nhắc mà không có, có mà không được nhắc.</pre>
+<h2 id="soat_van_phong"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/soat_van_phong.py"><code>tools/soat_van_phong.py</code></a></h2>
+<pre>Soát văn phong bài tiếng Anh. Chạy: python tools/soat_van_phong.py &lt;bai.pdf|.docx|.txt&gt;
+
+Báo: gạch ngang dài và chấm tròn; cụm sáo rỗng hay gặp ở văn máy (nên viết lại); từ nối dùng quá nhiều; &quot;we/our&quot; lẫn
+với &quot;I&quot;; số thập phân viết dấu phẩy; câu quá dài; viết tắt kiểu nói (don&#x27;t, can&#x27;t). Đây là gợi ý để đọc lại, không
+phải luật tuyệt đối: một cụm trong danh sách vẫn có thể đúng chỗ, nhưng phải là lựa chọn có ý thức.
+Cần: pip install pymupdf (và python-docx nếu bài là .docx)</pre>
+<h2 id="tao_du_an"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/tao_du_an.py"><code>tools/tao_du_an.py</code></a></h2>
+<pre>Tạo khung dự án của sinh viên từ templates/du_an và templates/tieu_luan.
+
+    python tools/tao_du_an.py                      tạo du_an/ trong thư mục kit
+    python tools/tao_du_an.py D:\pttk-kit\du_an    (Windows) hoặc ~/pttk-kit/du_an (Mac)
+    thêm --git để git init và commit đầu tiên
+
+Không bao giờ ghi đè: file đã có thì giữ nguyên, nên chạy lại để bổ sung phần thiếu vẫn an toàn.</pre>
+<h2 id="trang_trong"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/trang_trong.py"><code>tools/trang_trong.py</code></a></h2>
+<pre>Khoảng trống cuối mỗi trang của PDF (cm), để tìm trang trống nửa dưới. Chạy: python tools/trang_trong.py &lt;bai.pdf&gt;
+
+Trang cuối chương, trang ngay trước một hình lớn hay một khối trang ngang thường còn trống: xem rồi mới quyết. Trang
+giữa chương trống từ nửa trang trở lên (mặc định đánh dấu khi trống trên 10 cm; đổi bằng tham số thứ hai) thường do một
+chuỗi &quot;giữ với đoạn sau&quot; (đề mục + câu dẫn + hình hoặc bảng) không vừa chỗ còn lại.
+Cần: pip install pymupdf</pre>
+<h2 id="xem_trang"><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/xem_trang.py"><code>tools/xem_trang.py</code></a></h2>
+<pre>Vẽ trang PDF ra ảnh PNG để xem bằng mắt (Claude mở được ảnh). Chạy:
+    python tools/xem_trang.py &lt;bai.pdf&gt;                 tờ tổng quan mọi trang + mỗi trang một ảnh
+    python tools/xem_trang.py &lt;bai.pdf&gt; 12,40-42 [dpi]  chỉ các trang đó (dpi mặc định 110; xem chữ nhỏ dùng 200)
+Ảnh ghi vào thư mục &lt;tên pdf&gt;_trang/ cạnh file PDF.
+Cần: pip install pymupdf pillow</pre>
+
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

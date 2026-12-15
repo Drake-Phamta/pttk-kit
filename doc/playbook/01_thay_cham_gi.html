@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01. Thầy chấm gì | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a class="here" href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-các-mốc-yêu-cầu">1. Các mốc yêu cầu</a></li><li><a href="#2-năm-tiêu-chí-bảng-ngày-1211">2. Năm tiêu chí (bảng ngày 12/11)</a></li><li><a href="#3-chuỗi-ba-mô-hình-bảng-ngày-1211">3. Chuỗi ba mô hình (bảng ngày 12/11)</a></li><li><a href="#4-ngân-hàng-50-câu-vấn-đáp">4. Ngân hàng 50 câu vấn đáp</a></li><li><a href="#5-bài-học-từ-bài-tham-khảo-để-không-đi-lại-đường-sai">5. Bài học từ bài tham khảo (để không đi lại đường sai)</a></li><li><a href="#6-bài-mẫu-và-bài-tham-khảo-nằm-ở-đâu">6. Bài mẫu và bài tham khảo nằm ở đâu</a></li></ul></nav>
+<h1 id="01-thầy-chấm-gì">01. Thầy chấm gì</h1>
+<p>Ghi theo những gì lớp 04 đã nhận trong học kỳ mùa thu 2026. Lớp khác có thể khác ngày hoặc khác chi tiết: luôn
+ưu tiên điều thầy ghi trên bảng cho lớp mình, rồi mới tới tài liệu này. Nguyên văn tài liệu của thầy nằm trong gói
+riêng (<code>private/</code>).</p>
+<h2 id="1-các-mốc-yêu-cầu">1. Các mốc yêu cầu</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mốc</th>
+<th>Thầy yêu cầu</th>
+<th>Ghi chú cho bạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bài A1</td>
+<td>Điều tra hệ thống thông tin thương mại điện tử, cá nhân, 8 đến 10 trang</td>
+<td>nguồn cho chương 1 (bối cảnh, bên liên quan, vấn đề)</td>
+</tr>
+<tr>
+<td>Bài A2, A3, Kiểm tra 01, Design 01</td>
+<td>yêu cầu và use case (A2 kèm bản mẫu AI gợi ý sản phẩm); mô hình dữ liệu, hành vi, cấu trúc (A3, Kiểm tra 01); thiết kế phân tầng (Design 01)</td>
+<td>nguồn cho chương 1, 2, 5</td>
+</tr>
+<tr>
+<td>Bài A6 (01/10)</td>
+<td>thiết kế và code một bản mẫu AI; <strong>từ đây mọi bài nộp bằng tiếng Anh</strong> (bài, chú thích Figure/Table, tên file, tên thư mục trong gói nộp)</td>
+<td>số thập phân dấu chấm</td>
+</tr>
+<tr>
+<td>21/10</td>
+<td>tiểu luận 5 chương: Requirement Determination, Analysis, AI in E-commerce, Design, Code; mỗi chương khoảng 15 trang</td>
+<td></td>
+</tr>
+<tr>
+<td>28/10</td>
+<td>chương Design làm lại theo thứ tự: lớp phân tích, data model và database, lớp thiết kế, tầng + lớp + quan hệ, sinh code từ phần tầng, kết luận; bảng ghi &quot;generate DB, figures&quot;</td>
+<td>đây là gốc của chương 4 và 5 về sau</td>
+</tr>
+<tr>
+<td>29/10, 5/11</td>
+<td>đánh giá Design; đánh giá code</td>
+<td></td>
+</tr>
+<tr>
+<td>12/11</td>
+<td>đánh giá tiểu luận final + demo từng sinh viên. Bảng ghi <strong>5 tiêu chí</strong> (mục 2) và chuỗi ANALYSIS → DATAMODEL → DESIGN (mục 3). Thầy chỉ định một bài V5 của lớp khác làm mẫu (bài mẫu, trong gói riêng)</td>
+<td>sau buổi này bài tham khảo đổi sang 6 chương như bài mẫu</td>
+</tr>
+<tr>
+<td>18/11</td>
+<td>tên file bài cuối <code>minorthesis_04_&lt;nhóm&gt;_&lt;tên&gt;</code>, chỉ tiếng Anh, nộp trước 23:30 thứ Tư</td>
+<td>lớp bạn có thể có tên khác: hỏi</td>
+</tr>
+<tr>
+<td>19/11</td>
+<td>đánh giá final + demo. Thầy hỏi: <strong>&quot;code sinh ra từ Visual Paradigm hiện tại chạy chưa?&quot;</strong></td>
+<td>người soạn kit khựng ở câu này; câu trả lời đúng ở <a href="05_thiet_ke_code.html"><code>playbook/05</code></a>, mục 6</td>
+</tr>
+<tr>
+<td>17/12</td>
+<td>vấn đáp cuối kỳ: không nộp gì trước; hỏi như buổi demo, thêm <strong>&quot;bài có gì mới&quot;</strong> và <strong>&quot;có gì ấn tượng&quot;</strong>; câu hỏi lấy từ ngân hàng 50 câu</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-năm-tiêu-chí-bảng-ngày-1211">2. Năm tiêu chí (bảng ngày 12/11)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tiêu chí</th>
+<th>Thầy muốn thấy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Biểu đồ lớp phân tích <strong>có kế thừa</strong></td>
+<td>lớp nghiệp vụ, thuộc tính chưa có kiểu, chưa có id; Product là lớp cha, các loại hàng là lớp con (bài mẫu và bài V6: BookDetail, LaptopDetail, PhoneDetail, ApparelDetail); có thể thêm Customer (VIP, New), Payment (Cash, Card)</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Data Model → DB</strong></td>
+<td>lớp phân tích thêm kiểu, id, multiplicity, role name, «ORM Persistable», chiến lược kế thừa; ERD <strong>sinh</strong> bằng Synchronize to Entity Relationship Diagram (không vẽ tay); DDL sinh bằng Generate Database; CSDL thật</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Class Design = lớp phân tích + method</strong></td>
+<td>giữ đúng các lớp của data model, thêm method có tham số và kiểu trả về; lớp con ghi đè method</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Layer → sinh code</strong></td>
+<td>mỗi lớp nằm trong một tầng (package); code khung sinh bằng Instant Generator từ các lớp đã xếp tầng</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Code + Demo</strong></td>
+<td>code theo đúng package và tên của thiết kế, SQL dùng đúng tên bảng VP sinh, ứng dụng chạy, màn hình nào cũng chỉ ra được code tương ứng</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-chuỗi-ba-mô-hình-bảng-ngày-1211">3. Chuỗi ba mô hình (bảng ngày 12/11)</h2>
+<pre><code>ANALYSIS  →  DATAMODEL                                         →  DESIGN
+             class diagram with multiplicity, labels, ORM          class design
+             data model                                            layer + relationship
+             database                                              database (revised)
+</code></pre>
+<p>Bài V6 làm đúng chuỗi này bằng <strong>ba file VP</strong>: <code>1_Analysis.vpp</code> → <code>2_DataModel.vpp</code> → <code>3_Design.vpp</code>, file sau là file
+trước cộng thêm phần mới; cộng một file tập dượt <code>2_DataModel_truoc_sync.vpp</code> (chưa có ERD) để bấm Synchronize trước
+mặt thầy. &quot;Database (revised)&quot; ở DESIGN là các luật CSDL mà data model không chứa được (CHECK, UNIQUE, ON DELETE),
+thêm bằng tay và giải thích.</p>
+<h2 id="4-ngân-hàng-50-câu-vấn-đáp">4. Ngân hàng 50 câu vấn đáp</h2>
+<p>Cách thi (theo đầu tài liệu): sinh viên mang laptop, mở các bài đã làm trong học kỳ; thầy chọn câu trong ngân hàng;
+sinh viên trả lời miệng và dùng chính sản phẩm của mình làm bằng chứng (sơ đồ UML, code, cấu trúc package...); thầy
+hỏi thêm về quyết định thiết kế. Ba kiểu câu hỏi thêm: <strong>WHY</strong> (vì sao chọn), <strong>HOW</strong> (biến thành package, lớp,
+method thế nào), <strong>WHAT IF</strong> (nếu yêu cầu, kiến trúc, CSDL thay đổi thì sao).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Câu</th>
+<th>Chủ đề (diễn giải)</th>
+<th>Trọng số</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. IS Fundamentals and SDLC</td>
+<td>1 đến 5</td>
+<td>HTTT và thành phần; phân tích khác thiết kế; các pha SDLC; bên liên quan; yêu cầu chức năng và phi chức năng</td>
+<td>khái niệm 15 %</td>
+</tr>
+<tr>
+<td>2. Requirements Engineering</td>
+<td>6 đến 10</td>
+<td>thu thập yêu cầu; SRS; một FR đi tới thiết kế, code; NFR đo thế nào; yêu cầu mới sau khi đã thiết kế</td>
+<td>yêu cầu và quy trình 15 %</td>
+</tr>
+<tr>
+<td>3. Business Processes and Use Cases</td>
+<td>11 đến 15</td>
+<td>quy trình mua hàng; <strong>context + DFD mức 1</strong> (Q12); <strong>As-Is và To-Be</strong> (Q13); biểu đồ use case; đặc tả Place Order</td>
+<td>(chung với nhóm 2)</td>
+</tr>
+<tr>
+<td>4. System Decomposition and Package Design</td>
+<td>16 đến 20</td>
+<td>từ yêu cầu tới package; trách nhiệm package; <strong>phân rã theo nghiệp vụ hay theo tầng</strong> (Q18); cohesion, coupling; <strong>Order cần Product: phụ thuộc vòng</strong> (Q20)</td>
+<td>20 %</td>
+</tr>
+<tr>
+<td>5. Three-Layer Architecture</td>
+<td>21 đến 25</td>
+<td>kiến trúc và trách nhiệm tầng; xếp lớp vào tầng; luồng đặt hàng qua các tầng; <strong>vì sao Controller không chạy SQL</strong> (Q24); đổi hệ quản trị CSDL</td>
+<td>kiến trúc và cài đặt 20 %</td>
+</tr>
+<tr>
+<td>6. Controller, Service, DAO, Model</td>
+<td>26 đến 30</td>
+<td>trách nhiệm bốn thành phần; một method controller; <strong>luật nghiệp vụ nằm ở Service hay DAO</strong> (Q28); một method DAO; vòng đời Model Order</td>
+<td>(chung với nhóm 5)</td>
+</tr>
+<tr>
+<td>7. Database Design and Normalization</td>
+<td>31 đến 35</td>
+<td>ERD; một bảng thật; <strong>chuẩn hoá bảng order từ 1NF tới 3NF</strong> (Q33); vì sao Order và OrderDetail tách bảng; chuẩn hoá ảnh hưởng Model, DAO</td>
+<td>UML và CSDL 20 %</td>
+</tr>
+<tr>
+<td>8. UML Class and Interaction Modeling</td>
+<td>36 đến 40</td>
+<td>biểu đồ lớp; use case thành lớp và method; <strong>association, aggregation, composition, inheritance</strong> (Q38); quan hệ giữa Customer, Cart, Order...; <strong>sequence đặt hàng</strong> (Q40)</td>
+<td>(chung với nhóm 7)</td>
+</tr>
+<tr>
+<td>9. Data Integrity, Testing, and Quality</td>
+<td>41 đến 45</td>
+<td>toàn vẹn khi đơn có 5 sản phẩm; <strong>giao dịch, commit, rollback</strong> (Q42); các mức test; kịch bản test checkout; đánh giá chất lượng</td>
+<td></td>
+</tr>
+<tr>
+<td>10. System Evaluation and Project Defense</td>
+<td>46 đến 50</td>
+<td><strong>demo một chức năng</strong>; thêm tính năng gợi ý sản phẩm (Q47); <strong>OrderController truy cập CSDL trực tiếp</strong> (Q48); <strong>ba điểm mạnh, điểm yếu</strong> (Q49); bảo vệ trọn một use case từ yêu cầu tới code (Q50)</td>
+<td>phản biện 10 %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cuối tài liệu thầy liệt kê 10 thứ sinh viên phải mở được: mục tiêu, phạm vi, yêu cầu; SRS và mô hình quy trình
+nghiệp vụ; biểu đồ và đặc tả use case; DFD và cấu trúc package; sơ đồ kiến trúc ba tầng; biểu đồ lớp và sequence;
+ERD, bảng quan hệ và chuẩn hoá; code có Controller, Service, DAO, Model; câu SQL và thao tác CSDL; test case và demo.</p>
+<p>Kiến trúc chuẩn của môn (từ ngân hàng câu hỏi): ba tầng Presentation / Business Logic / Data Access với Controller,
+Service, DAO, Model; quy trình Requirements → Use Cases → System Decomposition → Packages → Layers → Classes and
+Methods → DAO → Models → Database. Bài làm phải có tầng Service rõ ràng.</p>
+<h2 id="5-bài-học-từ-bài-tham-khảo-để-không-đi-lại-đường-sai">5. Bài học từ bài tham khảo (để không đi lại đường sai)</h2>
+<ol>
+<li><strong>Làm theo bảng của thầy từng chữ.</strong> Tên mục &quot;Data Model → DB&quot; trong bài V6 lấy đúng chữ trên bảng. Mục thầy ghi
+trên bảng mà bài không có tên mục tương ứng thì thầy coi như thiếu.</li>
+<li><strong>Không thêm sơ đồ hay tầng mà không có lý do thầy công nhận.</strong> Bản V4 thêm BPMN, ArchiMate, DFD, ERD ba mức; bản V5
+bỏ hết để giống bài mẫu; bản V6 đưa lại đúng ba sơ đồ (As-Is, To-Be, DFD mức 1) vì Q12 và Q13 hỏi tới chúng. Mỗi
+thứ thêm vào phải chỉ ra được câu hỏi hay yêu cầu nào cần nó.</li>
+<li><strong>Data model phải sinh từ biểu đồ lớp.</strong> Thầy kiểm bằng cách bảo bấm Synchronize trước mặt. ERD vẽ tay là mất
+tiêu chí 2.</li>
+<li><strong>Bài quá trau chuốt mà không nói được thì bị nghi.</strong> Ngày 12/11 thầy nghi người soạn kit không tự làm. Từ đó mọi
+thao tác Synchronize, Generate Database, Instant Generator đều làm bằng giao diện VP, có ảnh chụp, và tập lại
+được trước mặt thầy; câu &quot;sơ đồ có phải tự vẽ&quot; được trả lời trung thực.</li>
+<li><strong>Câu &quot;code VP sinh chạy chưa&quot; cần số liệu, không cần chữa thẹn.</strong> Code khung VP sinh không chạy được một mình và
+không được sinh ra để chạy; trả lời bằng kết quả biên dịch thật và chỉ ra phần mình viết thêm (<a href="05_thiet_ke_code.html"><code>playbook/05</code></a>).</li>
+<li><strong>&quot;Có gì mới&quot; phải có bảng.</strong> Bài V6 có Bảng 2 &quot;Changes since the demonstration&quot;: mỗi dòng là một thay đổi, nằm ở
+mục nào, và lý do (câu thầy hỏi hôm demo hoặc số câu trong ngân hàng). Phần chữ mới in màu đỏ (C00000) vì người
+soạn kit muốn thầy thấy ngay; chỉ làm vậy nếu lớp bạn cũng có vòng sửa sau demo.</li>
+<li><strong>Code phải khớp thiết kế.</strong> Bài Design 01 trước đó bị chê vì code lệch tên thiết kế và chữ trong hình quá nhỏ.
+Bài V6 có script đối chiếu tên lớp, thuộc tính, thao tác giữa thiết kế và code.</li>
+<li><strong>Bài mẫu là thước đo, không phải khuôn để chép.</strong> Bài V6 đối chiếu với bài mẫu từng chương (trang so sánh) để
+không thiếu mục, nhưng viết lại toàn bộ cho dự án của mình; độ trùng câu với bài mẫu khoảng 2 %, dồn ở chương 4
+(những câu mô tả thao tác VP).</li>
+</ol>
+<h2 id="6-bài-mẫu-và-bài-tham-khảo-nằm-ở-đâu">6. Bài mẫu và bài tham khảo nằm ở đâu</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bài</th>
+<th>Ở đâu</th>
+<th>Dùng để</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiểu luận V6 (141 trang, chữ đỏ là phần sửa sau demo)</td>
+<td><a href="../../downloads/tieu_luan_V6_tham_khao.pdf"><code>downloads/tieu_luan_V6_tham_khao.pdf</code></a>, bản Word trong <code>private/bai_v6/</code></td>
+<td>mức chất lượng, độ sâu từng mục, cách lập luận</td>
+</tr>
+<tr>
+<td>Bài mẫu thầy chỉ định: V4 (thầy phát cho lớp), V5 (thầy chỉ định làm theo sau buổi 12/11), bản minorThesis V1 (mới nhất, có code đặt cạnh message của sequence, ảnh DB Browser, 5 sequence)</td>
+<td><code>private/bai_mau/</code></td>
+<td>cấu trúc 6 chương, mức thầy đánh giá cao</td>
+</tr>
+<tr>
+<td>Dự án tham khảo (code, test, 3 file VP, nguồn tiểu luận)</td>
+<td>GitHub <code>Drake-Phamta/abc-online-shop</code></td>
+<td>cách tổ chức code ba tầng, script kiểm, bộ dựng tiểu luận</td>
+</tr>
+<tr>
+<td>Ghi chú bảo vệ: DEFENSE (trả lời 50 câu), VP_DEMO (thao tác VP), trang kịch bản 5 tiêu chí</td>
+<td><code>private/</code></td>
+<td>mẫu để soạn bản của chính bạn</td>
+</tr>
+</tbody>
+</table></div>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/01_thay_cham_gi.md">playbook/01_thay_cham_gi.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

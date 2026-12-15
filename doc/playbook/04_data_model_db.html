@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04. Data Model → DB | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a class="here" href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-từ-lớp-phân-tích-sang-lớp-orm-năm-thứ-thêm-vào">1. Từ lớp phân tích sang lớp ORM: năm thứ thêm vào</a></li><li><a href="#2-synchronize-to-entity-relationship-diagram">2. Synchronize to Entity Relationship Diagram</a></li><li><a href="#3-generate-database">3. Generate Database</a></li><li><a href="#4-database-revised-thuộc-chương-design">4. Database revised (thuộc chương Design)</a></li><li><a href="#5-chuẩn-hoá-q33-q34-q35">5. Chuẩn hoá (Q33, Q34, Q35)</a></li><li><a href="#6-câu-hỏi-hay-gặp">6. Câu hỏi hay gặp</a></li></ul></nav>
+<h1 id="04-data-model-db">04. Data Model → DB</h1>
+<p>Tiêu chí 2 của thầy. Thầy kiểm bằng cách bảo bấm Synchronize trên VP, hỏi NOT NULL lấy từ đâu, database thật ở đâu,
+và chuẩn hoá tới đâu. Mọi bước dưới đây đã được bấm thử thật trên VP 18.1 Enterprise (bản dùng thử).</p>
+<h2 id="1-từ-lớp-phân-tích-sang-lớp-orm-năm-thứ-thêm-vào">1. Từ lớp phân tích sang lớp ORM: năm thứ thêm vào</h2>
+<p>Câu trả lời ngắn khi thầy hỏi: <em>&quot;Em giữ nguyên các lớp phân tích và thêm năm thứ để VP sinh được bảng: kiểu và id,
+multiplicity của thuộc tính, multiplicity và role name ở hai đầu liên kết, stereotype ORM Persistable, và chiến lược
+kế thừa Table per subclass. Sau đó em chạy Synchronize to Entity Relationship Diagram.&quot;</em></p>
+<ol>
+<li>
+<p><strong>Stereotype</strong>: chuột phải lớp → Stereotypes → <strong>ORM Persistable</strong>. Chỉ lớp có stereotype này mới có tab ORM Class
+Detail ở bước 5 (mở nhầm lớp phân tích thì không thấy tab).</p>
+</li>
+<li>
+<p><strong>Kiểu và id</strong>: nháy đúp thuộc tính, gõ dạng <code>productId : Integer</code>. Khoá chính được chọn lúc Synchronize.</p>
+</li>
+<li>
+<p><strong>Multiplicity của thuộc tính</strong>: chuột phải thuộc tính → Open Specification → Multiplicity <code>1</code> (bắt buộc, sinh
+NOT NULL) hoặc <code>0..1</code> (được trống, sinh NULL). Đây là câu trả lời cho &quot;NOT NULL lấy từ đâu&quot;.</p>
+</li>
+<li>
+<p><strong>Hai đầu liên kết</strong>: chuột phải đường liên kết → Open Specification → tab của từng đầu (From / To) → Role name,
+Multiplicity.</p>
+</li>
+<li>
+<p><strong>Kế thừa</strong>: chuột phải lớp cha (Product) → Open Specification → tab <strong>ORM Class Detail</strong> → nút <strong>Subclasses...</strong>
+→ chọn cả các lớp con (bấm lớp đầu, giữ Shift bấm lớp cuối) → ô <em>Inheritance Strategy</em> ở dưới chọn <strong>Table per
+subclass</strong> → Apply → Close → OK. Làm tương tự với các cây kế thừa khác.</p>
+<p>Bẫy: ô <em>Inheritance Strategy</em> ở dưới chỉ là chỗ chọn chiến lược để áp dụng, mỗi lần mở hộp thoại nó lại hiện mặc
+định <em>Table per class hierarchy</em>. Chiến lược đang dùng là chữ trong ngoặc ở mỗi dòng, ví dụ
+&quot;BookDetail (Table per subclass)&quot;. Thầy hỏi thì chỉ vào chữ trong ngoặc.</p>
+</li>
+</ol>
+<p>Vì sao Table per subclass (câu hay bị hỏi): gộp một bảng thì thừa nhiều cột trống (bài V6: 15 cột, 11 cột trống ở một
+dòng sách); mỗi lớp cụ thể một bảng thì lặp cột của lớp cha và CartItem, OrderItem phải có nhiều khoá ngoại. Table per
+subclass giữ dữ liệu chung một chỗ và một khoá <code>ProductId</code> cho mọi tham chiếu.</p>
+<h2 id="2-synchronize-to-entity-relationship-diagram">2. Synchronize to Entity Relationship Diagram</h2>
+<ol>
+<li>Lưu một bản tập dượt trước (Save As <code>2_DataModel_truoc_sync.vpp</code>), rồi làm trên file chính.</li>
+<li>Mở sơ đồ lớp ORM. Chuột phải <strong>vào chỗ trống</strong> của sơ đồ → <strong>Synchronize to Entity Relationship Diagram</strong>.</li>
+<li>Hộp thoại đầu ghép sơ đồ lớp với một ERD mới → OK.</li>
+<li>Hộp thoại <em>Select Primary Key</em>: VP đề xuất <em>Auto Generate</em> (tự thêm cột <code>ID</code>). Với từng dòng, bấm ô Primary Key,
+nhấn <strong>Home</strong> (chọn mục đầu, chính là thuộc tính <code>...Id</code> của lớp đó) rồi <strong>Enter</strong>. Lớp con không có trong danh
+sách vì dùng khoá của lớp cha. Kéo thanh cuộn kiểm hết các dòng, rồi OK.</li>
+<li>VP sinh ERD. Chỉnh tay (và ghi trong bài là chỉnh tay):
+<ul>
+<li>tên cột khoá ngoại VP ghép tên lớp với tên khoá (<code>CategoryCategoryId</code>) → đổi thành tên khoá được tham chiếu
+(<code>CategoryId</code>); khoá tự tham chiếu đặt tên có nghĩa (<code>ParentId</code>);</li>
+<li>bảng trùng từ khoá SQL: <code>Order</code> → <code>Orders</code>;</li>
+<li>sắp lại vị trí bảng cho sạch (15 điểm ở <a href="03_bieu_do_vp.html"><code>playbook/03</code></a>).</li>
+</ul>
+</li>
+<li>Ảnh chụp từng bước (hộp thoại Synchronize, Select Primary Key, ERD sinh ra) lưu vào <code>docs/evidence/</code>; bài V6 đưa
+ba bước này vào một hình (Hình 4.3) để thầy thấy ERD là sinh ra, không vẽ tay.</li>
+</ol>
+<h2 id="3-generate-database">3. Generate Database</h2>
+<ol>
+<li><strong>Tools → DB → Generate Database...</strong></li>
+<li><em>Generate Database</em> = Create Database; <em>Schema</em> = &lt;All&gt;; tick <strong>Generate DDL</strong>; không tick <em>Export to database</em>;
+tick Upper Case SQL nếu muốn.</li>
+<li><strong>Database Options</strong> → tick hệ quản trị dùng trong app (bài V6: <strong>SQLite</strong>) → OK.</li>
+<li><em>Output Path</em>: chọn thư mục → OK → chờ <strong>Finish 100%</strong> → Close.</li>
+<li>Mở file <code>.ddl</code> vừa sinh: các câu <code>CREATE TABLE</code> có PRIMARY KEY, NOT NULL, FOREIGN KEY. Chép vào <code>db/vp_ddl.sql</code>.</li>
+<li><strong>Database thật</strong>: chạy DDL đó trên một file SQLite trống, nạp dữ liệu mẫu, mở bằng DB Browser for SQLite (chế độ
+chỉ đọc). Claude viết script nhỏ <code>db/make_vp_db.py</code> làm việc này (mẫu: <code>reference/abc-online-shop/db/vp/</code>).
+Thầy hỏi &quot;database thật đâu&quot; thì mở file này.</li>
+</ol>
+<p>Bẫy: VP chỉ viết UNIQUE cho cột được đánh dấu unique trong ERD. Muốn DDL có UNIQUE thì đánh dấu ngay trong ERD; nếu
+thêm bằng tay ở bước sau thì giải thích được vì sao.</p>
+<h2 id="4-database-revised-thuộc-chương-design">4. Database revised (thuộc chương Design)</h2>
+<p>Data model không chứa được mọi luật nghiệp vụ. Bài V6 thêm bằng script: 34 CHECK, 9 UNIQUE, 5 ON DELETE CASCADE, mỗi
+luật có chú thích <code>-- rule</code> và số luật nghiệp vụ (BR..). Một script kiểm (<code>db/compare_schema.py</code> của dự án tham khảo)
+báo lỗi nếu schema của app làm mất bảng, cột, kiểu hay khoá mà VP đã sinh. Câu trả lời khi thầy hỏi &quot;sao DDL không có
+CHECK&quot;: <em>&quot;Data model không có chỗ cho luật đó; em thêm ở mục Database Revised, mỗi luật gắn với một BR, và script
+kiểm schema của app vẫn đúng là bảng VP sinh cộng các luật đó.&quot;</em></p>
+<h2 id="5-chuẩn-hoá-q33-q34-q35">5. Chuẩn hoá (Q33, Q34, Q35)</h2>
+<p>Bài V6 làm một mục riêng (4.4) đi từ <strong>phiếu đơn hàng của quy trình thủ công</strong> (bảng phẳng, nhóm lặp) tới đúng các
+bảng VP sinh:</p>
+<ol>
+<li><strong>0NF → 1NF</strong>: tách nhóm lặp (các dòng hàng) ra để mỗi ô một giá trị; xác định khoá (OrderId, dòng).</li>
+<li><strong>1NF → 2NF</strong>: bỏ phụ thuộc bộ phận (thuộc tính chỉ phụ thuộc ProductId, như tên hiện tại của sản phẩm, sang bảng
+Product).</li>
+<li><strong>2NF → 3NF</strong>: bỏ phụ thuộc bắc cầu (thông tin khách hàng phụ thuộc CustomerId sang bảng Customer).</li>
+<li>Ghi khoá, phụ thuộc hàm, ràng buộc của từng bảng kết quả (bài V6: Bảng 4.7 cho Orders và OrderItem).</li>
+<li><strong>Nói rõ chỗ cố ý không chuẩn hoá</strong> và vì sao. Ví dụ bài V6: OrderItem giữ tên và giá lúc mua (luật BR03) không
+trái chuẩn hoá vì đó là dữ kiện lúc mua, phụ thuộc cả đơn lẫn sản phẩm; Orders giữ TotalAmount (giá trị dẫn xuất,
+giữ vì là số tiền khách đã xác nhận, có CHECK) và CustomerId cạnh AddressId (AddressId → CustomerId theo BR06,
+giữ để lịch sử đơn và phép kiểm quyền không phải đi qua Address).</li>
+</ol>
+<p>Một lượt soát độc lập đã bắt lỗi ở đúng mục này trong bài V6 (khoá phải đứng đầu mỗi quan hệ; phụ thuộc giữ có chủ ý
+phải ghi ra). Soát kỹ mục chuẩn hoá hơn các mục khác.</p>
+<h2 id="6-câu-hỏi-hay-gặp">6. Câu hỏi hay gặp</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Câu hỏi</th>
+<th>Trả lời</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lớp phân tích sao không có kiểu, không có id?</td>
+<td>Phân tích mô tả khái niệm nghiệp vụ; kiểu, id, khoá là chuyện lưu trữ, thêm ở data model</td>
+</tr>
+<tr>
+<td>Kế thừa ở đâu?</td>
+<td>lớp phân tích và lớp ORM; ERD: mỗi lớp con một bảng, khoá vừa là PK vừa là FK; code: <code>class BookDetail extends Product</code></td>
+</tr>
+<tr>
+<td>NOT NULL lấy từ đâu?</td>
+<td>multiplicity của thuộc tính: <code>1</code> là NOT NULL, <code>0..1</code> cho phép NULL</td>
+</tr>
+<tr>
+<td>Vì sao bảng tên Orders?</td>
+<td>ORDER là từ khoá SQL</td>
+</tr>
+<tr>
+<td>Vì sao đổi tên cột khoá ngoại?</td>
+<td>VP ghép tên lớp với tên khoá; đổi cho dễ đọc; đây là chỉnh tay duy nhất ngoài tên bảng và bố cục</td>
+</tr>
+<tr>
+<td>Database thật đâu?</td>
+<td>CSDL tạo từ đúng file DDL VP sinh, mở trong DB Browser</td>
+</tr>
+<tr>
+<td>Order và OrderDetail sao tách bảng? (Q34)</td>
+<td>một đơn nhiều dòng; gộp thì lặp thông tin đơn ở mọi dòng, sửa một chỗ phải sửa nhiều chỗ</td>
+</tr>
+</tbody>
+</table></div>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/04_data_model_db.md">playbook/04_data_model_db.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

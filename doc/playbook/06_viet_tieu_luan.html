@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06. Viết tiểu luận | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a class="here" href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-định-dạng-bộ-dựng-templatestieu_luan-làm-sẵn">1. Định dạng (bộ dựng templates/tieu_luan làm sẵn)</a></li><li><a href="#2-cấu-trúc-và-nội-dung-từng-mục">2. Cấu trúc và nội dung từng mục</a></li><li><a href="#3-văn-phong">3. Văn phong</a></li><li><a href="#4-trích-dẫn-và-tài-liệu-tham-khảo">4. Trích dẫn và tài liệu tham khảo</a></li><li><a href="#5-khi-có-vòng-sửa-sau-buổi-đánh-giá">5. Khi có vòng sửa sau buổi đánh giá</a></li></ul></nav>
+<h1 id="06-viết-tiểu-luận">06. Viết tiểu luận</h1>
+<p>Bài viết bằng tiếng Anh, ngôi thứ nhất. Độ dài tham khảo: bài mẫu thầy chỉ 105 đến 106 trang, bài V6 141 trang
+(nhiều hình). Thầy từng ghi &quot;mỗi chương khoảng 15 trang&quot;; dài hơn chỉ đáng khi mỗi trang có nội dung thầy chấm.</p>
+<h2 id="1-định-dạng-bộ-dựng-templatestieu_luan-làm-sẵn">1. Định dạng (bộ dựng <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates/tieu_luan"><code>templates/tieu_luan</code></a> làm sẵn)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thứ</th>
+<th>Quy định trong bài V6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trang</td>
+<td>A4; lề trái 2.5 cm, phải 2 cm, trên 2 cm, dưới 2 cm; trang ngang cho sơ đồ rộng (lề 1.5 cm)</td>
+</tr>
+<tr>
+<td>Chữ</td>
+<td>Times New Roman 13, giãn dòng 1.25, cách đoạn sau 4 pt, canh đều</td>
+</tr>
+<tr>
+<td>Đề mục</td>
+<td><code>CHAPTER n. TITLE</code> (16 pt, đậm, sang trang mới); <code>n.m. Title</code> (13.5 pt); <code>n.m.k. Title</code> (13 pt)</td>
+</tr>
+<tr>
+<td>Hình</td>
+<td>căn giữa, chú thích <strong>dưới</strong> hình: <code>Figure 2.1. ...</code> nghiêng 11 pt; đánh số theo chương</td>
+</tr>
+<tr>
+<td>Bảng</td>
+<td>chú thích <strong>trên</strong> bảng: <code>Table 2.1. ...</code>; chữ 11 pt; hàng tiêu đề tô nền nhạt, lặp lại khi bảng sang trang; hàng không bị tách</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>Consolas 9 pt, khối code không bị tách trang</td>
+</tr>
+<tr>
+<td>Đầu trang, chân trang</td>
+<td>tên môn và đề tài ở đầu trang (phải, nghiêng, xám); số trang giữa chân trang; bìa không có</td>
+</tr>
+<tr>
+<td>Mục lục</td>
+<td>tự động, mức 1 đến 2; số trang khớp trang thật</td>
+</tr>
+<tr>
+<td>Số</td>
+<td>dấu chấm thập phân (0.97), <code>%</code> liền số hoặc cách theo một kiểu thống nhất</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bìa: tên học viện, tên môn, &quot;COURSE ESSAY&quot;, tên đề tài, phụ đề, khối Student / Student ID / Class (thêm Group,
+Lecturer, Version nếu lớp bạn yêu cầu), &quot;Hanoi, &lt;tháng&gt; &lt;năm&gt;&quot;. Tên file theo quy định thầy ghi cho lớp bạn
+(lớp 04: <code>minorthesis_04_&lt;nhóm&gt;_&lt;tên&gt;.pdf</code>).</p>
+<h2 id="2-cấu-trúc-và-nội-dung-từng-mục">2. Cấu trúc và nội dung từng mục</h2>
+<p>Cấu trúc 6 chương theo bài mẫu, tên mục theo bài V6. Cột &quot;Câu&quot; là số câu trong ngân hàng 50 câu mà mục đó trả lời:
+viết mục đó sao cho khi thầy hỏi câu ấy, sinh viên mở đúng trang.</p>
+<h3 id="phần-đầu">Phần đầu</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+<th>Câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abstract + Keywords</td>
+<td>đoạn 1: hệ thống là gì, bài đi qua 6 phần, công việc cả kỳ dẫn tới đâu; đoạn 2: kết quả bằng số (số yêu cầu, use case, sơ đồ, bảng, lớp, test, kết quả AI) và một câu về giới hạn</td>
+<td></td>
+</tr>
+<tr>
+<td>Abbreviations</td>
+<td>bảng viết tắt (AI, API, BCE, CRUD, DAO, DDL, ERD, FR/NFR, MoSCoW, MVC, ORM, SRS...)</td>
+<td></td>
+</tr>
+<tr>
+<td>Table of Contents</td>
+<td>tự động</td>
+<td></td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>mục đích; bảng &quot;chương ↔ bài tập trong kỳ mà nó dựa trên&quot;; cách đọc bài; nếu có vòng sửa: bảng thay đổi kèm lý do</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chapter-1-requirement-determination">Chapter 1. Requirement Determination</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+<th>Câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.1 Requirements in the Development Life Cycle</td>
+<td>yêu cầu nằm ở đâu trong SDLC, vì sao sai ở đây đắt nhất</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1.2 Investigation Approach</td>
+<td>thu thập yêu cầu bằng cách nào (phỏng vấn, quan sát, tài liệu, bảng hỏi), với ai</td>
+<td>6</td>
+</tr>
+<tr>
+<td>1.3 Business Context and Activities</td>
+<td>doanh nghiệp, sản phẩm, quy mô, hoạt động chính</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1.4 Stakeholder Analysis</td>
+<td>bảng bên liên quan: vai trò, mối quan tâm, ảnh hưởng</td>
+<td>4</td>
+</tr>
+<tr>
+<td>1.5 Information Analysis</td>
+<td>thông tin cần quản lý, ai tạo, ai dùng</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1.6 Current Problems + 1.6.1 The As-Is Process</td>
+<td>bảng vấn đề → nguyên nhân gốc → hệ quả; BPMN As-Is chỉ ra từng vấn đề</td>
+<td>13</td>
+</tr>
+<tr>
+<td>1.7 Scope, Boundary and Context</td>
+<td>trong và ngoài phạm vi; ranh giới hệ thống</td>
+<td></td>
+</tr>
+<tr>
+<td>1.8 System Objectives + 1.8.1 The To-Be Process</td>
+<td>mục tiêu đo được; BPMN To-Be, so với As-Is</td>
+<td>13</td>
+</tr>
+<tr>
+<td>1.9 From Stakeholders to Needs</td>
+<td>nhu cầu (N01...) gắn với bên liên quan</td>
+<td></td>
+</tr>
+<tr>
+<td>1.10 Business Rules + 1.10.1 Transaction States</td>
+<td>bảng BR01...; bảng trạng thái và chuyển trạng thái của đơn hàng, thanh toán</td>
+<td>28</td>
+</tr>
+<tr>
+<td>1.11 Functional Requirements</td>
+<td>FR01... có tác nhân, kích hoạt, kết quả</td>
+<td>5, 8</td>
+</tr>
+<tr>
+<td>1.12 Non-functional Requirements</td>
+<td>NFR có con số và cách đo</td>
+<td>5, 9</td>
+</tr>
+<tr>
+<td>1.13 Requirement Cards and Acceptance Criteria</td>
+<td>vài thẻ yêu cầu với tiêu chí chấp nhận (Given/When/Then hoặc fit criterion)</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1.14 Prioritization</td>
+<td>MoSCoW, vì sao</td>
+<td></td>
+</tr>
+<tr>
+<td>1.15 Validating the Requirements</td>
+<td>kiểm định: bản nháp yếu → bản tốt, cách kiểm</td>
+<td></td>
+</tr>
+<tr>
+<td>1.16 Managing Requirement Change</td>
+<td>quy trình khi có yêu cầu mới</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1.17 Traceability</td>
+<td>ma trận nhu cầu → FR → use case</td>
+<td>8, 50</td>
+</tr>
+<tr>
+<td>1.18 Requirements for the AI Extension</td>
+<td>yêu cầu riêng cho phần AI</td>
+<td>47</td>
+</tr>
+<tr>
+<td>1.19 Actors; 1.20 Use Case Model (1.20.1 General, 1.20.2 Detailed)</td>
+<td>actor; use case tổng quát và chi tiết từng phân hệ</td>
+<td>14</td>
+</tr>
+<tr>
+<td>1.21 Use Case Specifications</td>
+<td>đặc tả các use case chính (bài mẫu 6, bài V6 6): tiền điều kiện, luồng chính, luồng thay thế, ngoại lệ, hậu điều kiện, luật</td>
+<td>15</td>
+</tr>
+<tr>
+<td>1.22 Chapter Summary</td>
+<td>tóm tắt bằng số; sáu thành phần HTTT; SRS nằm ở đâu trong chương</td>
+<td>1, 7</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chapter-2-analysis">Chapter 2. Analysis</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+<th>Câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2.1 Class Diagram (2.1.1 Classes, Attributes and Responsibilities; 2.1.2 Relationships; 2.1.3 Design Decisions Visible in the Model)</td>
+<td>lớp phân tích có kế thừa; bảng lớp và trách nhiệm; quan hệ và multiplicity; quyết định thấy được trên mô hình</td>
+<td>36, 38</td>
+</tr>
+<tr>
+<td>2.2 Activity Diagram (một mục con cho mỗi use case chính)</td>
+<td>activity có swimlane, giải thích nhánh và luật</td>
+<td>11</td>
+</tr>
+<tr>
+<td>2.3 Context Diagram</td>
+<td>thực thể ngoài và luồng</td>
+<td>12</td>
+</tr>
+<tr>
+<td>2.4 Data Flow Diagram (Level 1)</td>
+<td>tiến trình, kho, cân bằng với context (bảng đối chiếu luồng)</td>
+<td>12</td>
+</tr>
+<tr>
+<td>2.5 Chapter Summary</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chapter-3-ai-in-e-commerce-theo-ghi-chú-ai-của-thầy-trong-pr">Chapter 3. AI in E-commerce (theo ghi chú AI của thầy trong <code>private/</code>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1 Where AI Can Help</td>
+<td>các cơ hội AI trong chuyên đề, bảng so sánh</td>
+</tr>
+<tr>
+<td>3.2 Selecting the AI Component</td>
+<td>chọn một, vì sao, phương án bỏ</td>
+</tr>
+<tr>
+<td>3.3 Business Problem and Requirements; 3.4 AI Requirements and Data Requirements</td>
+<td>bài toán, yêu cầu AI, dữ liệu cần</td>
+</tr>
+<tr>
+<td>3.5 Use Cases of the AI; 3.6 Data Flow</td>
+<td>use case AI (generalization nếu nhiều cách), luồng dữ liệu</td>
+</tr>
+<tr>
+<td>3.7 The AI Component in the System; 3.8 Input and Output Specification</td>
+<td>thành phần, giao diện vào ra</td>
+</tr>
+<tr>
+<td>3.9 Non-functional Requirements; 3.10 Failure, Fallback and Human Control; 3.11 Risk Analysis</td>
+<td>NFR của AI, khi AI sai thì sao, rủi ro</td>
+</tr>
+<tr>
+<td>3.12 Evaluation Metrics and Results</td>
+<td>đo trên dữ liệu có nhãn, so với cách không AI (bài V6: hit@1 0.97 so với 0.23)</td>
+</tr>
+<tr>
+<td>3.13 Traceability; 3.14 Summary</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Phần AI phải <strong>chạy thật trong ứng dụng</strong> và đo được; bài V6 bị thầy chỉ ra khi chương 3 còn là nội dung cũ không có
+trong thiết kế và code.</p>
+<h3 id="chapter-4-data-model-playbook04">Chapter 4. Data Model (<a href="04_data_model_db.html"><code>playbook/04</code></a>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+<th>Câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4.1 Class Diagram with Multiplicity, Labels and ORM</td>
+<td>năm thứ thêm vào lớp phân tích; hình cài Table per subclass</td>
+<td>31</td>
+</tr>
+<tr>
+<td>4.2 Data Model (4.2.1 Tables Generated by Synchronize; 4.2.2 Product and Its Kinds; 4.2.3 Why Each Attribute Is Stored; 4.2.4 Data Not Stored)</td>
+<td>hình ba bước Synchronize; ERD sinh ra; bảng thuộc tính và lý do lưu; dữ liệu cố ý không lưu</td>
+<td>31, 32</td>
+</tr>
+<tr>
+<td>4.3 Data Model → DB</td>
+<td>Generate Database (hình hộp thoại), DDL, CSDL thật; bảng ánh xạ lớp → bảng</td>
+<td>32</td>
+</tr>
+<tr>
+<td>4.4 Normalization (4.4.1 From an order slip to 3NF; 4.4.2 Keys, dependencies and constraints)</td>
+<td><a href="04_data_model_db.html"><code>playbook/04</code></a>, mục 5</td>
+<td>33, 34, 35</td>
+</tr>
+<tr>
+<td>4.5 Chapter Summary</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chapter-5-design-playbook05">Chapter 5. Design (<a href="05_thiet_ke_code.html"><code>playbook/05</code></a>)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+<th>Câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5.1 Class Design (5.1.1 What I updated; 5.1.2 Attributes and methods; 5.1.3 Relationships)</td>
+<td>lớp thiết kế = lớp data model + method; vì sao không dùng aggregation</td>
+<td>36, 37, 38, 39</td>
+</tr>
+<tr>
+<td>5.2 Layer (5.2.1 Layers and packages; 5.2.2 DAO; 5.2.3 Controllers and services; 5.2.4 Classes each view works with; 5.2.5 AI in the layers)</td>
+<td>tầng, package, phụ thuộc, REST và quyền truy cập</td>
+<td>16 đến 30</td>
+</tr>
+<tr>
+<td>5.3 Database Revised</td>
+<td>luật thêm tay (CHECK, UNIQUE, ON DELETE), mỗi luật một BR</td>
+<td>41</td>
+</tr>
+<tr>
+<td>5.4 Sequence Diagram</td>
+<td>sequence thiết kế cho use case chính</td>
+<td>23, 40</td>
+</tr>
+<tr>
+<td>5.5 Code Generated (5.5.1 Generating with VP; 5.5.2 From model elements to code; 5.5.3 Packages; 5.5.4 Class code; 5.5.5 How the code is checked; 5.5.6 Does the generated code run?)</td>
+<td>Instant Generator, ánh xạ phần tử mô hình → code, kết quả biên dịch thật</td>
+<td>câu demo 19/11</td>
+</tr>
+<tr>
+<td>5.6 Conclusion</td>
+<td>một phần tử đi qua ba mô hình (lớp phân tích → lớp ORM → bảng → lớp thiết kế → code)</td>
+<td>37</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chapter-6-code">Chapter 6. Code</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+<th>Câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6.1 Implementation Strategy and Environment</td>
+<td>công nghệ, vì sao, phiên bản</td>
+<td></td>
+</tr>
+<tr>
+<td>6.2 Project Structure: the Design Packages</td>
+<td>cây thư mục = package thiết kế</td>
+<td>17</td>
+</tr>
+<tr>
+<td>6.3 The Database Comes from the Data Model</td>
+<td>DDL VP + luật thêm tay + script kiểm</td>
+<td>32</td>
+</tr>
+<tr>
+<td>6.4 DAO; 6.5 Model Classes and Business Rules; 6.6 Services: One Use Case Step, One Transaction; 6.7 Controllers and Views</td>
+<td>trích code ngắn (copy từ code thật), giải thích</td>
+<td>26 đến 30, 42</td>
+</tr>
+<tr>
+<td>6.8 The Running System</td>
+<td>ảnh màn hình đặt cạnh code tương ứng, số đánh dấu nối hai bên</td>
+<td>46</td>
+</tr>
+<tr>
+<td>6.9 Keeping Code and Design Consistent</td>
+<td>script đối chiếu, kết quả</td>
+<td></td>
+</tr>
+<tr>
+<td>6.10 Testing; 6.11 Traceability from Requirement to Test</td>
+<td>ba mức test, số liệu thật; bảng yêu cầu → test</td>
+<td>43, 44, 50</td>
+</tr>
+<tr>
+<td>6.12 The AI in Code</td>
+<td></td>
+<td>47</td>
+</tr>
+<tr>
+<td>6.13 Limitations and Future Work (6.13.1 what-if: bốn thay đổi và chỗ chúng chạm tới)</td>
+<td>giới hạn thật; vài thay đổi giả định và lớp, bảng bị ảnh hưởng</td>
+<td>25, 47, WHAT IF</td>
+</tr>
+<tr>
+<td>6.14 Chapter Summary</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="phần-cuối">Phần cuối</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Viết gì</th>
+<th>Câu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Conclusion</td>
+<td>mỗi chương một câu kết quả bằng số; ba bài học; ba điểm mạnh, ba điểm yếu tự đánh giá</td>
+<td>45, 49</td>
+</tr>
+<tr>
+<td>References</td>
+<td>danh mục [n]</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-văn-phong">3. Văn phong</h2>
+<ul>
+<li><strong>Ngôi thứ nhất, giọng của người làm</strong>: &quot;I chose Table per subclass because...&quot;. Nêu <strong>lựa chọn, phương án đã bỏ,
+chỗ còn phân vân</strong>. Đây là thứ phân biệt bài tự làm với bài chép.</li>
+<li><strong>Câu cụ thể, có số, kiểm được</strong>: &quot;the cart refuses a quantity above the stock (BR02)&quot; thay vì &quot;the system ensures
+data integrity&quot;.</li>
+<li><strong>Không dùng</strong>: gạch ngang dài (U+2014) và gạch ngang vừa (U+2013) (dùng dấu phẩy, hai chấm, ngoặc); dấu chấm tròn
+đầu dòng (dùng danh sách đánh số hoặc gạch <code>-</code> của bộ dựng); câu mở và kết sáo rỗng (&quot;In today's digital era&quot;,
+&quot;plays a crucial role&quot;, &quot;In conclusion, this chapter has...&quot;, &quot;delve&quot;, &quot;seamless&quot;, &quot;leverage&quot;, &quot;robust&quot;,
+&quot;comprehensive&quot;, &quot;cutting-edge&quot;, &quot;pivotal&quot;, &quot;a testament to&quot;, &quot;harness&quot;). <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/soat_van_phong.py"><code>tools/soat_van_phong.py</code></a> liệt kê đủ.</li>
+<li><strong>Mỗi hình, mỗi bảng</strong>: một câu dẫn nhắc tới nó trước (&quot;Figure 2.1 shows...&quot;), hình hoặc bảng, rồi 1 đến 3 câu đọc
+nó (điều gì đáng chú ý, quyết định nào thấy được). Không để hình nào không được nhắc.</li>
+<li><strong>Trích code</strong>: chỉ chép từ code thật (script soát kiểm từng dòng có trong dự án); ngắn, có chú thích dòng.</li>
+<li><strong>Tên</strong>: đúng tên trong VP và code, viết y như vậy (<code>OrderItem</code>, không &quot;order item&quot; chỗ này &quot;Order Item&quot; chỗ kia).</li>
+<li><strong>Câu ngắn vừa</strong>: một ý một câu; đoạn 3 đến 6 câu.</li>
+</ul>
+<h2 id="4-trích-dẫn-và-tài-liệu-tham-khảo">4. Trích dẫn và tài liệu tham khảo</h2>
+<ul>
+<li>Trong bài: <code>[n]</code>, đánh số theo thứ tự xuất hiện. Chỉ trích những gì đã mở và đọc.</li>
+<li>Nguồn nên có: tài liệu của thầy (slide, đề bài tập, ghi chú AI, &quot;Từ phân tích đến thiết kế&quot;, ngân hàng câu hỏi vấn
+đáp), sách nền (ví dụ Dennis, Wixom, Roth: <em>Systems Analysis and Design</em>; Sommerville: <em>Software Engineering</em>;
+Fowler: <em>UML Distilled</em>; Larman: <em>Applying UML and Patterns</em>; Elmasri, Navathe: <em>Fundamentals of Database Systems</em>),
+đặc tả UML và BPMN của OMG, tài liệu hướng dẫn của Visual Paradigm cho các chức năng đã dùng.</li>
+<li>Mỗi mục trong danh mục: tác giả, tên, nơi xuất bản hoặc URL, năm; kiểu ghi thống nhất. Skill <code>tieu-luan-ptit</code> (mục
+<code>references/trich-dan-tai-lieu.md</code>) có quy tắc chi tiết.</li>
+</ul>
+<h2 id="5-khi-có-vòng-sửa-sau-buổi-đánh-giá">5. Khi có vòng sửa sau buổi đánh giá</h2>
+<ul>
+<li>Giữ bản đã nộp trước (<code>Luu_tru/</code>); bản mới tăng số phiên bản nếu lớp bạn ghi phiên bản trên bìa.</li>
+<li>Bảng &quot;Changes since ...&quot; ở phần mở đầu: thay đổi, mục, lý do (câu thầy hỏi hoặc số câu trong ngân hàng).</li>
+<li>Nếu muốn thầy thấy ngay phần mới: in chữ mới màu đỏ C00000 bằng script so câu với bản cũ (bài V6 dùng
+<code>Nguon/mark_changes.py</code> của dự án tham khảo; sửa đường dẫn cho dự án của bạn).</li>
+</ul>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/06_viet_tieu_luan.md">playbook/06_viet_tieu_luan.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

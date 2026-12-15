@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEFENSE: kịch bản demo, quyết định thiết kế, trả lời 50 câu vấn đáp | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../../giai-ma.html">Gói riêng</a>
+    <a href="../../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="../../playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="../../playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="../../playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="../../playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="../../playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="../../playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="../../playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="../../playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="../../playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="../../playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="../../playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="../../playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="README.html">Tạo khung dự án</a></li>
+<li><a href="CONTROL.html">CONTROL.md</a></li>
+<li><a class="here" href="DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#0-mười-phút-trước-giờ-thi">0. Mười phút trước giờ thi</a></li><li><a href="#1-kịch-bản-demo-5-đến-6-phút">1. Kịch bản demo (5 đến 6 phút)</a></li><li><a href="#2-các-quyết-định-thiết-kế-cần-bảo-vệ-nguồn-của-mọi-câu-why">2. Các quyết định thiết kế cần bảo vệ (nguồn của mọi câu WHY)</a></li><li><a href="#3-trả-lời-ngân-hàng-câu-hỏi">3. Trả lời ngân hàng câu hỏi</a></li><li><a href="#4-ba-câu-gần-như-chắc-chắn-gặp">4. Ba câu gần như chắc chắn gặp</a></li><li><a href="#5-câu-hỏi-thêm-kiểu-why-how-what-if">5. Câu hỏi thêm kiểu WHY, HOW, WHAT IF</a></li><li><a href="#6-câu-hỏi-về-phần-ai-chương-3">6. Câu hỏi về phần AI (chương 3)</a></li><li><a href="#7-câu-trả-lời-còn-yếu-ghi-sau-mỗi-vòng-thi-thử">7. Câu trả lời còn yếu (ghi sau mỗi vòng thi thử)</a></li></ul></nav>
+<h1 id="defense-kịch-bản-demo-quyết-định-thiết-kế-trả-lời-50-câu-vấn">DEFENSE: kịch bản demo, quyết định thiết kế, trả lời 50 câu vấn đáp</h1>
+<p>Buổi: &lt;thứ, ngày, giờ&gt;, &lt;bảo vệ / demo / vấn đáp cá nhân với laptop&gt;. Ngân hàng câu hỏi: <code>private/de_bai/</code> ở thư
+mục gốc của kit (chép nguyên văn từng câu vào đây khi soạn). Số trang ghi trong file này là trang của
+<code>Bai_nop/&lt;tên file&gt;.pdf</code> (&lt;số&gt; trang); dựng lại bài thì soát lại số trang. Đường dẫn như <code>Bai_nop/</code>, <code>vp/</code>, <code>app/</code>
+tính từ thư mục dự án (<code>du_an/</code>); lệnh <code>python tools/...</code> chạy từ thư mục gốc của kit.</p>
+<p>Cách soạn (<a href="../../playbook/08_demo_va_van_dap.html"><code>playbook/08_demo_va_van_dap.md</code></a>, mục 5): Claude soạn từ <strong>chính dự án này</strong> (tên lớp, bảng, method, số
+trang, số đo của bạn), không lấy câu trả lời của bài tham khảo. Bạn đọc to, sửa thành lời của mình, cắt còn 30 đến
+60 giây nói. Mỗi câu trả lời: câu đầu trả lời thẳng, một bằng chứng mở được, một lý do hoặc phương án đã loại, dừng.</p>
+<h2 id="0-mười-phút-trước-giờ-thi">0. Mười phút trước giờ thi</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mở</th>
+<th>Cách làm</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ứng dụng</td>
+<td><code>&lt;lệnh chạy, có cờ làm mới CSDL nếu có&gt;</code></td>
+<td><code>&lt;địa chỉ&gt;</code> hiện trang chủ; dữ liệu mẫu còn mới</td>
+</tr>
+<tr>
+<td>Visual Paradigm</td>
+<td>mở <code>vp/1_Analysis.vpp</code>, <code>vp/2_DataModel.vpp</code>, <code>vp/3_Design.vpp</code> (mỗi lúc một cửa sổ VP; mở file bằng Project → Open)</td>
+<td>Model Explorer hiện đủ thư mục; đếm sơ đồ khớp CONTROL mục 6</td>
+</tr>
+<tr>
+<td>File tập dượt</td>
+<td><code>vp/2_DataModel_truoc_sync.vpp</code></td>
+<td>chưa có ERD, sẵn sàng bấm Synchronize</td>
+</tr>
+<tr>
+<td>Bài nộp</td>
+<td><code>Bai_nop/&lt;tên&gt;.pdf</code> mở ở trang mục lục</td>
+<td></td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>thư mục gốc của kit (<code>D:\pttk-kit</code>, Mac <code>~/pttk-kit</code>)</td>
+<td><code>python tools/compile_generated.py du_an/&lt;thư mục code VP sinh&gt;</code>; lệnh test (<code>&lt;lệnh&gt;</code>, chạy trong <code>du_an/app</code>, kết quả mong đợi <code>&lt;...&gt;</code>)</td>
+</tr>
+<tr>
+<td>Trình soạn code</td>
+<td>thư mục <code>app/</code></td>
+<td>mở sẵn một Controller, một Service, một DAO, một Model</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tài khoản demo: <code>&lt;email / mật khẩu thử&gt;</code>. Dữ liệu thử đặc biệt (thẻ bị từ chối, sản phẩm hết hàng...): <code>&lt;...&gt;</code>.</p>
+<h2 id="1-kịch-bản-demo-5-đến-6-phút">1. Kịch bản demo (5 đến 6 phút)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thời gian</th>
+<th>Nói</th>
+<th>Mở cho xem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00 đến 0:40</td>
+<td>Bối cảnh: doanh nghiệp, vấn đề, nguyên nhân gốc; hệ thống giải quyết nguyên nhân gốc thế nào</td>
+<td>mục &lt;...&gt; (bảng vấn đề, nguyên nhân); BPMN As-Is và To-Be (Hình &lt;...&gt;)</td>
+</tr>
+<tr>
+<td>0:40 đến 1:20</td>
+<td>Yêu cầu: &lt;số&gt; bên liên quan, &lt;số&gt; FR, &lt;số&gt; NFR, &lt;số&gt; use case; phần đã cài đặt chạy thật</td>
+<td>use case tổng quát, use case của phần cài đặt</td>
+</tr>
+<tr>
+<td>1:20 đến 2:10</td>
+<td>Phân tích: activity có swimlane; lớp phân tích có kế thừa (chưa kiểu, chưa id)</td>
+<td>activity của use case chính; lớp phân tích</td>
+</tr>
+<tr>
+<td>2:10 đến 3:00</td>
+<td>Dữ liệu: lớp phân tích thêm năm thứ thành data model; Synchronize sinh ERD; Generate Database sinh DDL; luật thêm tay</td>
+<td>data model, ERD, DDL; file tập dượt</td>
+</tr>
+<tr>
+<td>3:00 đến 3:50</td>
+<td>Thiết kế: ba tầng, package, mỗi method service là một bước use case và một giao dịch</td>
+<td>sơ đồ tầng; sequence của use case chính</td>
+</tr>
+<tr>
+<td>3:50 đến 4:50</td>
+<td>Chạy thật một luồng trọn vẹn, có một trường hợp lỗi (thẻ bị từ chối, hết hàng...)</td>
+<td>ứng dụng đang chạy</td>
+</tr>
+<tr>
+<td>4:50 đến 5:30</td>
+<td>Phần AI (chương 3): chạy thử, số đo so với cách không dùng AI</td>
+<td>ứng dụng; kết quả đo</td>
+</tr>
+<tr>
+<td>5:30 đến 6:00</td>
+<td>Bằng chứng: VP sinh ERD, DDL, code khung; test; truy vết yêu cầu → code → test</td>
+<td>lệnh kiểm; <code>docs/TRACEABILITY.md</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Thầy ngắt bằng một câu hỏi: trả lời từ mục 3 rồi quay lại dòng tiếp theo.</p>
+<h2 id="2-các-quyết-định-thiết-kế-cần-bảo-vệ-nguồn-của-mọi-câu-why">2. Các quyết định thiết kế cần bảo vệ (nguồn của mọi câu WHY)</h2>
+<p>Lấy từ <code>CONTROL.md</code> mục 4. Mỗi dòng phải nói được trong 20 giây.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Quyết định</th>
+<th>Lý do</th>
+<th>Phương án đã loại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kế thừa của &lt;lớp cha&gt; lưu bằng &lt;Table per subclass / một bảng / mỗi lớp cụ thể một bảng&gt;</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>CSDL đi ra từ data model của VP; luật nghiệp vụ (CHECK, UNIQUE, ON DELETE) thêm bằng &lt;cách&gt;</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thứ tự tạo đơn và thanh toán</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Trạng thái đơn hàng quản lý bằng &lt;...&gt;</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Tầng nào sở hữu giao dịch</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Giữ tồn kho khi hai người cùng mua món cuối</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Giá lưu vào dòng đơn hàng hay đọc giá hiện tại</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>DAO viết tay (JDBC) hay ORM framework</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Kỹ thuật AI của chương 3</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-trả-lời-ngân-hàng-câu-hỏi">3. Trả lời ngân hàng câu hỏi</h2>
+<p>Mỗi câu: <strong>Em nói</strong> (2 đến 4 câu, có tên lớp, bảng, số trang của dự án này), rồi <strong>Mở cho xem</strong> (sơ đồ, file, trang).
+Nhóm in đậm là nhóm nặng (20 %); ưu tiên soạn và tập trước các câu ghi ở <a href="../../playbook/08_demo_va_van_dap.html"><code>playbook/08</code></a>, mục 5.</p>
+<h3 id="nhóm-1-nền-tảng-httt-và-sdlc-khái-niệm-15">Nhóm 1. Nền tảng HTTT và SDLC (khái niệm 15 %)</h3>
+<p>Hay mở: mục giới thiệu hệ thống, BPMN To-Be, bảng bên liên quan, bảng FR, NFR.</p>
+<p><strong>Q1. HTTT và các thành phần.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q2. Phân tích khác thiết kế, ví dụ từ dự án.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q3. Các pha SDLC và em đã áp dụng thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q4. Bên liên quan và ảnh hưởng của họ tới thiết kế.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q5. Yêu cầu chức năng và phi chức năng, ví dụ.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-2-kỹ-thuật-yêu-cầu-yêu-cầu-và-quy-trình-15">Nhóm 2. Kỹ thuật yêu cầu (yêu cầu và quy trình 15 %)</h3>
+<p>Hay mở: bảng nguồn yêu cầu, SRS (chương 1), thẻ yêu cầu, bảng truy vết, quy trình quản lý thay đổi.</p>
+<p><strong>Q6. Thu thập yêu cầu bằng cách nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q7. SRS gồm gì, của em ở đâu.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q8. Một FR quan trọng đi tới thiết kế và code thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q9. NFR xác định và đo thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q10. Khách thêm yêu cầu mới sau khi đã thiết kế xong.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-3-quy-trình-nghiệp-vụ-và-use-case">Nhóm 3. Quy trình nghiệp vụ và use case</h3>
+<p>Hay mở: BPMN As-Is và To-Be, biểu đồ ngữ cảnh, DFD mức 1, use case, đặc tả Place Order.</p>
+<p><strong>Q11. Quy trình mua hàng.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q12. Biểu đồ ngữ cảnh và DFD mức 1.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q13. As-Is khác To-Be thế nào, hệ thống đổi quy trình ra sao.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q14. Biểu đồ use case: actor, use case chính, quan hệ.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q15. Đặc tả Place Order: tiền điều kiện, luồng chính, luồng phụ, hậu điều kiện.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-4-phân-rã-hệ-thống-và-package-20"><strong>Nhóm 4. Phân rã hệ thống và package (20 %)</strong></h3>
+<p>Hay mở: sơ đồ package, sơ đồ tầng, bảng &quot;package nào phục vụ use case nào&quot;.</p>
+<p><strong>Q16. Từ yêu cầu tới package.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q17. Cấu trúc package và trách nhiệm từng package.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q18. Phân rã theo nghiệp vụ hay theo tầng; em chọn gì, vì sao.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q19. Cohesion cao, coupling thấp trong package của em.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q20. Package đơn hàng cần package sản phẩm: tránh phụ thuộc vòng thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-5-kiến-trúc-ba-tầng-kiến-trúc-và-cài-đặt-20"><strong>Nhóm 5. Kiến trúc ba tầng (kiến trúc và cài đặt 20 %)</strong></h3>
+<p>Hay mở: sơ đồ tầng, sequence đặt hàng, một Controller và Service thật.</p>
+<p><strong>Q21. Kiến trúc và trách nhiệm từng tầng.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q22. Vì sao lớp này nằm ở tầng này (ví dụ cụ thể).</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q23. Luồng đặt hàng đi qua các tầng.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q24. Vì sao Controller không chạy SQL.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q25. Đổi hệ quản trị CSDL thì sửa những đâu.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-6-controller-service-dao-model"><strong>Nhóm 6. Controller, Service, DAO, Model</strong></h3>
+<p>Hay mở: một luồng đi trọn từ Controller xuống DAO; interface DAO và lớp cài đặt; Model Order.</p>
+<p><strong>Q26. Trách nhiệm của Controller, Service, DAO, Model.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q27. Một method Controller: tham số, kiểm tra đầu vào, gọi gì, trả gì.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q28. Service và DAO; luật nghiệp vụ nằm ở đâu.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q29. Một method DAO (findById, save, update, delete) và câu SQL của nó.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q30. Model Order được tạo, điền dữ liệu, lưu, đọc lại thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-7-thiết-kế-csdl-và-chuẩn-hoá-uml-và-csdl-20"><strong>Nhóm 7. Thiết kế CSDL và chuẩn hoá (UML và CSDL 20 %)</strong></h3>
+<p>Hay mở: ERD do Synchronize sinh, DDL, CSDL trong DB Browser, bảng chuẩn hoá trong chương 4.</p>
+<p><strong>Q31. ERD: thực thể, thuộc tính, khoá, quan hệ.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q32. Một bảng thật: cột, kiểu, khoá, ràng buộc, vì sao.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q33. Chuẩn hoá một bảng đơn hàng thiết kế kém từ 1NF tới 3NF.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q34. Vì sao Order và OrderDetail tách bảng.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q35. Chuẩn hoá ảnh hưởng Model, DAO, truy vấn thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-8-mô-hình-lớp-và-tương-tác-uml"><strong>Nhóm 8. Mô hình lớp và tương tác UML</strong></h3>
+<p>Hay mở: lớp phân tích, lớp thiết kế, sequence đặt hàng.</p>
+<p><strong>Q36. Biểu đồ lớp: chọn một lớp, giải thích thuộc tính, method, quan hệ.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q37. Use case thành các lớp và method cộng tác thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q38. Association, aggregation, composition, inheritance (ví dụ trong bài).</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q39. Quan hệ giữa Customer, Cart, Order, OrderDetail, Product (multiplicity).</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q40. Sequence đặt hàng.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-9-toàn-vẹn-dữ-liệu-kiểm-thử-chất-lượng">Nhóm 9. Toàn vẹn dữ liệu, kiểm thử, chất lượng</h3>
+<p>Hay mở: Service đặt hàng (giao dịch), test rollback, ràng buộc trong DDL, kết quả test.</p>
+<p><strong>Q41. Đơn có 5 sản phẩm: CSDL giữ toàn vẹn thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q42. Giao dịch tạo Order và OrderDetail: commit, rollback.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q43. Unit, integration, system, acceptance test trong dự án.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q44. Kịch bản test checkout (tồn kho, giá, thanh toán, lỗi).</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q45. Đánh giá usability, reliability, maintainability.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h3 id="nhóm-10-đánh-giá-hệ-thống-và-bảo-vệ-phản-biện-10">Nhóm 10. Đánh giá hệ thống và bảo vệ (phản biện 10 %)</h3>
+<p>Hay mở: ứng dụng đang chạy, bảng điểm mạnh và điểm yếu, bảng truy vết.</p>
+<p><strong>Q46. Demo một chức năng quan trọng.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q47. Thêm tính năng gợi ý sản phẩm: đổi gì ở yêu cầu, package, lớp, CSDL.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q48. OrderController truy cập CSDL trực tiếp và chứa luật nghiệp vụ: sai ở đâu, sửa thế nào.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q49. Ba điểm mạnh, ba điểm yếu của thiết kế.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<p><strong>Q50. Bảo vệ trọn một use case từ yêu cầu tới code và test.</strong> Em nói: &lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</p>
+<h2 id="4-ba-câu-gần-như-chắc-chắn-gặp">4. Ba câu gần như chắc chắn gặp</h2>
+<p><strong>&quot;Code sinh ra từ Visual Paradigm hiện tại chạy chưa?&quot;</strong> (<a href="../../playbook/05_thiet_ke_code.html"><code>playbook/05</code></a>, mục 6). Em nói: &lt;số file VP sinh, kết quả
+biên dịch thật đo bằng <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/compile_generated.py"><code>tools/compile_generated.py</code></a>, vì sao code khung không tự chạy, phần nào của code khung được
+giữ trong code chạy&gt;. <strong>Mở cho xem:</strong> &lt;thư mục code VP sinh, kết quả lệnh, một lớp sinh ra cạnh lớp thật&gt;</p>
+<p><strong>&quot;Bài có gì mới?&quot;</strong> Em nói: &lt;bảng thay đổi ở trang nào, dòng đầu là câu thầy hỏi lần trước, chữ đỏ là phần mới&gt;.
+<strong>Mở cho xem:</strong> &lt;bảng thay đổi&gt;</p>
+<p><strong>&quot;Có gì ấn tượng?&quot;</strong> Đúng ba điểm, mỗi điểm có thứ mở ra được trong 10 giây và một con số.</p>
+<ol>
+<li>&lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</li>
+<li>&lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</li>
+<li>&lt;...&gt; <strong>Mở cho xem:</strong> &lt;...&gt;</li>
+</ol>
+<h2 id="5-câu-hỏi-thêm-kiểu-why-how-what-if">5. Câu hỏi thêm kiểu WHY, HOW, WHAT IF</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thầy có thể hỏi</th>
+<th>Em nói (ngắn)</th>
+<th>Mở cho xem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vì sao chọn kiến trúc ba tầng mà không làm gọn trong controller?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Vì sao chọn cách lưu kế thừa này?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Lớp X biến thành package, lớp, method nào?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nếu thêm một loại sản phẩm mới thì sửa những đâu?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nếu đổi SQLite sang MySQL hay PostgreSQL thì sao?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nếu hai khách cùng mua món hàng cuối cùng?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Nếu cổng thanh toán lỗi giữa chừng?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-câu-hỏi-về-phần-ai-chương-3">6. Câu hỏi về phần AI (chương 3)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Câu</th>
+<th>Em nói</th>
+<th>Mở cho xem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bài toán AI là gì, vì sao cần AI ở chỗ này?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Dữ liệu vào, kết quả ra, đo bằng gì, số đo bao nhiêu?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>So với cách không dùng AI thì hơn bao nhiêu?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>AI sai thì hệ thống xử lý thế nào (fallback)?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Thành phần AI nằm ở tầng, package nào?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-câu-trả-lời-còn-yếu-ghi-sau-mỗi-vòng-thi-thử">7. Câu trả lời còn yếu (ghi sau mỗi vòng thi thử)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Câu</th>
+<th>Vòng</th>
+<th>Điểm</th>
+<th>Yếu ở đâu</th>
+<th>Đã sửa câu trả lời chưa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/templates/du_an/DEFENSE.md">templates/du_an/DEFENSE.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

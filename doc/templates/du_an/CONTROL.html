@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CONTROL: nhật ký dự án &lt;tên hệ thống&gt; | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../../giai-ma.html">Gói riêng</a>
+    <a href="../../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="../../playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="../../playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="../../playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="../../playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="../../playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="../../playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="../../playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="../../playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="../../playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="../../playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="../../playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="../../playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="README.html">Tạo khung dự án</a></li>
+<li><a class="here" href="CONTROL.html">CONTROL.md</a></li>
+<li><a href="DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-sinh-viên-và-mốc-trả-lời-8-câu-ở-claudemd-mục-2">1. Sinh viên và mốc (trả lời 8 câu ở CLAUDE.md mục 2)</a></li><li><a href="#2-nguồn-đã-đọc">2. Nguồn đã đọc</a></li><li><a href="#3-kiểm-kê-theo-5-tiêu-chí-của-thầy">3. Kiểm kê theo 5 tiêu chí của thầy</a></li><li><a href="#4-quyết-định">4. Quyết định</a></li><li><a href="#5-ma-trận-yêu-cầu-và-sản-phẩm">5. Ma trận yêu cầu và sản phẩm</a></li><li><a href="#6-danh-mục-sơ-đồ">6. Danh mục sơ đồ</a></li><li><a href="#7-kế-hoạch-và-trạng-thái">7. Kế hoạch và trạng thái</a></li><li><a href="#8-kiểm-tra-trước-khi-nộp-và-trước-buổi-thi">8. Kiểm tra trước khi nộp và trước buổi thi</a></li><li><a href="#9-nhật-ký-phiên">9. Nhật ký phiên</a></li><li><a href="#10-việc-tiếp-theo">10. Việc tiếp theo</a></li></ul></nav>
+<h1 id="control-nhật-ký-dự-án-tên-hệ-thống">CONTROL: nhật ký dự án &lt;tên hệ thống&gt;</h1>
+<p>File điều khiển duy nhất của dự án. Claude đọc file này đầu mỗi phiên, làm tiếp từ mục 10 &quot;Việc tiếp theo&quot;, và cập
+nhật mục 9, mục 10 cuối mỗi phiên. Trạng thái dùng bốn giá trị: <strong>ĐẠT</strong> (đã kiểm, ghi rõ bằng chứng), <strong>MỘT PHẦN</strong>,
+<strong>KẸT</strong> (ghi kẹt vì ai, vì gì), <strong>CHƯA LÀM</strong>. Không ghi ĐẠT khi chưa chạy kiểm tra.</p>
+<p>Đường dẫn: <code>Bai_nop/</code>, <code>vp/</code>, <code>app/</code>, <code>db/</code>, <code>docs/</code>, <code>De_bai/</code> tính từ thư mục dự án (<code>du_an/</code>); <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/tools"><code>tools/</code></a>,
+<a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/playbook"><code>playbook/</code></a>, <code>private/</code>, <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/downloads"><code>downloads/</code></a>, <code>reference/</code> tính từ thư mục gốc của kit. Lệnh <code>python tools/...</code> chạy từ
+thư mục gốc của kit (Mac: <code>python3</code>), nên file dự án trong lệnh viết <code>du_an/...</code>.</p>
+<h2 id="1-sinh-viên-và-mốc-trả-lời-8-câu-ở-claudemd-mục-2">1. Sinh viên và mốc (trả lời 8 câu ở CLAUDE.md mục 2)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Trả lời</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Họ tên, mã sinh viên, lớp, nhóm</td>
+<td></td>
+</tr>
+<tr>
+<td>Giảng viên</td>
+<td></td>
+</tr>
+<tr>
+<td>Mốc tiếp theo: ngày, giờ, hình thức (bảo vệ, demo, vấn đáp)</td>
+<td></td>
+</tr>
+<tr>
+<td>Còn bao nhiêu ngày; lộ trình A, B hay C (<a href="../../playbook/00_lo_trinh.html"><code>playbook/00_lo_trinh.md</code></a>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Chuyên đề thương mại điện tử; 3 đến 4 loại hàng khác thuộc tính (để kế thừa có nghĩa)</td>
+<td></td>
+</tr>
+<tr>
+<td>Đã có gì và ở đâu: A1 đến A6, Design 01, Kiểm tra 01, các bản tiểu luận, file VP, code, CSDL</td>
+<td></td>
+</tr>
+<tr>
+<td>Thầy đã nhận xét gì, ở buổi nào (ảnh bảng chép vào <code>De_bai/</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Máy: Windows hay Mac; VP bản nào, dùng thử còn bao nhiêu ngày</td>
+<td></td>
+</tr>
+<tr>
+<td>Java 17, Maven, Python 3.10+, Word hoặc LibreOffice: có chưa (<code>python tools/cai_dat.py --chi-kiem</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>Ngôn ngữ code quen</td>
+<td></td>
+</tr>
+<tr>
+<td>Mức hỗ trợ: hướng dẫn để tự làm, hay dựng khung để sửa</td>
+<td></td>
+</tr>
+<tr>
+<td>Tên file nộp và quy định trình bày của lớp</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-nguồn-đã-đọc">2. Nguồn đã đọc</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Nguồn</th>
+<th>Ở đâu</th>
+<th>Rút ra điều gì cho dự án này</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Thầy chấm gì, các mốc, 5 tiêu chí</td>
+<td><a href="../../playbook/01_thay_cham_gi.html"><code>playbook/01_thay_cham_gi.md</code></a></td>
+<td></td>
+</tr>
+<tr>
+<td>Ngân hàng 50 câu vấn đáp</td>
+<td><code>private/de_bai/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Yêu cầu tiểu luận, ảnh bảng của thầy</td>
+<td><code>private/de_bai/</code>, <code>De_bai/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Bài mẫu thầy chỉ định</td>
+<td><code>private/bai_mau/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Bài tham khảo V6 (PDF, chữ đỏ là phần sửa sau buổi demo)</td>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/downloads"><code>downloads/</code></a></td>
+<td></td>
+</tr>
+<tr>
+<td>Dự án tham khảo (code, 3 file VP, nguồn tiểu luận)</td>
+<td><code>reference/abc-online-shop/</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Slide và tài liệu môn, ghi chú về AI</td>
+<td><code>private/de_bai/</code></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-kiểm-kê-theo-5-tiêu-chí-của-thầy">3. Kiểm kê theo 5 tiêu chí của thầy</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tiêu chí</th>
+<th>Trang trong bài</th>
+<th>Sơ đồ trong VP</th>
+<th>Hiện trạng (có / thiếu / yếu)</th>
+<th>Việc cần làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Biểu đồ lớp phân tích <strong>có kế thừa</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Data Model → DB</strong> (Synchronize, Generate Database, CSDL thật)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Class Design = lớp phân tích + method</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Layer → sinh code</strong> (tầng, package, Instant Generator)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Code + Demo</strong> (chạy thật, dùng đúng CSDL VP sinh)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="4-quyết-định">4. Quyết định</h2>
+<p>Mỗi quyết định do sinh viên chốt; Claude ghi lại lý do bằng lời của sinh viên. Đây là nguồn cho bảng &quot;quyết định
+thiết kế&quot; trong <code>docs/DEFENSE.md</code> và các đoạn &quot;I chose ... because ...&quot; trong bài.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ngày</th>
+<th>Quyết định</th>
+<th>Lý do</th>
+<th>Phương án đã loại và vì sao</th>
+<th>Ảnh hưởng tới (chương, sơ đồ, code)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>Chuyên đề:</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Phần cài đặt (các use case sẽ chạy thật):</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Công nghệ:</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Kế thừa của &lt;lớp cha&gt; lưu bằng:</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>Bài toán AI của chương 3:</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-ma-trận-yêu-cầu-và-sản-phẩm">5. Ma trận yêu cầu và sản phẩm</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Hạng mục</th>
+<th>Nguồn yêu cầu</th>
+<th>Sản phẩm</th>
+<th>Kiểm bằng</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Y1</td>
+<td>Tiểu luận 6 chương + Introduction, Conclusion, References, tiếng Anh</td>
+<td>yêu cầu tiểu luận, bảng của thầy</td>
+<td><code>Bai_nop/&lt;tên&gt;.pdf</code> + <code>.docx</code></td>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/soat_pdf.py"><code>tools/soat_pdf.py</code></a>, <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/trang_trong.py"><code>tools/trang_trong.py</code></a>, xem tận mắt</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y2</td>
+<td>BPMN As-Is và To-Be</td>
+<td>ngân hàng câu hỏi nhóm 3</td>
+<td>sơ đồ VP + ảnh</td>
+<td>15 điểm sạch</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y3</td>
+<td>Use case tổng quát + chi tiết, đặc tả use case chính</td>
+<td>slide, bài tập</td>
+<td>sơ đồ VP, bảng đặc tả</td>
+<td>mỗi FR có use case</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y4</td>
+<td>Activity có swimlane cho các use case chính</td>
+<td>bảng ANALYSIS</td>
+<td>sơ đồ VP</td>
+<td>khớp đặc tả</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y5</td>
+<td>Biểu đồ ngữ cảnh + DFD mức 1</td>
+<td>bảng ANALYSIS, nhóm 3</td>
+<td>sơ đồ VP</td>
+<td>DFD cân bằng với ngữ cảnh</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y6</td>
+<td>Biểu đồ lớp phân tích có kế thừa</td>
+<td>tiêu chí 1</td>
+<td>sơ đồ VP</td>
+<td>chưa có kiểu, chưa có id; kế thừa có thuộc tính riêng thật</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y7</td>
+<td>Data model: kiểu, id, multiplicity, role name, ORM, Table per subclass</td>
+<td>tiêu chí 2</td>
+<td>sơ đồ VP (file 2)</td>
+<td><a href="../../playbook/04_data_model_db.html"><code>playbook/04</code></a> mục 1</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y8</td>
+<td>ERD do Synchronize sinh</td>
+<td>tiêu chí 2</td>
+<td>sơ đồ VP (file 2) + ảnh thao tác</td>
+<td>không vẽ tay</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y9</td>
+<td>DDL do Generate Database sinh, CSDL thật</td>
+<td>tiêu chí 2</td>
+<td><code>db/vp_ddl.sql</code>, <code>db/schema.sql</code>, file CSDL</td>
+<td>mở được bằng DB Browser, có dữ liệu mẫu</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y10</td>
+<td>Chuẩn hoá (1NF, 2NF, 3NF) có ví dụ từ chính CSDL</td>
+<td>nhóm 7</td>
+<td>bảng trong chương 4</td>
+<td>lý lẽ đúng cho từng bảng</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y11</td>
+<td>Lớp thiết kế = lớp data model + method (tham số, kiểu trả về)</td>
+<td>tiêu chí 3</td>
+<td>sơ đồ VP (file 3)</td>
+<td>method nào cũng có trong code</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y12</td>
+<td>Tầng và package (Controller, Service, DAO, Model)</td>
+<td>tiêu chí 4, nhóm 4 đến 6</td>
+<td>sơ đồ VP</td>
+<td>phụ thuộc chỉ hướng xuống, không vòng</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y13</td>
+<td>Sequence cho các use case chính, theo tầng</td>
+<td>slide 05</td>
+<td>sơ đồ VP</td>
+<td>message = method thật</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y14</td>
+<td>Code khung do Instant Generator sinh, và câu &quot;code VP sinh chạy chưa&quot;</td>
+<td>tiêu chí 4, câu thầy hỏi</td>
+<td><code>docs/evidence/vp_codegen/</code></td>
+<td><a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/tools/compile_generated.py"><code>tools/compile_generated.py</code></a></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y15</td>
+<td>Code chạy, dùng CSDL VP sinh, tên khớp thiết kế</td>
+<td>tiêu chí 5</td>
+<td><code>app/</code></td>
+<td>build sạch, chạy được, script đối chiếu</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y16</td>
+<td>Test (đơn vị, API hoặc tích hợp, end-to-end)</td>
+<td>nhóm 9</td>
+<td><code>app/src/test</code>, <code>tests/</code></td>
+<td>tất cả xanh, lưu kết quả</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y17</td>
+<td>Truy vết yêu cầu → code → test</td>
+<td>nhóm 2, nhóm 10</td>
+<td><code>docs/TRACEABILITY.md</code></td>
+<td>mọi dòng có đủ cột</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y18</td>
+<td>Chương 3 AI: một thành phần AI có đo đạc</td>
+<td>ghi chú AI của thầy</td>
+<td>chương 3, package <code>ai</code></td>
+<td>đo trên dữ liệu có nhãn, so với cách không dùng AI</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y19</td>
+<td>Kịch bản 5 tiêu chí</td>
+<td>buổi demo</td>
+<td><code>docs/VP_DEMO.md</code></td>
+<td>sinh viên tự làm được, tập 3 lần</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y20</td>
+<td>Trả lời 50 câu</td>
+<td>ngân hàng câu hỏi</td>
+<td><code>docs/DEFENSE.md</code></td>
+<td>qua 2 vòng thi thử với Claude</td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>Y21</td>
+<td>Tên file nộp, trình bày</td>
+<td>quy định của lớp</td>
+<td></td>
+<td>đúng tên, đúng mẫu bìa</td>
+<td>CHƯA LÀM</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-danh-mục-sơ-đồ">6. Danh mục sơ đồ</h2>
+<p>Mã là tên sơ đồ trong VP và tên ảnh trong <code>vp/png/</code>. Đổi mã tuỳ ý, nhưng giữ một mã cho một sơ đồ ở mọi nơi.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Sơ đồ</th>
+<th>File VP</th>
+<th>Hình trong bài</th>
+<th>15 điểm sạch</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B1</td>
+<td>BPMN As-Is</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>BPMN To-Be</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>Biểu đồ ngữ cảnh</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>Use case tổng quát</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>R3...</td>
+<td>Use case chi tiết theo phân hệ</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>A1...</td>
+<td>Activity có swimlane (mỗi use case chính một sơ đồ)</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>DFD mức 1</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>A10</td>
+<td>Lớp phân tích có kế thừa</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>AI1...</td>
+<td>Use case AI, thành phần AI</td>
+<td>1</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>D1</td>
+<td>Lớp ORM (data model)</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>ERD do Synchronize sinh</td>
+<td>2</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>G1</td>
+<td>Tầng và package</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>G2...</td>
+<td>Lớp thiết kế (chia 2 đến 3 hình nếu lớn)</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+<tr>
+<td>G5...</td>
+<td>Sequence cho các use case chính</td>
+<td>3</td>
+<td></td>
+<td></td>
+<td>CHƯA LÀM</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-kế-hoạch-và-trạng-thái">7. Kế hoạch và trạng thái</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cổng</th>
+<th>Việc</th>
+<th>Hạn</th>
+<th>Trạng thái</th>
+<th>Bằng chứng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C0</td>
+<td>Kiểm kê, trả lời 8 câu, chọn lộ trình (file này)</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+<tr>
+<td>C1</td>
+<td>Yêu cầu và phân tích (chương 1, 2; file VP 1)</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+<tr>
+<td>C2</td>
+<td>Data model và CSDL (chương 4; file VP 2; CSDL thật)</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+<tr>
+<td>C3</td>
+<td>Thiết kế (chương 5; file VP 3; code khung)</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+<tr>
+<td>C4</td>
+<td>Code và test (chương 6)</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+<tr>
+<td>C5</td>
+<td>AI (chương 3)</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+<tr>
+<td>C6</td>
+<td>Dựng và soát tiểu luận, soát độc lập</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+<tr>
+<td>C7</td>
+<td>VP_DEMO, DEFENSE, 2 vòng thi thử, chuẩn bị máy</td>
+<td></td>
+<td>CHƯA LÀM</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Phương án cắt nếu thiếu giờ (theo <a href="../../playbook/00_lo_trinh.html"><code>playbook/00_lo_trinh.md</code></a>): cắt phần trang trí, không cắt 5 tiêu chí và các câu
+trong ngân hàng.</p>
+<h2 id="8-kiểm-tra-trước-khi-nộp-và-trước-buổi-thi">8. Kiểm tra trước khi nộp và trước buổi thi</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kiểm</th>
+<th>Lệnh hoặc cách làm</th>
+<th>Kết quả lần gần nhất (ngày)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Soát PDF</td>
+<td><code>python tools/soat_pdf.py du_an/Bai_nop/&lt;tên&gt;.pdf</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Trang trống</td>
+<td><code>python tools/trang_trong.py du_an/Bai_nop/&lt;tên&gt;.pdf</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Văn phong</td>
+<td><code>python tools/soat_van_phong.py du_an/Bai_nop/&lt;tên&gt;.pdf</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Trùng câu với bài tham khảo</td>
+<td><code>python tools/so_trung.py du_an/Bai_nop/&lt;tên&gt;.pdf downloads/tieu_luan_V6_tham_khao.pdf private/bai_mau/*.pdf</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Xem tận mắt các trang vừa đổi</td>
+<td><code>python tools/xem_trang.py du_an/Bai_nop/&lt;tên&gt;.pdf &lt;trang&gt;</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Build và test code</td>
+<td><code>mvn -q package</code> trong <code>du_an/app</code> (hoặc lệnh của dự án)</td>
+<td></td>
+</tr>
+<tr>
+<td>Code VP sinh</td>
+<td><code>python tools/compile_generated.py du_an/docs/evidence/vp_codegen</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Sơ đồ</td>
+<td>15 điểm trên ảnh 100 %, từng sơ đồ</td>
+<td></td>
+</tr>
+<tr>
+<td>Soát độc lập</td>
+<td>subagent &quot;giảng viên khó tính&quot; (<a href="../../playbook/07_dung_va_soat.html"><code>playbook/07</code></a>, mục 4)</td>
+<td></td>
+</tr>
+<tr>
+<td>Sinh viên tự làm lại Synchronize, Generate Database, Instant Generator</td>
+<td>trên file tập dượt</td>
+<td></td>
+</tr>
+<tr>
+<td>Thi thử 10 câu</td>
+<td><a href="../../playbook/08_demo_va_van_dap.html"><code>playbook/08</code></a>, mục 6</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="9-nhật-ký-phiên">9. Nhật ký phiên</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Ngày giờ</th>
+<th>Đã làm</th>
+<th>Đã kiểm (lệnh, kết quả)</th>
+<th>Còn dở</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-việc-tiếp-theo">10. Việc tiếp theo</h2>
+<ol>
+<li>Trả lời 8 câu ở mục 1, chọn lộ trình, điền mục 3.</li>
+</ol>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/templates/du_an/CONTROL.md">templates/du_an/CONTROL.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

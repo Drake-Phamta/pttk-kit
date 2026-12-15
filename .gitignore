@@ -1,0 +1,21 @@
+# Không bao giờ lên GitHub: gói riêng đã giải mã, dự án tham khảo tự clone, dự án của sinh viên
+# (dấu / ở đầu: chỉ thư mục ở gốc kit; templates/du_an/ vẫn được đưa lên)
+/private/
+/reference/
+/du_an/
+goi-rieng/*.zip
+.env
+*.env
+
+# Môi trường Python, file tạm của bộ dựng và công cụ soát
+.venv/
+__pycache__/
+*.pyc
+_build/
+*_trang/
+templates/tieu_luan/kit_path.txt
+
+# Hệ điều hành, Office
+.DS_Store
+Thumbs.db
+~$*

@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thao tác Visual Paradigm khi demo với thầy | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../../giai-ma.html">Gói riêng</a>
+    <a href="../../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="../../playbook/00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="../../playbook/01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="../../playbook/02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="../../playbook/03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="../../playbook/04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="../../playbook/05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="../../playbook/06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a href="../../playbook/07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="../../playbook/08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="../../playbook/09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="../../playbook/10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="../../playbook/11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="README.html">Tạo khung dự án</a></li>
+<li><a href="CONTROL.html">CONTROL.md</a></li>
+<li><a href="DEFENSE.html">DEFENSE.md</a></li>
+<li><a class="here" href="VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#0-kịch-bản-theo-5-tiêu-chí-trên-bảng-của-thầy">0. Kịch bản theo 5 tiêu chí trên bảng của thầy</a></li><li><a href="#1-ba-file-mô-hình">1. Ba file mô hình</a></li><li><a href="#2-từ-lớp-phân-tích-sang-data-model-câu-thầy-hay-hỏi">2. Từ lớp phân tích sang data model (câu thầy hay hỏi)</a></li><li><a href="#3-synchronize-to-entity-relationship-diagram">3. Synchronize to Entity Relationship Diagram</a></li><li><a href="#4-generate-database">4. Generate Database</a></li><li><a href="#5-instant-generator">5. Instant Generator</a></li><li><a href="#6-lệnh-kiểm-tra-chạy-được-trước-mặt-thầy">6. Lệnh kiểm tra chạy được trước mặt thầy</a></li><li><a href="#7-câu-hỏi-dễ-gặp-trả-lời-ngắn">7. Câu hỏi dễ gặp, trả lời ngắn</a></li><li><a href="#8-trước-giờ-thi">8. Trước giờ thi</a></li></ul></nav>
+<h1 id="thao-tác-visual-paradigm-khi-demo-với-thầy">Thao tác Visual Paradigm khi demo với thầy</h1>
+<p>Tài liệu riêng để tập trước buổi thi; in ra giấy hoặc mở trên điện thoại. Số trang là trang của
+<code>Bai_nop/&lt;tên file&gt;.pdf</code> (&lt;số&gt; trang). Mọi thao tác ở mục 3 đến 5 phải do <strong>chính bạn</strong> bấm thử trên máy sẽ mang đi
+thi, ghi ngày và phiên bản VP vào cột &quot;Đã thử&quot;.</p>
+<h2 id="0-kịch-bản-theo-5-tiêu-chí-trên-bảng-của-thầy">0. Kịch bản theo 5 tiêu chí trên bảng của thầy</h2>
+<p>Thầy chấm 5 dòng: (1) biểu đồ lớp phân tích có kế thừa, (2) Data Model → DB, (3) Class Design = lớp phân tích +
+method, (4) Layer → sinh code, (5) Code + Demo. Mỗi dòng: mở trang trong bài, mở VP, nói một câu, làm một thao tác.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Mở trong bài</th>
+<th>Mở trong VP / app</th>
+<th>Nói (một câu, lời của bạn)</th>
+<th>Thao tác nếu thầy bảo làm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Hình &lt;...&gt; (tr. &lt;...&gt;)</td>
+<td><code>vp/1_Analysis.vpp</code> → &lt;mã lớp phân tích&gt;</td>
+<td>&quot;&lt;các lớp con&gt; kế thừa &lt;lớp cha&gt;; lớp phân tích chưa có kiểu, chưa có id.&quot;</td>
+<td>chỉ mũi tên tam giác rỗng (generalization) từ lớp con lên lớp cha</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hình &lt;data model&gt; → Hình &lt;ba bước Synchronize&gt; → Hình &lt;ERD sinh ra&gt; → mục &lt;Data Model → DB&gt; (tr. &lt;...&gt;)</td>
+<td><code>vp/2_DataModel_truoc_sync.vpp</code> → &lt;mã data model&gt;</td>
+<td>&quot;Data model là lớp phân tích thêm kiểu, id, multiplicity, role name, ORM; ERD do Synchronize sinh, DDL do Generate Database viết.&quot;</td>
+<td>mục 3 và 4 bên dưới</td>
+</tr>
+<tr>
+<td>3</td>
+<td>mục &lt;Class Design&gt; (tr. &lt;...&gt;), Hình &lt;...&gt;</td>
+<td><code>vp/3_Design.vpp</code> → &lt;mã lớp thiết kế&gt;</td>
+<td>&quot;Class design giữ các lớp của data model và thêm method có tham số, kiểu trả về.&quot;</td>
+<td>chuột phải một lớp → Open Specification → tab Operations</td>
+</tr>
+<tr>
+<td>4</td>
+<td>mục &lt;Layer&gt; (tr. &lt;...&gt;) → mục &lt;Code Generated&gt; (tr. &lt;...&gt;)</td>
+<td><code>vp/3_Design.vpp</code> → &lt;mã sơ đồ tầng&gt;</td>
+<td>&quot;Mỗi lớp nằm trong một tầng; code sinh từ các lớp đã xếp tầng bằng Instant Generator.&quot;</td>
+<td>mục 5 bên dưới; mở một file sinh ra (ví dụ lớp con có <code>extends &lt;lớp cha&gt;</code>)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>mục &lt;Code&gt; (tr. &lt;...&gt;), hình code cạnh màn hình</td>
+<td>app đang chạy + trình soạn code</td>
+<td>&quot;Code theo đúng package của thiết kế, SQL dùng đúng tên bảng VP sinh.&quot;</td>
+<td>chạy một luồng trọn vẹn, có một trường hợp lỗi</td>
+</tr>
+</tbody>
+</table></div>
+<p>Câu mở đầu (sửa theo bài của bạn): <em>&quot;Sau buổi &lt;...&gt; em đã bổ sung bài. Bảng &lt;...&gt; ở trang &lt;...&gt; liệt kê từng thay
+đổi, nằm ở mục nào và vì sao: dòng đầu là câu thầy hỏi lần trước; các dòng còn lại theo những câu trong ngân hàng câu
+hỏi. Trong bài, chữ đỏ là phần mới hoặc đã sửa.&quot;</em></p>
+<h2 id="1-ba-file-mô-hình">1. Ba file mô hình</h2>
+<p>Mở file bằng <strong>Project → Open</strong> trong VP đang chạy. Mỗi lúc chỉ một cửa sổ VP: nháy đúp file <code>.vpp</code> khi VP đang mở có
+thể dừng ở &quot;Workspace in use&quot; (bấm OK, Cancel, rồi mở bằng Project → Open). Lỡ bấm thử lung tung: đóng file, chọn
+<strong>không lưu</strong>, mở lại.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Nội dung</th>
+<th>Chương</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vp/1_Analysis.vpp</code> (&lt;số&gt; sơ đồ)</td>
+<td>1 Requirements: BPMN As-Is, To-Be, use case; 2 Analysis: activity, ngữ cảnh, DFD mức 1, lớp phân tích; 3 AI</td>
+<td>1, 2, 3</td>
+</tr>
+<tr>
+<td><code>vp/2_DataModel.vpp</code> (&lt;số&gt; sơ đồ)</td>
+<td>file 1 + 4 Data Model: lớp ORM, ERD do Synchronize sinh</td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>vp/3_Design.vpp</code> (&lt;số&gt; sơ đồ)</td>
+<td>file 2 + 5 Design: lớp thiết kế, tầng, package, sequence</td>
+<td>5</td>
+</tr>
+<tr>
+<td><code>vp/2_DataModel_truoc_sync.vpp</code></td>
+<td><strong>file tập dượt</strong>: như file 2 nhưng chưa có ERD</td>
+<td>demo</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-từ-lớp-phân-tích-sang-data-model-câu-thầy-hay-hỏi">2. Từ lớp phân tích sang data model (câu thầy hay hỏi)</h2>
+<p>Câu trả lời ngắn (lời của bạn): <em>&quot;Em giữ nguyên các lớp phân tích và thêm năm thứ để VP sinh được bảng: kiểu và id,
+multiplicity của thuộc tính, multiplicity và role name ở hai đầu liên kết, stereotype ORM Persistable, và chiến lược
+kế thừa &lt;...&gt;. Sau đó em chạy Synchronize to Entity Relationship Diagram.&quot;</em></p>
+<p>Chỉ được ngay trong VP (thầy có thể bảo mở): NOT NULL lấy từ multiplicity <code>1</code> của thuộc tính; chiến lược kế thừa là
+chữ trong ngoặc ở tab ORM Class Detail (<a href="../../playbook/04_data_model_db.html"><code>playbook/04_data_model_db.md</code></a>, mục 1, bước 5).</p>
+<h2 id="3-synchronize-to-entity-relationship-diagram">3. Synchronize to Entity Relationship Diagram</h2>
+<p>Các bước chuẩn: <a href="../../playbook/04_data_model_db.html"><code>playbook/04_data_model_db.md</code></a>, mục 2. Ghi lại đúng những gì bạn thấy trên máy mình:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Bấm gì</th>
+<th>Thấy gì</th>
+<th>Đã thử (ngày, bản VP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>mở file tập dượt, mở &lt;mã data model&gt;</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>chuột phải chỗ trống → Synchronize to Entity Relationship Diagram</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Select Primary Key: từng dòng Home, Enter</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>ERD sinh ra; các chỉnh tay (tên khoá ngoại, <code>Order</code> → <code>Orders</code>...)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Sau khi thử: đóng file tập dượt, <strong>không lưu</strong>, để lần sau vẫn bấm lại được.</p>
+<h2 id="4-generate-database">4. Generate Database</h2>
+<p>Các bước chuẩn: <a href="../../playbook/04_data_model_db.html"><code>playbook/04_data_model_db.md</code></a>, mục 3.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Bấm gì</th>
+<th>Thấy gì</th>
+<th>Đã thử (ngày, bản VP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tools → DB → Generate Database...</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Generate DDL, Database Options chọn &lt;hệ quản trị&gt;</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Output Path → OK → Finish 100%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>mở file DDL; mở CSDL thật bằng DB Browser</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-instant-generator">5. Instant Generator</h2>
+<p>Các bước chuẩn: <a href="../../playbook/05_thiet_ke_code.html"><code>playbook/05_thiet_ke_code.md</code></a>, mục 5. Câu &quot;code VP sinh chạy chưa&quot;: mục 6 của playbook đó.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Bước</th>
+<th>Bấm gì</th>
+<th>Thấy gì</th>
+<th>Đã thử (ngày, bản VP)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tools → Code → Instant Generator...</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Language Java; Model Elements: chỉ thư mục Design</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Output path: thư mục trống → Generate</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>mở một file sinh ra</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-lệnh-kiểm-tra-chạy-được-trước-mặt-thầy">6. Lệnh kiểm tra chạy được trước mặt thầy</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Câu thầy hỏi</th>
+<th>Lệnh</th>
+<th>Kết quả mong đợi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code VP sinh chạy chưa?</td>
+<td><code>python tools/compile_generated.py du_an/&lt;thư mục code VP sinh&gt;</code> (chạy từ thư mục gốc của kit)</td>
+<td>&lt;số file, số lỗi&gt;</td>
+</tr>
+<tr>
+<td>Test có chạy không?</td>
+<td><code>&lt;lệnh test&gt;</code></td>
+<td>&lt;số test, BUILD SUCCESS&gt;</td>
+</tr>
+<tr>
+<td>CSDL của app đúng là CSDL VP sinh?</td>
+<td><code>&lt;script so schema&gt;</code></td>
+<td>&lt;...&gt;</td>
+</tr>
+<tr>
+<td>Code có khớp thiết kế không?</td>
+<td><code>&lt;script đối chiếu thiết kế với code&gt;</code></td>
+<td>&lt;...&gt;</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="7-câu-hỏi-dễ-gặp-trả-lời-ngắn">7. Câu hỏi dễ gặp, trả lời ngắn</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Thầy hỏi</th>
+<th>Em nói</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ERD này vẽ tay hay sinh ra?</td>
+<td></td>
+</tr>
+<tr>
+<td>NOT NULL lấy từ đâu?</td>
+<td></td>
+</tr>
+<tr>
+<td>Sao DDL không có CHECK, UNIQUE?</td>
+<td></td>
+</tr>
+<tr>
+<td>Lớp con lưu thành bảng thế nào?</td>
+<td></td>
+</tr>
+<tr>
+<td>Method này ở sơ đồ nào, code ở đâu?</td>
+<td></td>
+</tr>
+<tr>
+<td>Sequence này có đúng code không?</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="8-trước-giờ-thi">8. Trước giờ thi</h2>
+<ol>
+<li>Mở đủ theo <code>docs/DEFENSE.md</code> mục 0; tắt thông báo, sạc pin, tắt cập nhật tự động.</li>
+<li>VP: kiểm hạn dùng thử còn ngày; mở thử file tập dượt; tắt cửa sổ What's New nếu hiện.</li>
+<li>Chạy lại test và lệnh ở mục 6 một lần; app mở ở trang chủ với dữ liệu mới.</li>
+<li>Bản PDF nộp mở ở mục lục; bảng thay đổi đánh dấu sẵn.</li>
+</ol>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/templates/du_an/VP_DEMO.md">templates/du_an/VP_DEMO.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>

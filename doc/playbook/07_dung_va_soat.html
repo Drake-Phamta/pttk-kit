@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07. Dựng tiểu luận và soát lỗi | Bộ kit PTTK HTTT</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../../index.html">Bộ kit PTTK HTTT</a>
+  <nav class="top-links">
+    <a href="../../doc/BAT_DAU_O_DAY.html">Bắt đầu</a>
+    <a href="../../giai-ma.html">Gói riêng</a>
+    <a href="../../downloads/tieu_luan_V6_tham_khao.pdf">Tiểu luận V6 (PDF)</a>
+    <a href="https://github.com/Drake-Phamta/pttk-kit">GitHub</a>
+  </nav>
+</header>
+<div class="layout">
+<aside class="side">
+<p class="nav-group">Bắt đầu</p><ul>
+<li><a href="../BAT_DAU_O_DAY.html">Bắt đầu ở đây</a></li>
+<li><a href="../CLAUDE.html">CLAUDE.md (cho Claude)</a></li>
+</ul>
+<p class="nav-group">Playbook</p><ul>
+<li><a href="00_lo_trinh.html">00 Lộ trình theo thời gian còn lại</a></li>
+<li><a href="01_thay_cham_gi.html">01 Thầy chấm gì</a></li>
+<li><a href="02_quy_trinh.html">02 Quy trình từ yêu cầu tới code</a></li>
+<li><a href="03_bieu_do_vp.html">03 Sơ đồ trong Visual Paradigm</a></li>
+<li><a href="04_data_model_db.html">04 Data Model → DB</a></li>
+<li><a href="05_thiet_ke_code.html">05 Thiết kế, sinh code, code chạy</a></li>
+<li><a href="06_viet_tieu_luan.html">06 Viết tiểu luận</a></li>
+<li><a class="here" href="07_dung_va_soat.html">07 Dựng tiểu luận và soát lỗi</a></li>
+<li><a href="08_demo_va_van_dap.html">08 Demo và vấn đáp</a></li>
+<li><a href="09_may_moc.html">09 Máy móc: Windows và Mac</a></li>
+<li><a href="10_bay_da_gap.html">10 Các bẫy đã gặp</a></li>
+<li><a href="11_dung_tai_lieu_tham_khao.html">11 Dùng tài liệu tham khảo mà không chép</a></li>
+</ul>
+<p class="nav-group">Mẫu dự án</p><ul>
+<li><a href="../templates/du_an/README.html">Tạo khung dự án</a></li>
+<li><a href="../templates/du_an/CONTROL.html">CONTROL.md</a></li>
+<li><a href="../templates/du_an/DEFENSE.html">DEFENSE.md</a></li>
+<li><a href="../templates/du_an/VP_DEMO.html">VP_DEMO.md</a></li>
+<li><a href="../templates/du_an/TRACEABILITY.html">TRACEABILITY.md</a></li>
+</ul>
+<p class="nav-group">Khác</p><ul>
+<li><a href="../skills/README.html">Skill cho Claude Code</a></li>
+<li><a href="../cong_cu.html">Công cụ (tools/)</a></li>
+</ul>
+</aside>
+<main class="doc">
+<nav class="toc"><p>Trong trang</p><ul><li><a href="#1-hai-cách-làm-bài">1. Hai cách làm bài</a></li><li><a href="#2-bộ-dựng-cách-a">2. Bộ dựng (cách A)</a></li><li><a href="#3-bộ-soát-chạy-sau-mỗi-lần-dựng">3. Bộ soát (chạy sau mỗi lần dựng)</a></li><li><a href="#4-soát-độc-lập">4. Soát độc lập</a></li><li><a href="#5-trước-khi-nộp">5. Trước khi nộp</a></li></ul></nav>
+<h1 id="07-dựng-tiểu-luận-và-soát-lỗi">07. Dựng tiểu luận và soát lỗi</h1>
+<h2 id="1-hai-cách-làm-bài">1. Hai cách làm bài</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Cách</th>
+<th>Hợp với</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A. Bộ dựng</strong> <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates/tieu_luan"><code>templates/tieu_luan/</code></a> (bài V6 dùng cách này)</td>
+<td>muốn định dạng tự động, đánh số hình và bảng tự động, dựng lại nhiều lần</td>
+<td>chữ viết trong file Python (<code>ch1.py</code>...); dựng ra .docx bằng python-docx, rồi Word cập nhật mục lục và xuất PDF</td>
+</tr>
+<tr>
+<td><strong>B. Viết thẳng trong Word</strong></td>
+<td>đã có bài Word, còn ít thời gian</td>
+<td>dùng Styles (Heading 1, 2, 3; Caption), References → Insert Caption cho hình và bảng, References → Table of Contents; bộ soát vẫn chạy trên PDF</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cả hai cách: soát bằng các script ở mục 3 trên file PDF.</p>
+<h2 id="2-bộ-dựng-cách-a">2. Bộ dựng (cách A)</h2>
+<p>Cài: <code>pip install python-docx pymupdf pillow</code> (Mac: <code>pip3</code>), hoặc <code>python tools/cai_dat.py</code>.</p>
+<pre><code>templates/tieu_luan/
+  build_essay.py      bộ dựng: định dạng, hàm viết (p, h2, h3, figure, table, code, dash, num, eq, landscape)
+  config.py           thông tin bìa, tiêu đề, đầu trang, danh sách phần, thư mục ảnh
+  front.py            bìa, abstract, viết tắt, mục lục, introduction
+  ch1.py ... ch6.py   sáu chương: đề mục + hướng dẫn viết từng mục (thay bằng chữ của bạn)
+  back.py             conclusion, references
+  make.py             dựng .docx → Word cập nhật mục lục + xuất PDF → soát (tools/soat_pdf.py, tools/trang_trong.py)
+  omml.py             công thức Word (OMML) cho hàm eq()
+  Anh_bieu_do/        ảnh mẫu; ảnh của bạn đặt ở du_an/Anh_bieu_do/ hoặc du_an/vp/png/
+</code></pre>
+<p>Không viết bài trong <a href="https://github.com/Drake-Phamta/pttk-kit/tree/main/templates"><code>templates/</code></a>: <code>python tools/tao_du_an.py</code> đã chép cả thư mục này sang <code>du_an/Nguon/</code> (kèm
+<code>kit_path.txt</code> để <code>make.py</code> tìm bộ soát của kit). Sửa <code>config.py</code>, viết vào <code>chN.py</code>. Dựng:</p>
+<ul>
+<li><strong>Windows</strong>: <code>python Nguon\make.py</code>. Script dựng .docx, mở Word ẩn qua COM (cần <code>pip install pywin32</code>), cập nhật
+mục lục, xuất PDF với chất lượng ảnh đầy đủ, đóng Word, in số trang và trang có khoảng trống lớn. Word chạy trong
+tiến trình riêng nên không đụng cửa sổ Word đang mở; file ra thì không được đang mở trong Word.</li>
+<li><strong>Mac</strong> (chưa thử trên Mac): <code>python3 Nguon/make.py</code>. Script dựng .docx rồi mở bằng Word và in hai bước tay:
+(1) bấm vào mục lục, chuột phải → Update Field → Update entire table; (2) File → Save As → File Format: PDF →
+lưu cùng tên vào cùng thư mục. Xong bấm Enter trong terminal để script chạy phần soát. Word cho Mac có thể hỏi quyền
+truy cập thư mục (Grant Access): cho phép. Không có Word: cài LibreOffice và chạy <code>make.py --libreoffice</code> để xem
+thử (số trang trong mục lục có thể chưa đúng, bản nộp nên xuất bằng Word).</li>
+</ul>
+<p>Hàm viết hay dùng (xem đầu <code>build_essay.py</code>):</p>
+<pre><code class="language-python">chapter(&quot;Requirement Determination&quot;)             # CHAPTER 1. REQUIREMENT DETERMINATION, sang trang mới
+h2(&quot;1.1. Requirements in the Development Life Cycle&quot;)
+p(&quot;Plain paragraph with **bold** and S_{sub} subscripts. Figure &quot; + nf() + &quot; shows ...&quot;)
+figure(&quot;vp/png/B1.png&quot;, &quot;As-Is business process ...&quot;, width_cm=16)
+table(&quot;Business rules&quot;, [[&quot;Rule&quot;, &quot;Statement&quot;], [&quot;BR01&quot;, &quot;...&quot;]], widths=[2, 14])
+code(&quot;&quot;&quot;public void addItem(Product p, int qty) { ... }&quot;&quot;&quot;)
+dash(&quot;a dash list item&quot;); num(1, &quot;a numbered item&quot;)
+landscape(); figure(...); portrait()              # một khối trang ngang cho sơ đồ rộng
+</code></pre>
+<p>Kinh nghiệm bố cục (bài V6):</p>
+<ul>
+<li>Trang trống nửa dưới gần như luôn do chuỗi &quot;giữ với đoạn sau&quot; (đề mục + câu dẫn + hình/bảng) thiếu vài pt: thu hình
+0.5 cm, rút câu dẫn còn một dòng, hoặc dời hình.</li>
+<li>Mỗi lần chèn trang ngang mất trung bình nửa trang dọc phía trước: gom các hình ngang liền nhau thành một khối, đặt
+khối ở cuối mục.</li>
+<li>Không nối cả cụm &quot;A → B&quot; bằng dấu cách không ngắt: đoạn canh đều sẽ giãn chữ rất xấu.</li>
+</ul>
+<h2 id="3-bộ-soát-chạy-sau-mỗi-lần-dựng">3. Bộ soát (chạy sau mỗi lần dựng)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Kiểm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python tools/soat_pdf.py bai.pdf</code></td>
+<td>header PDF, số trang, metadata; chữ tiếng Việt sót; gạch ngang dài, dấu chấm tròn; lỗi trường Word (&quot;Error! Reference source not found&quot;); đường dẫn máy (<code>C:\...</code>, <code>/Users/...</code>); TODO, XXX; số trang mục lục khớp trang thật; trích dẫn [n] khớp danh mục; đề mục, chú thích bảng rơi cuối trang; chú thích hình không có hình; từ lặp (&quot;the the&quot;); hình, bảng được nhắc mà không có, hoặc có mà không được nhắc</td>
+</tr>
+<tr>
+<td><code>python tools/trang_trong.py bai.pdf</code></td>
+<td>khoảng trống cuối mỗi trang (cm), tổng chỗ phí</td>
+</tr>
+<tr>
+<td><code>python tools/xem_trang.py bai.pdf [trang]</code></td>
+<td>ảnh từng trang và một tờ tổng quan để xem bằng mắt (Claude mở ảnh để xem)</td>
+</tr>
+<tr>
+<td><code>python tools/soat_van_phong.py bai.pdf</code></td>
+<td>gạch ngang dài, chấm tròn, cụm sáo rỗng, câu quá dài, &quot;we&quot; lẫn &quot;I&quot;, số thập phân dấu phẩy</td>
+</tr>
+<tr>
+<td><code>python tools/so_trung.py bai.pdf ref1.pdf ref2.pdf</code></td>
+<td>câu trùng nguyên văn (8 từ trở lên) với bài tham khảo</td>
+</tr>
+<tr>
+<td><code>python tools/so_sanh_pdf.py cu.pdf moi.pdf</code></td>
+<td>trang nào đổi giữa hai bản dựng (để xem tận mắt đúng những trang đó)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Quy tắc: bộ soát báo sạch <strong>chưa</strong> phải là xong. Sau mỗi lần sửa, xem tận mắt mọi trang bị đổi.</p>
+<h2 id="4-soát-độc-lập">4. Soát độc lập</h2>
+<p>Trước khi nộp, cho một subagent chỉ đọc (không sửa) đóng vai giảng viên khó tính. Prompt mẫu:</p>
+<blockquote>
+<p>Bạn là giảng viên môn Phân tích và thiết kế HTTT, chấm rất kỹ. Đọc <code>du_an/Bai_nop/&lt;bài&gt;.pdf</code> (dùng PyMuPDF trích
+chữ từng trang). Đối chiếu với: danh sách sơ đồ trong <code>du_an/vp/png/</code>, code trong <code>du_an/app/</code>, schema
+<code>du_an/db/schema.sql</code>, năm tiêu chí trong <a href="01_thay_cham_gi.html"><code>playbook/01_thay_cham_gi.md</code></a> và ngân hàng câu hỏi trong
+<code>private/de_bai/</code>. Tìm lỗi thật: số liệu mâu thuẫn giữa các chỗ, tên lệch giữa bài, sơ đồ,
+code; câu khẳng định không có bằng chứng; ký pháp sai; mục thiếu so với năm tiêu chí; câu khó hiểu; lỗi tiếng Anh.
+Với mỗi lỗi: trang, câu trích nguyên văn, vì sao sai, sửa thế nào. Không báo lỗi bạn không chắc.</p>
+</blockquote>
+<p>Sửa hết lỗi thật, dựng lại, chạy lại bộ soát. Bài V6 qua lượt soát độc lập cuối cùng tìm thêm 9 lỗi thật sau khi
+mọi script đã sạch (chuẩn hoá, cân bằng DFD, số liệu ở mục &quot;Does the generated code run?&quot;).</p>
+<h2 id="5-trước-khi-nộp">5. Trước khi nộp</h2>
+<ul>
+<li class="task">&#9744; PDF mở được, bắt đầu bằng <code>%PDF-</code>, đúng tên file theo quy định của lớp.</li>
+<li class="task">&#9744; Bìa đúng tên, mã sinh viên, lớp, nhóm, phiên bản, tháng năm.</li>
+<li class="task">&#9744; Mục lục khớp trang; không lỗi trường; mọi hình và bảng được nhắc.</li>
+<li class="task">&#9744; Không câu trùng với bài tham khảo; không gạch ngang dài; không chữ tiếng Việt sót.</li>
+<li class="task">&#9744; Mọi con số khớp lần chạy thật gần nhất (test, số bảng, số lớp, kết quả AI).</li>
+<li class="task">&#9744; Bản .docx và .pdf chép vào <code>Bai_nop/</code>; bản cũ chuyển vào <code>Luu_tru/</code> kèm ngày.</li>
+</ul>
+
+<p class="src">Nguồn: <a href="https://github.com/Drake-Phamta/pttk-kit/blob/main/playbook/07_dung_va_soat.md">playbook/07_dung_va_soat.md</a> trên GitHub</p>
+</main>
+</div>
+<footer class="foot">Bộ kit PTTK HTTT (PTIT). Mã nguồn và tài liệu: <a href="https://github.com/Drake-Phamta/pttk-kit">github.com/Drake-Phamta/pttk-kit</a></footer>
+</body>
+</html>
